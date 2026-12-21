@@ -1,6 +1,6 @@
 # ✝️ Ježíš Discord Bot
 
-![Version](https://img.shields.io/github/v/tag/Braska-botmaker/Chatbot-discord-JESUS?sort=semver&label=version&color=blue)
+![Version](https://img.shields.io/github/v/tag/horakbrand/Chatbot-discord-JESUS?sort=semver&label=version&color=blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%20%7C%20Linux%20%7C%20Windows-informational)
 ![License](https://img.shields.io/badge/license-Custom%20Non--Commercial-lightgrey)
@@ -174,7 +174,7 @@ Hlubší diagnostika mimo bota (síť, UDP buffery, teplota, verze knihoven):
 
 ## 🛣️ Roadmapa
 
-**Aktuální verze:** ![Version](https://img.shields.io/github/v/tag/Braska-botmaker/Chatbot-discord-JESUS?sort=semver&label=&color=blue)
+**Aktuální verze:** ![Version](https://img.shields.io/github/v/tag/horakbrand/Chatbot-discord-JESUS?sort=semver&label=&color=blue)
 (nejnovější git tag – Detaily v [CHANGELOG.md](docs/CHANGELOG.md)).
 
 **Plánované:**
@@ -192,7 +192,7 @@ Historie všech předchozích verzí je v [docs/CHANGELOG.md](docs/CHANGELOG.md)
 ## 📄 Licence
 
 **Custom Non-Commercial License** – zkopírovat, upravovat a nekomerčně sdílet můžeš volně,
-komerční využití vyžaduje souhlas. Autora ([Matěj Horák / Braska-botmaker](https://github.com/Braska-botmaker))
+komerční využití vyžaduje souhlas. Autora ([Matěj Horák / horakbrand](https://github.com/horakbrand))
 je třeba uvést a licenci zachovat v distribuovaných verzích. Plný text: [LICENSE](LICENSE).
 
 ---

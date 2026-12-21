@@ -50,7 +50,7 @@ SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 # REPO_URL: když skript běží uvnitř už naklonovaného repa, vezmi origin; jinak default.
 if [ -z "${REPO_URL:-}" ]; then
     REPO_URL="$(git -C "$(dirname "$0")/.." config --get remote.origin.url 2>/dev/null || true)"
-    REPO_URL="${REPO_URL:-https://github.com/Braska-botmaker/Chatbot-discord-JESUS.git}"
+    REPO_URL="${REPO_URL:-https://github.com/horakbrand/Chatbot-discord-JESUS.git}"
 fi
 
 # Funkce: zapiš systemd unit (jeden zdroj pravdy, ať se to neopakuje 2×)

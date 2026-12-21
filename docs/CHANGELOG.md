@@ -656,4 +656,4 @@ Máte bug report nebo feature request? Napište na GitHub nebo zkontrolujte sekc
 ---
 
 **Poslední aktualizace:** 2026-09-07
-**Maintainer:** Matěj Horák (Braska-botmaker)
+**Maintainer:** Matěj Horák (horakbrand)

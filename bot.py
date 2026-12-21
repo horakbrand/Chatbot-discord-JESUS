@@ -1,10 +1,10 @@
 """Ježíš Discord Bot – hudba, biblické verše, požehnání a server analytika.
 
 Verze:       BOT_VERSION níže
-Repo:        https://github.com/Braska-botmaker/Chatbot-discord-JESUS
+Repo:        https://github.com/horakbrand/Chatbot-discord-JESUS
 Dokumentace: docs/INSTALL.md, docs/TROUBLESHOOTING.md
 Licence:     Custom Non-Commercial – viz LICENSE
-Autor:       Matěj Horák (Braska-botmaker)
+Autor:       Matěj Horák (horakbrand)
 
 Spuštění:    python bot.py   (Python 3.10+, .env s DISCORD_TOKEN – viz docs/INSTALL.md)
 """
@@ -2679,7 +2679,7 @@ async def version_command(interaction: discord.Interaction):
 
         embed.add_field(
             name="📚 Dokumentace",
-            value="[GitHub](https://github.com/Braska-botmaker/Chatbot-discord-JESUS) | [Docs](https://github.com/Braska-botmaker/Chatbot-discord-JESUS/tree/main/docs)",
+            value="[GitHub](https://github.com/horakbrand/Chatbot-discord-JESUS) | [Docs](https://github.com/horakbrand/Chatbot-discord-JESUS/tree/main/docs)",
             inline=False
         )
         
