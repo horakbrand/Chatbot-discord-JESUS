@@ -15,3 +15,6 @@
 *.png       binary
 *.jpg       binary
 *.ico       binary
+
+# Hooky pro Raspberry Pi (bez přípony, běží v bash)
+scripts/pi-hooks/*  text eol=lf

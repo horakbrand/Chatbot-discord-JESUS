@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Pi: kontrola před nasazením. Běží v /opt/discordbot/repo.git při `git push pi …:live`
+# (scripts/deploy.sh). Když cokoli selže, push se odmítne a na Pi se nic nezmění –
+# bot dál běží se starou verzí. Instaluje ho scripts/deploy-setup.sh.
+set -euo pipefail
+
+APP_DIR=/opt/discordbot/app
+VENV=/opt/discordbot/.venv
+STATE_DIR=/opt/discordbot/.deploy
+HOOKS_DIR=$(cd "$(dirname "$0")" && pwd)
+ZERO=0000000000000000000000000000000000000000
+export PYTHONIOENCODING=utf-8
+
+fail() {
+  echo "❌ $*"
+  echo "   Nic se nenasadilo, bot běží dál se starou verzí."
+  exit 1
+}
+
+while read -r old new ref; do
+  [ "$ref" = refs/heads/live ] || fail "Na Pi se posílá jen větev live (scripts/deploy.sh), ne $ref."
+  [ "$new" != "$ZERO" ] || fail "Větev live nejde smazat."
+
+  # 1) Commit nesmí obsahovat data z Pi – checkout by je přepsal.
+  bad=$(git ls-tree -r --name-only "$new" \
+    | grep -E '^(\.env|bot_data\.json|bot_data_backup\.json|cookies\.txt)$|^(storage|\.venv|venv)/' || true)
+  [ -z "$bad" ] || fail "Commit obsahuje soubory, které by na Pi přepsaly data: $(echo $bad)"
+
+  tmp=$(mktemp -d /tmp/jesusbot-deploy.XXXXXX)
+  trap 'rm -rf "$tmp"' EXIT
+  git archive "$new" | tar -x -C "$tmp"
+
+  # 2) Návrat na v2 nad daty z v3: v2 čte jen bot_data.json, novější data z databáze by zmizela.
+  if [ ! -d "$tmp/jesusbot" ] && { [ "$APP_DIR/storage/jesusbot.db" -nt "$APP_DIR/bot_data.json" ] \
+      || [ "$APP_DIR/storage/jesusbot.db-wal" -nt "$APP_DIR/bot_data.json" ]; }; then
+    fail "Tohle je verze bez databáze (v2), ale na Pi jsou novější data v storage/jesusbot.db.
+   Nejdřív je převeď zpátky (na Pi):
+     sudo systemctl stop discordbot
+     cd $APP_DIR && $VENV/bin/python tools/export_v2.py --replace
+   a pak nasaď znovu."
+  fi
+
+  # 3) Závislosti – jen když se requirements změnily od posledního úspěšného pip install.
+  req="$tmp/config/requirements.txt"
+  if [ -f "$req" ]; then
+    mkdir -p "$STATE_DIR"
+    sum=$(sha256sum "$req" | cut -d' ' -f1)
+    if [ "$sum" != "$(cat "$STATE_DIR/requirements.sha256" 2>/dev/null || true)" ]; then
+      echo "📦 Změnily se závislosti – pip install (na Pi to může pár minut trvat)…"
+      "$VENV/bin/pip" install --disable-pip-version-check -q -r "$req" || fail "pip install selhal."
+      echo "$sum" > "$STATE_DIR/requirements.sha256"
+    fi
+  fi
+
+  # 4) Zkušební start nad kopií dat (v3), u v2 aspoň kontrola syntaxe.
+  if [ -d "$tmp/jesusbot" ]; then
+    "$VENV/bin/python" "$HOOKS_DIR/selftest.py" "$tmp" "$APP_DIR" || fail "Kontrola nové verze neprošla."
+  else
+    "$VENV/bin/python" -m compileall -q "$tmp" >/dev/null || fail "Kód nejde přeložit (chyba syntaxe)."
+    echo "✅ Kontrola syntaxe prošla (verze bez balíčku jesusbot)."
+  fi
+done

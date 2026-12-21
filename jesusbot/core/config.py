@@ -47,7 +47,7 @@ class Config:
     max_playlist_tracks: int = 100
 
     # Samooprava: na Pi se aktualizuje jen balíček yt-dlp (pip). Kód bota se nasazuje
-    # z počítače uživatele (post-commit hook), bot si ho sám nestahuje.
+    # z počítače uživatele (scripts/deploy.sh → git push na Pi), bot si ho sám nestahuje.
     auto_update_ytdlp: bool = True
 
     @property

@@ -6,10 +6,12 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
 **Stav k 21. 12. 2026:**
 
-- **Fáze 1 je hotová** včetně panelu `/nastaveni` a role pro nováčky. Čeká na první nasazení na Raspberry Pi.
+- **Fáze 1 je hotová a od 21. 12. 23:36 běží na Raspberry Pi** (commit `575d425`). Data z v2 převedená,
+  ověřeno: start, převod dat, restart, živá API her zdarma, YouTube + FFmpeg (sekce 8.5).
+- Zbývá ověřit klikání v Discordu (`/nastaveni`, role pro nováčky, přehrávač…), viz 8.5.
+- Nasazování je nově přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
 - Části fází 2–4 už jsou napsané (viz u jednotlivých fází).
 - Testy: **174 prošlo** (`pytest`), lint čistý (`ruff`).
-- Na Discordu ani na Pi zatím nic z v3 neběželo.
 
 ---
 
@@ -42,14 +44,10 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 
 ### 0.3 Kde jsme skončili a co dál
 
-1. **Uživatel commitne a pushne** fázi 1 na původním počítači (zprávu navrhl Claude, viz sekce 8.6).
-   Tam žádný hook není, takže se nic nenasadí.
-2. Na počítači s připojením na Pi: `git pull` větve `v3-redesign`, a **hned potom zkontrolovat
-   post-commit hook** podle sekce 4.1 – ještě před prvním commitem. Tam totiž **každý commit
-   rovnou nasadí kód na Pi**, a v3 má jinou strukturu souborů než v2.
-3. **Nasazení na Pi a ověření** podle sekce 8.4 a 8.5. To je teď nejdůležitější: nic z v3 ještě
-   neběželo naostro.
-4. Opravit, co se na Pi ukáže.
+1. ~~Commit a push fáze 1~~ ✅
+2. ~~Zkontrolovat post-commit hook~~ ✅ – nahrazený nasazováním přes `git push` (sekce 4.1).
+3. ~~Nasazení na Pi~~ ✅ 21. 12. Zbývá **ověřit v Discordu** zbytek seznamu 8.5.
+4. Opravit, co se v Discordu ukáže. Oprava = commit + `scripts/deploy.sh`.
 5. Pak podle priorit uživatele:
    - **fáze 2** – aktualizace a samooprava;
    - nebo **fáze 3 a 4** – minihry, uvítací karta, zeď modliteb.
@@ -65,9 +63,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 - **Commity dělá uživatel sám.** Claude necommituje ani nepushuje. Po dokončení fáze nebo většího
   kroku jen ohlásí, co je hotové, a navrhne commit zprávu (končí řádkem `Co-Authored-By`).
 - **Větev:** všechno do `v3-redesign`. `main` zůstává na v2, dokud v3 neprojde testem na Pi.
-- **Nasazování:** na počítači uživatele s připojením na Pi pošle post-commit hook nový kód na Pi
-  po každém commitu. **Commit tam = nasazení.** Na Pi se nepoužívá `git pull` a bot si kód sám
-  nestahuje (sekce 4.1).
+- **Nasazování:** `scripts/deploy.sh` (nebo `git deploy`) pošle commit přes `git push` do repa na Pi,
+  to ho zkontroluje a nasadí (sekce 4.1). **Commit sám nic nenasazuje.** Bot si kód sám nestahuje.
 - **Data se nesmí rozbít** (viz sekce 5). Bot musí jít dál hostovat na Raspberry Pi (sekce 4).
 - **Postupovat po krocích:** nejdřív dodělat rozdělané, teprve pak další věci.
 - **Bot nesmí být otravný:**
@@ -112,26 +109,27 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 21. 12. | **Žádné role za hraní.** Bot nevytváří ani nepřiděluje role (v2 vytvářela Gamer, Hardcore Gamer, No Lifer, Collector, Night Warrior, Weekend Crusader). Jediná výjimka: volitelná role pro nováčky. | zadání uživatele; existující role z v2 na serverech zůstanou, bot na ně nesahá |
 | 21. 12. | Nastavení serveru jen v panelu `/nastaveni` (jako bot Šafář); `/config` a `/setchannel` z v2 zrušené; osobní nastavení je `/soukromi` | zadání uživatele „nastavení chci jako v discordbot-KCDII-RP" |
 | 21. 12. | Hudba má teď nízkou prioritu | uživatel: „jestli hudba přestane jít, tak bych si na to teď vykašlal" |
+| 21. 12. | **Nasazování přes `git push` do bare repa na Pi** (větev `live`, `scripts/deploy.sh`) místo post-commit hooku. Starý hook vypnutý. | uživatel: „jak chceš, co bude lepší“. Commit ≠ nasazení, kontrola nad kopií dat před nasazením, na Pi historie nasazení a návrat jedním příkazem. Pi nepotřebuje přístup na GitHub. |
 
 ---
 
 ## 4. Raspberry Pi
 
-- **Produkce:** Raspberry Pi s Raspberry Pi OS, **32bit userland (armhf)**, Node.js 18.20.4 z apt
-  (zjištěno ze zápisu v2.8.3 v CHANGELOGu). Node 18.20.4 je verze z Debianu Bookworm,
-  takže tam s velkou pravděpodobností běží **Python 3.11**.
-- **Potvrdit na Pi:**
-
-  ```bash
-  uname -m; getconf LONG_BIT; head -3 /etc/os-release; python3 --version; node --version
-  ```
-
-  Výsledek zapiš sem.
-- **Služba (výchozí z `scripts/install.sh`):**
-  - adresář `/opt/discordbot`, služba `discordbot.service`, venv `.venv/`;
-  - `ExecStart=/opt/discordbot/.venv/bin/python3 /opt/discordbot/bot.py`.
-
-  Skutečné hodnoty na Pi se mohou lišit, ověř `systemctl cat discordbot`.
+- **Produkce (ověřeno 21. 12. 2026):**
+  - Raspbian GNU/Linux 12 (**Bookworm**), jádro `aarch64`, ale **32bit userland (armhf)**
+    (`getconf LONG_BIT` = 32), 3,7 GB RAM, SD karta 29 GB (45 % plná);
+  - **Python 3.11.2**, Node.js **18.20.4** (`/usr/bin/node`), FFmpeg 5.1.9, git 2.39.5;
+  - uživatel `discordbot` (domov `/opt/discordbot`), sudo bez hesla **jen** na
+    `systemctl restart discordbot` a `journalctl -u discordbot*`. Cokoli dalšího se sudo chce heslo.
+- **Služba na Pi** (jiná než z `scripts/install.sh`!):
+  - kód i data v **`/opt/discordbot/app/`** (`bot.py`, `.env`, `bot_data.json`, `storage/`);
+  - venv `/opt/discordbot/.venv/`;
+  - `ExecStart=/opt/discordbot/.venv/bin/python /opt/discordbot/app/bot.py`, `Restart=on-failure`,
+    `RestartSec=5`, `ProtectSystem=full`, `ProtectHome=true`;
+  - `RestartPreventExitStatus` zatím **není** (potřebuje sudo s heslem, viz 8.4).
+- **Pozůstatky na Pi** (nevadí, jen pro přehled): `app/.git` a `/opt/discordbot/.git` jsou prázdné
+  repozitáře bez commitů, `app/bot.py.bak_*`, `app/requirements.txt` (v2), `app/quick_rpi_diag.py`,
+  složky `venv/` a `venvsource/`. Záloha v2 před přechodem: `/opt/discordbot/pred-v3-20261221-233533/`.
 - **Python:**
   - minimum bota je 3.9;
   - nové yt-dlp potřebuje 3.11+, `/diag` na starší verzi upozorní;
@@ -150,58 +148,53 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 - **Instalace balíčků na armhf:** `yt-dlp[default]` tahá i `brotli` a `pycryptodomex`. Raspberry
   Pi OS bere hotové balíčky z piwheels; jinak se kompilují (pomalé, ale jednorázové).
 
-### 4.1 Jak se kód dostane na Pi (post-commit hook)
+### 4.1 Jak se kód dostane na Pi (`git push`)
 
-- Kód na Pi posílá **post-commit hook na počítači uživatele**, který má připojení na Pi.
-  Nová verze odejde **po každém commitu**.
-- Na Pi neběží `git pull` a bot si kód sám nestahuje. V budoucnu by to mohlo jít přes git,
-  teď ne.
-- Hook **není v repu** ani na počítači, kde vznikala fáze 1. Je jen na tom druhém. Jak přesně
-  funguje, zatím nevíme.
+**Dřív (v2):** post-commit hook v `.git/hooks/post-commit` na počítači uživatele. Po commitu, ve kterém
+se změnil `bot.py` (v jakékoli větvi), ho poslal `scp` do `/opt/discordbot/app/bot.py` a restartoval
+službu. Nic nemazal, `pip install` nespouštěl. Pro v3 by nefungoval (poslal by jen spouštěč bez
+`jesusbot/`) a commit v `main` by na Pi vrátil v2 nad daty z v3. **Je vypnutý**
+(`.git/hooks/post-commit.v2-vypnuto`).
 
-**Úkol č. 1 na tom počítači:** najít hook a zapsat sem, jak funguje.
-- Kde hledat: `.git/hooks/post-commit`, `git config core.hooksPath`, případně rozšíření
-  editoru nebo skript.
-- Co zapsat:
-  - co kopíruje a kam;
-  - jakým nástrojem (scp, rsync, …);
-  - jestli maže soubory, které lokálně nejsou;
-  - jestli restartuje službu;
-  - jestli spouští `pip install`;
-  - na které větve reaguje.
+**Teď:** na Pi je bare repo `/opt/discordbot/repo.git`. Nasazuje se větev **`live`** – ukazuje vždy
+na to, co na Pi běží.
 
-**Co musí hook splňovat pro v3** (v2 byl jeden soubor `bot.py`, v3 je balíček):
+```bash
+scripts/deploy.sh            # nasadí aktuální commit (HEAD); totéž: git deploy
+scripts/deploy.sh v2.8.3     # nasadí jakoukoli větev / tag / commit – i starší (návrat zpět)
+```
 
-1. **Kopírovat celý projekt, ne jen `bot.py`.**
-   - Bot potřebuje `jesusbot/` (kód i obsah `*.json`), `config/requirements.txt` a `tools/`.
-   - `tests/` a `docs/` nevadí, ale nejsou potřeba.
-   - Když hook pošle jen `bot.py`, nový spouštěč na Pi spadne s
-     `ModuleNotFoundError: No module named 'jesusbot'`.
-2. **Nikdy nepřepsat ani nesmazat data na Pi.** Týká se to:
-   - `storage/` – databáze a zálohy;
-   - `.env`;
-   - `bot_data.json` a `bot_data_backup.json`;
-   - `.venv/`;
-   - `cookies.txt`.
+Skript udělá `git push --force pi <commit>:live`. Na Pi pak proběhne:
 
-   U rsync to znamená
-   `--exclude storage/ --exclude .env --exclude 'bot_data*.json' --exclude .venv/ --exclude cookies.txt --exclude __pycache__/`
-   a **nikdy `--delete` bez těchhle výjimek**.
+1. **`pre-receive`** (kontrola – když selže, push se odmítne a na Pi se **nic nezmění**):
+   - commit nesmí obsahovat `.env`, `bot_data*.json`, `cookies.txt`, `storage/`, `.venv/`;
+   - kód se rozbalí do dočasné složky (`git archive`);
+   - když se změnil `config/requirements.txt` od posledního úspěšného `pip install`
+     (`/opt/discordbot/.deploy/requirements.sha256`), spustí se `pip install -r`;
+   - **`selftest.py`**: start bota bez Discordu nad **kopií živých dat** – načte obsah, převede /
+     zmigruje kopii databáze, načte všechny moduly (jako `tests/test_bot.py`);
+   - verze bez `jesusbot/` (v2): jen kontrola syntaxe, a odmítne se, když jsou v
+     `storage/jesusbot.db` novější data než v `bot_data.json` (nejdřív `tools/export_v2.py --replace`).
+2. **`post-receive`** (nasazení):
+   - `git checkout -f live` do `/opt/discordbot/app` – přepíše a smaže jen soubory, které jsou
+     v gitu; data (v `.gitignore`) zůstanou;
+   - zápis do `/opt/discordbot/.deploy/history.log`;
+   - `sudo systemctl restart discordbot` a čekání až 2 min na „Bot je přihlášen“; vypíše log startu.
+     Když se bot nepřihlásí, vypíše příkaz pro návrat na předchozí verzi. **Sám nic nevrací.**
 
-   Pozor: když na počítači bot někdy běžel lokálně, má tam vlastní `storage/`. Bez výjimky
-   by přepsala databázi na Pi.
-3. **Lepší je posílat soubory z commitu** (`git archive HEAD` nebo `git ls-files`), ne celou
-   pracovní složku. Necommitnuté soubory a `__pycache__` pak na Pi nedojdou.
-4. **Po nahrání:**
-   - když se změnil `config/requirements.txt`, spustit na Pi
-     `.venv/bin/pip install -r config/requirements.txt`;
-   - pak `sudo systemctl restart discordbot`.
-5. **Větve:** když hook reaguje na commit v jakékoli větvi, **první commit ve `v3-redesign`
-   nasadí v3**. Proto nejdřív sekce 8.4. Případně omezit hook na jednu větev.
+Hooky jsou v repu ve `scripts/pi-hooks/`. Na Pi je nahraje **`scripts/deploy-setup.sh`**
+(jednorázově, a znovu po každé změně hooků). Ten zároveň přidá remote `pi`
+(`discordbot@raspberrypi.local:/opt/discordbot/repo.git`), `core.sshCommand` s klíčem
+`~/.ssh/id_ed25519_raspberrypi`, alias `git deploy` a vypne starý post-commit hook.
+Na jiném počítači stačí mít ten SSH klíč a spustit `scripts/deploy-setup.sh`.
 
-Volitelná vylepšení (fáze 2, sekce 9.2):
-- kontrola před restartem (`python -m jesusbot --selftest`);
-- nasazení do vedlejší složky a přepnutí až po úspěšné kontrole.
+- Nasazuje se **jen commitnutý kód** – necommitnuté změny na Pi nedojdou (skript na ně upozorní).
+- Co běží: `git ls-remote pi live`, historie: `cat /opt/discordbot/.deploy/history.log` na Pi.
+- `selftest.py` sahá na vnitřní API bota (`JesusBot`, `setup_hook`, `failed_extensions`,
+  `_async_setup_hook` z discord.py). Když se změní, uprav ho a spusť znovu `deploy-setup.sh`.
+
+Další možná vylepšení (fáze 2, sekce 9.2): nasazení do `releases/<sha>/` s přepnutím odkazu,
+hlášení nové verze do log kanálu, boot guard.
 
 ---
 
@@ -571,9 +564,16 @@ Platí na všech serverech.
 - `/config` a `/setchannel` jsou pryč, místo nich `/nastaveni`.
 - Odpovědi s chybami a nastavení vidí jen autor.
 
-### 8.4 Nasazení na Pi (první přechod v2 → v3)
+### 8.4 Nasazení na Pi (první přechod v2 → v3) ✅ 21. 12. 2026
 
-Kód na Pi posílá post-commit hook (sekce 4.1). Postup:
+Proběhlo takhle (pro záznam; teď už se nasazuje jen `scripts/deploy.sh`, sekce 4.1):
+
+1. záloha v2 na Pi do `/opt/discordbot/pred-v3-20261221-233533/` (`bot_data*.json`, `bot.py`, `.env`);
+2. `scripts/deploy-setup.sh` (hooky na Pi, remote `pi`, vypnutý post-commit);
+3. `scripts/deploy.sh` → `pip install` (doinstaloval extras `yt-dlp[default]`), kontrola nad kopií dat
+   prošla, převod dat, přihlášení. Celé to trvalo asi minutu.
+
+Původní postup:
 
 1. **Na Pi** (ssh) si udělej pojistku navíc. Bot si zálohu dělá i sám.
 
@@ -598,7 +598,8 @@ Kód na Pi posílá post-commit hook (sekce 4.1). Postup:
      ale může dočasně zlobit hudba.
    - `.env` není potřeba měnit, nové klíče jsou volitelné. Přehled je v `config/.env.example`.
 
-Volitelně do stávající služby přidat ochranu proti nekonečným restartům:
+Volitelně do stávající služby přidat ochranu proti nekonečným restartům (**zatím neuděláno** –
+potřebuje sudo s heslem, uživatel musí sám: `ssh -t discordbot@raspberrypi.local sudo systemctl edit discordbot`):
 
 ```bash
 sudo systemctl edit discordbot    # vložit:
@@ -608,10 +609,15 @@ sudo systemctl edit discordbot    # vložit:
 
 ### 8.5 Kontrolní seznam na Pi
 
-- [ ] výpis z 4. sekce (architektura, OS, Python, Node) zapsaný sem
-- [ ] v logu `✅ Stará data importována …` a počty uživatelů, her a XP odpovídají v2
-- [ ] v logu `✅ Bot je přihlášen jako …`, žádný `Nepodařilo se načíst jesusbot.cogs…`
-- [ ] `/diag`: všechny moduly načtené, yt-dlp, FFmpeg, JS runtime (Node 18 = varování, ne chyba), test videa
+- [x] výpis z 4. sekce (architektura, OS, Python, Node) zapsaný sem
+- [x] v logu `✅ Stará data importována …`: 6 uživatelů s XP (součet 987), 1 série, 753 záznamů her
+      (9412,2 h), 6 týdenních, 1 server s nastavením, 6 statistik. Top XP sedí s `bot_data.json`,
+      `playlists` a `spotify` byly ve v2 prázdné.
+- [x] v logu `✅ Bot je přihlášen jako Ježíš#4405 … na 1 serverech`, všech 9 modulů, 32 příkazů
+      synchronizováno, žádná varování kromě Node 18
+- [x] yt-dlp 2026.08.19 + Node 18 (varování) na Pi: odkaz i hledání textem projdou (~2 s, opus),
+      FFmpeg stream 8 s audia OK. Ověřeno skriptem na Pi, ne přes Discord.
+- [ ] `/diag` v Discordu: všechny moduly načtené, yt-dlp, FFmpeg, JS runtime, test videa
 - [ ] `/nastaveni`:
   - [ ] všechny 4 stránky se otevřou;
   - [ ] výběr kanálu se uloží;
@@ -624,11 +630,13 @@ sudo systemctl edit discordbot    # vložit:
 - [ ] `/soukromi` – přepínače fungují
 - [ ] `/profile`, `/leaderboard` – stará XP a hodiny sedí
 - [ ] `/play` + tlačítka přehrávače, `/voicetest` (hudba má nízkou prioritu, ale zapiš výsledek)
-- [ ] `/freegames` – **parsery Epic, GamerPower a PS Plus nešlo ověřit živě** (vývojové prostředí
-      nemělo přístup na tyhle API); otestované jsou jen na vzorcích
+- [x] hry zdarma živě na Pi (21. 12.): Epic, Steam, GOG i PlayStation `ok` – Demonic Mahjong (Epic),
+      Dwarven Realms (Steam), PS Plus prosinec, Epic „brzy“: Mystery Game 7. GOG zrovna nic neměl.
+- [ ] `/freegames` v Discordu – vzhled zprávy
 - [ ] spusť hru → požehnání přijde 1×; podruhé ten den už ne; v noci ne
 - [ ] ranní zpráva v 9:00 a večerní ve 22:00 přijdou jen jednou
-- [ ] restart (`sudo systemctl restart discordbot`) proběhne bez opětovného převodu dat
+- [x] restart (`sudo systemctl restart discordbot`) proběhne bez opětovného převodu dat
+      a se „Slash příkazy beze změny – sync přeskočen“
 
 **Návrat na v2, když by se něco pokazilo:**
 
@@ -640,9 +648,9 @@ sudo systemctl edit discordbot    # vložit:
    python tools/export_v2.py --replace
    ```
 
-2. **Na počítači** pošli na Pi `bot.py` z v2 (větev `main`) stejnou cestou jako obvykle. Hook
-   reaguje na commit, takže ho spusť ručně, nebo `bot.py` zkopíruj.
-   - Složka `jesusbot/` na Pi může zůstat, v2 ji ignoruje.
+2. **Na počítači** nasaď v2: `scripts/deploy.sh v2.8.3` (nebo `main`). Kontrola na Pi odmítne v2,
+   dokud krok 1 neproběhl.
+   - Checkout smaže `jesusbot/` a další soubory v3; `storage/` zůstane.
    - v2 potřebuje `requests` a `pytz`. V `.venv` zůstaly, jinak `pip install requests pytz`.
 3. **Na Pi** bota znovu spusť: `sudo systemctl start discordbot`.
 
@@ -682,16 +690,12 @@ v3 fáze 1: spouštěč, panel /nastaveni, role pro nováčky, bez rolí za hran
 
 ### 9.2 Nasazování kódu (post-commit hook)
 
-Kód posílá na Pi hook z počítače uživatele (sekce 4.1). Bot si ho **nestahuje**: žádný `git pull`,
-tlačítko „Aktualizovat" ani `BOT_UPDATE_MODE`. Uživatel to teď nechce, možná někdy později.
+Kód se nasazuje `git push` z počítače (sekce 4.1). Bot si ho **nestahuje**: žádný `git pull`,
+tlačítko „Aktualizovat" ani `BOT_UPDATE_MODE`.
 
-Co pomůže i při nasazování hookem:
-- **`python -m jesusbot --selftest`** (přidat do `launcher.py`):
-  - načte obsah a naimportuje všechny cogy;
-  - zkusí migrace na kopii databáze;
-  - skončí 0 = OK, jinak kód chyby.
-
-  Hook ho může spustit na Pi po nahrání a **restartovat jen když projde**.
+- ✅ **Kontrola před restartem** je hotová jako `scripts/pi-hooks/selftest.py` (běží v `pre-receive`
+  nad kopií živých dat). Případný `python -m jesusbot --selftest` by ho mohl nahradit, aby byl
+  verzovaný přímo s kódem bota.
 - **Bezpečnější nasazení** (volitelné):
   - hook nahraje kód do `releases/<sha>/`, spustí selftest a teprve pak přepne odkaz
     `current` → nová verze;
@@ -828,19 +832,17 @@ Záloha: `sudo apt install quickjs`. Ověřit, že ho yt-dlp přijme (verze z ap
 
 ## 13. Rizika a neověřené věci
 
-- **Nic z v3 zatím neběželo na Discordu.** Testy pokrývají logiku a limity Discordu, ne skutečné
-  klikání. Hlavně ověřit:
+- **v3 běží na Pi od 21. 12., ale klikání v Discordu zatím nikdo nezkoušel.** Hlavně ověřit:
   - panel `/nastaveni` (Components V2);
   - roli pro nováčky;
   - přehrávač;
   - ranní a večerní zprávy.
-- **Živá API her zdarma** (Epic, GamerPower, PS blog) neověřená, parsery jsou psané obranně
-  podle známých formátů. Když zdroj formát změní, vrátí méně her, ale nespadne.
+- **Živá API her zdarma** ověřená na Pi 21. 12. (všechny 4 zdroje). Když zdroj formát změní,
+  vrátí méně her, ale nespadne.
 - **Node 22 na armhf** má u Node.js status „experimental". Když nepůjde, zbývá QuickJS, nebo
   přechod Pi na 64bit OS.
-- **Python na Pi** nepotvrzený (předpoklad 3.11).
-- **Post-commit hook neznámý.** Když posílá jen `bot.py` nebo maže soubory na Pi, v3 nenaběhne
-  nebo by mohla přijít o data. Zkontrolovat před prvním nasazením (4.1).
+- **Bez `RestartPreventExitStatus`** na Pi: když bot skončí s exit 2/3/4, systemd ho restartuje
+  každých 5 s pořád dokola (data to nepoškodí, jen zahltí log). Viz 8.4.
 - **Staré role z v2** na serverech zůstanou viset. Bot je nemaže, správce je může smazat ručně.
 - **Hlášky ke hrám** kontroloval jen Claude. Uživatel by měl projít hlavně drsnou sadu.
 

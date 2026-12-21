@@ -9,10 +9,10 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
 - **Necommituj a nepushuj.** Commity dělá uživatel sám; po dokončeném kroku ohlas, co je hotové,
   a navrhni commit zprávu.
 - Práce na v3 jde do větve `v3-redesign`; `main` je v2.8.3.
-- **Nasazování:** na počítači uživatele s připojením na Pi posílá post-commit hook kód na Pi po
-  každém commitu (commit = nasazení). Na Pi není `git pull` a bot si kód sám nestahuje. Před
-  prvním nasazením v3 zkontroluj hook podle sekce 4.1 plánu: musí poslat celý projekt a nesmí
-  přepsat `storage/`, `.env`, `bot_data*.json` ani `.venv/`.
+- **Nasazování:** `scripts/deploy.sh [commit]` (nebo `git deploy`) pošle commit přes `git push` do
+  repa na Pi (větev `live`). Pi ho nejdřív zkontroluje nad kopií dat, pak nasadí a restartuje bota
+  (sekce 4.1 plánu). Commit sám nic nenasazuje, necommitnuté změny na Pi nedojdou. Bot si kód sám
+  nestahuje. Nasazení = zásah do produkce, dělej ho jen když o to uživatel požádá.
 - Bot běží 24/7 na Raspberry Pi (32bit armhf, nejspíš Bookworm / Python 3.11). Kód musí jít na
   Pythonu 3.9+ (`from __future__ import annotations`, v příkazech `Optional[...]`, žádné `match`).
 - Data uživatelů se nesmí rozbít: `bot_data.json` z v2 se nikdy nepřepisuje, změny schématu jen

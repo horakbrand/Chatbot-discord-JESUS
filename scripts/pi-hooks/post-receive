@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Pi: nasazení po úspěšné kontrole (pre-receive). Rozbalí větev live do APP_DIR,
+# restartuje službu a počká, jestli se bot přihlásí. Instaluje ho scripts/deploy-setup.sh.
+#
+# Checkout přepisuje a maže jen soubory, které jsou v gitu. .env, bot_data*.json,
+# storage/ ani .venv/ v gitu nejsou (hlídá to pre-receive), takže zůstanou beze změny.
+set -uo pipefail
+
+APP_DIR=/opt/discordbot/app
+SERVICE=discordbot
+STATE_DIR=/opt/discordbot/.deploy
+GIT_DIR=$(cd "$(git rev-parse --git-dir)" && pwd)
+ZERO=0000000000000000000000000000000000000000
+
+old="" new=""
+while read -r o n ref; do
+  [ "$ref" = refs/heads/live ] && old=$o new=$n
+done
+[ -n "$new" ] || exit 0
+
+git --git-dir="$GIT_DIR" --work-tree="$APP_DIR" checkout -f -q live || {
+  echo "❌ Rozbalení kódu do $APP_DIR selhalo."
+  exit 1
+}
+mkdir -p "$STATE_DIR"
+echo "$(date '+%F %T') $(git --git-dir="$GIT_DIR" log -1 --format='%h %s' "$new")" >> "$STATE_DIR/history.log"
+echo "📂 Kód rozbalen do $APP_DIR ($(git --git-dir="$GIT_DIR" log -1 --format='%h' "$new"))"
+
+since=$(date '+%Y-%m-%d %H:%M:%S')
+sudo -n systemctl restart "$SERVICE" || {
+  echo "❌ Restart služby $SERVICE selhal."
+  exit 1
+}
+echo "🔄 Služba $SERVICE restartována, čekám na přihlášení bota…"
+
+ok=""
+for _ in $(seq 1 60); do
+  sleep 2
+  logs=$(sudo -n journalctl -u "$SERVICE" --since "$since" --no-pager -o cat 2>/dev/null)
+  if grep -q "Bot je přihlášen" <<<"$logs"; then
+    ok=1
+    break
+  fi
+done
+
+echo "── log od restartu ──"
+sudo -n journalctl -u "$SERVICE" --since "$since" --no-pager -o cat 2>/dev/null | tail -n 40
+echo "─────────────────────"
+if [ -n "$ok" ]; then
+  echo "✅ Nasazeno, bot běží."
+else
+  echo "⚠️ Bot se do 2 minut nepřihlásil – podívej se do logu výš."
+  if [ "$old" != "$ZERO" ]; then
+    echo "   Návrat na předchozí verzi (z počítače): scripts/deploy.sh ${old:0:7}"
+  fi
+  exit 1
+fi
