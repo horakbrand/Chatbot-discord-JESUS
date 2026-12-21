@@ -132,6 +132,14 @@ async def test_no_game_role_commands_or_settings(bot: JesusBot):
     assert GUILD_DEFAULTS["roles.join"] is None  # role pro nováčky je ve výchozím stavu vypnutá
 
 
+async def test_removed_v2_commands_stay_removed(bot: JesusBot):
+    """Rozhodnutí 21. 12. 2026: zbytečné příkazy z v2 jsou pryč (a /commands = /help)."""
+    names = {c.name for c in _all_commands(bot)}
+    removed = {"verse", "bless", "rollblessing", "versfight", "commands"}
+    assert not names & removed, sorted(names & removed)
+    assert not any("Požehnat" in n for n in names), "kontextové menu Požehnat je zrušené"
+
+
 async def test_close_saves_state_and_closes_db(bot: JesusBot):
     await bot.close()
     assert bot.db._conn is None  # WAL checkpoint proběhl a spojení je zavřené

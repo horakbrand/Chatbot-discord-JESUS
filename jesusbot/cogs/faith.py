@@ -1,18 +1,19 @@
-"""Víra: verše se sérií, požehnání, modlitby, ranní a večerní zprávy."""
+"""Víra: modlitby, ranní a večerní zprávy s veršem.
+
+/verse, /bless, /rollblessing a menu „Požehnat“ z v2 jsou od v3 pryč (rozhodnutí 21. 12. 2026).
+Požehnání ke hrám posílá presence.py.
+"""
 
 from __future__ import annotations
 
-import datetime as dt
 import logging
 import random
-import time
 from typing import TYPE_CHECKING, List, Optional
 
 import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
-from ..content import Verse
 from ..core import calendar
 from ..core.ui import Colors, embed, error_embed, respond, truncate
 
@@ -21,41 +22,6 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-STREAK_MILESTONES = {
-    1: "✨ První den! Pokračuj zítra.",
-    3: "🌟 3 dny! Bůh tě vidí a chválí.",
-    7: "⭐ Týden! Tvá věrnost je krásná.",
-    14: "💫 Dva týdny! Sláva tobě věrnému!",
-    30: "🏆 Měsíc věry! Bůh tě požehná.",
-    60: "👑 Dva měsíce! Jsi příkladem víry.",
-    90: "🎖️ Tři měsíce! Nebeské zástupy tě chválí!",
-    180: "🕊️ Půl roku! Neuvěřitelná věrnost.",
-    365: "🌈 Celý rok! Tvá věrnost je vzorem pro všechny!",
-}
-ROLL_COOLDOWN = 3600
-
-
-def verse_embed(content, verse: Verse, title: str = "📖 Verš dne", color: int = Colors.GOLD) -> discord.Embed:
-    e = embed(title, f"*„{verse.text}“*\n\n— **{verse.ref}**", color)
-    e.set_footer(text=f"✝️ Ježíš Bot · {content.translation}")
-    return e
-
-
-class AnotherVerse(discord.ui.View):
-    """Tlačítko pro další (náhodný) verš – odpověď vidí jen ten, kdo klikl."""
-
-    def __init__(self, cog: Faith, topic: Optional[str]) -> None:
-        super().__init__(timeout=600)
-        self.cog = cog
-        self.topic = topic
-        self.seen: List[str] = []
-
-    @discord.ui.button(label="Jiný verš", emoji="🎲", style=discord.ButtonStyle.secondary)
-    async def another(self, interaction: discord.Interaction, _: discord.ui.Button) -> None:
-        v = self.cog.bot.content.random_verse(self.topic, exclude=self.seen)
-        self.seen = (self.seen + [v.ref])[-30:]
-        await respond(interaction, embed=verse_embed(self.cog.bot.content, v, "🎲 Verš pro tebe"), ephemeral=True)
-
 
 class Faith(commands.Cog):
     def __init__(self, bot: JesusBot) -> None:
@@ -63,125 +29,13 @@ class Faith(commands.Cog):
         self.morning.change_interval(time=calendar.local_time(9, 0))
         self.evening.change_interval(time=calendar.local_time(22, 0))
 
-        self.ctx_menu = app_commands.ContextMenu(name="🙏 Požehnat", callback=self.bless_context)
-
     async def cog_load(self) -> None:
-        self.bot.tree.add_command(self.ctx_menu)
         self.morning.start()
         self.evening.start()
 
     async def cog_unload(self) -> None:
-        self.bot.tree.remove_command(self.ctx_menu.name, type=self.ctx_menu.type)
         self.morning.cancel()
         self.evening.cancel()
-
-    # ── /verse ──
-    async def _topic_autocomplete(self, interaction: discord.Interaction, current: str) -> List[app_commands.Choice[str]]:
-        cur = current.lower()
-        return [
-            app_commands.Choice(name=label, value=key)
-            for key, label in self.bot.content.topics.items()
-            if cur in key or cur in label.lower()
-        ][:25]
-
-    async def _update_streak(self, user_id: int) -> tuple:
-        """Vrátí (série, nový_den?, rekord). Jedna transakce – žádné ztracené dny."""
-        today = calendar.today()
-
-        def _do(conn):
-            row = conn.execute("SELECT streak_count, streak_last, streak_best FROM users WHERE user_id = ?", (user_id,)).fetchone()
-            count, last, best = (row[0], row[1], row[2]) if row else (0, None, 0)
-            if last == today.isoformat():
-                return count, False, best
-            count = count + 1 if last == (today - dt.timedelta(days=1)).isoformat() else 1
-            best = max(best, count)
-            conn.execute(
-                "INSERT INTO users(user_id, streak_count, streak_last, streak_best) VALUES(?,?,?,?) "
-                "ON CONFLICT(user_id) DO UPDATE SET streak_count=excluded.streak_count, "
-                "streak_last=excluded.streak_last, streak_best=excluded.streak_best",
-                (user_id, count, today.isoformat(), best),
-            )
-            return count, True, best
-
-        return await self.bot.db.transaction(_do)
-
-    @app_commands.command(name="verse", description="Verš dne (a tvoje denní série) – nebo verš na téma")
-    @app_commands.describe(tema="Téma verše (útěcha, odvaha, láska…)")
-    @app_commands.autocomplete(tema=_topic_autocomplete)
-    async def verse(self, interaction: discord.Interaction, tema: Optional[str] = None) -> None:
-        content = self.bot.content
-        if tema and tema not in content.topics:
-            tema = next((k for k, v in content.topics.items() if tema.lower() in v.lower()), None)
-        if tema:
-            v = content.random_verse(tema)
-            title = f"📖 {content.topics[tema]}"
-        else:
-            salt = str(interaction.guild_id or "")
-            v = content.verse_of_day(calendar.today(), salt=salt)
-            title = "📖 Verš dne"
-        e = verse_embed(content, v, title)
-
-        count, new_day, best = await self._update_streak(interaction.user.id)
-        if new_day:
-            await self.bot.award_xp(interaction.user.id, "verse", guild=interaction.guild)
-            milestone = STREAK_MILESTONES.get(count)
-            text = f"**{count}.** den v řadě" + (f"\n{milestone}" if milestone else "")
-            if count == best and count > 1 and not milestone:
-                text += " – tvůj rekord! 🏅"
-        else:
-            text = f"**{count}.** den v řadě · dnešní verš už máš ✅"
-        e.add_field(name="🔥 Série", value=text, inline=False)
-        await respond(interaction, embed=e, view=AnotherVerse(self, tema))
-
-    # ── /bless ──
-    @app_commands.command(name="bless", description="Pošli požehnání sobě nebo někomu jinému")
-    @app_commands.describe(uzivatel="Komu požehnat (nech prázdné pro sebe)", tema="Druh požehnání")
-    @app_commands.choices(tema=[
-        app_commands.Choice(name="✨ Obecné", value="obecne"),
-        app_commands.Choice(name="🎮 Hraní", value="hrani"),
-        app_commands.Choice(name="📚 Škola", value="skola"),
-        app_commands.Choice(name="💼 Práce", value="prace"),
-        app_commands.Choice(name="❤️‍🩹 Zdraví", value="zdravi"),
-    ])
-    async def bless(
-        self,
-        interaction: discord.Interaction,
-        uzivatel: Optional[discord.User] = None,
-        tema: Optional[app_commands.Choice[str]] = None,
-    ) -> None:
-        await self._send_blessing(interaction, uzivatel or interaction.user, tema.value if tema else None)
-
-    async def _send_blessing(self, interaction: discord.Interaction, target: discord.abc.User, category: Optional[str]) -> None:
-        content = self.bot.content
-        if category is None:
-            season = calendar.season_for()
-            category = {"christmas": "vanoce", "easter": "velikonoce"}.get(season.key, "obecne")
-        tone = self.bot.settings.guild(interaction.guild_id, "tone") if interaction.guild_id else "cisty"
-        text = content.blessing(category, tone)
-        if target.id == interaction.user.id:
-            desc = f"🙏 {target.mention}\n\n{text}"
-        else:
-            desc = f"🙏 {interaction.user.mention} ti posílá požehnání, {target.mention}!\n\n{text}"
-        await respond(interaction, embed=embed(None, desc, Colors.GOLD))
-        await self.bot.award_xp(interaction.user.id, "command", guild=interaction.guild)
-
-    # ── /rollblessing ──
-    @app_commands.command(name="rollblessing", description="Hoď si na požehnání – běžné, vzácné, epické… (1× za hodinu)")
-    async def rollblessing(self, interaction: discord.Interaction) -> None:
-        key = f"roll:{interaction.user.id}"
-        left = await self.bot.db.cooldown_left(key, time.time())
-        if left > 0:
-            mins = max(1, int(left // 60))
-            await respond(interaction, embed=error_embed(f"Další hod můžeš za **{mins} min**. ⏳"), ephemeral=True)
-            return
-        await self.bot.db.cooldown_set(key, time.time() + ROLL_COOLDOWN)
-        tier, text = self.bot.content.roll_blessing()
-        colors = {"bezne": 0x95A5A6, "vzacne": 0x3498DB, "epicke": 0x9B59B6, "legendarni": 0xF1C40F}
-        e = embed(f"🎲 {tier.label}", f"{interaction.user.mention}\n\n{text}", colors.get(tier.key, Colors.GOLD))
-        if tier.xp:
-            await self.bot.award_xp(interaction.user.id, "game", amount=tier.xp, guild=interaction.guild)
-            e.set_footer(text=f"+{tier.xp} XP · ✝️ Ježíš Bot")
-        await respond(interaction, embed=e)
 
     # ── /modlitba ──
     async def _prayer_autocomplete(self, interaction: discord.Interaction, current: str) -> List[app_commands.Choice[str]]:
@@ -210,13 +64,6 @@ class Faith(commands.Cog):
         e = embed(f"{prayer.emoji} {prayer.title}", prayer.text, Colors.PRAYER)
         await respond(interaction, embed=e, ephemeral=soukrome)
         await self.bot.award_xp(interaction.user.id, "prayer", guild=interaction.guild)
-
-    # ── kontextové menu „Požehnat“ ──
-    async def bless_context(self, interaction: discord.Interaction, user: discord.User) -> None:
-        if user.bot:
-            await respond(interaction, embed=error_embed("Boti požehnání nepotřebují – ale děkujeme! 😇"), ephemeral=True)
-            return
-        await self._send_blessing(interaction, user, None)
 
     # ── ranní / večerní zprávy ──
     async def _broadcast(self, key: str, build) -> None:

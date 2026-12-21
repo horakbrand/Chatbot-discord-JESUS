@@ -185,15 +185,6 @@ class Word:
     hint: str
 
 
-@dataclass(frozen=True)
-class RollTier:
-    key: str
-    label: str
-    weight: int
-    xp: int
-    texts: Tuple[str, ...]
-
-
 # ──────────────────────────────────────────────────────────────────────────────
 #  Content
 # ──────────────────────────────────────────────────────────────────────────────
@@ -205,7 +196,6 @@ class Content:
         self.prayer_categories: Dict[str, str] = {}
         self.prayers: List[Prayer] = []
         self.blessing_categories: Dict[str, dict] = {}
-        self.roll_tiers: List[RollTier] = []
         self.genres: Dict[str, Genre] = {}
         self.games: List[Game] = []
         self.quiz_levels: Dict[int, str] = {}
@@ -268,11 +258,6 @@ class Content:
         if tone == "drsny":
             pool += cat.get("drsny", [])
         return self._pick(f"bless:{category}", pool, rng)
-
-    def roll_blessing(self, rng: Optional[random.Random] = None) -> Tuple[RollTier, str]:
-        rng = rng or random
-        tier = rng.choices(self.roll_tiers, weights=[t.weight for t in self.roll_tiers], k=1)[0]
-        return tier, rng.choice(tier.texts)
 
     # ── hry ──────────────────────────────────────────────────────────────────
     def match_game(self, name: str) -> GameMatch:
@@ -476,13 +461,6 @@ def load_content(base_dir: Optional[Path] = None, extra_dir: Optional[Path] = No
     for req in ("obecne", "hrani"):
         if req not in c.blessing_categories:
             problems.append(f"blessings.json: chybí kategorie {req}")
-    for key, tier in bd.get("roll", {}).items():
-        texts = _strs(tier.get("texts"), f"blessings.roll.{key}", problems)
-        if texts:
-            c.roll_tiers.append(RollTier(key=key, label=tier.get("label", key), weight=int(tier.get("weight", 1)),
-                                         xp=int(tier.get("xp", 0)), texts=tuple(texts)))
-    if not c.roll_tiers:
-        problems.append("blessings.json: chybí roll")
 
     # hry
     gd = _read(base / "games.json")
@@ -551,5 +529,5 @@ def load_content(base_dir: Optional[Path] = None, extra_dir: Optional[Path] = No
 
 __all__ = [
     "Content", "ContentError", "Verse", "Prayer", "Game", "Genre", "GameMatch",
-    "QuizQuestion", "Quote", "Word", "RollTier", "load_content", "normalize", "stable_index",
+    "QuizQuestion", "Quote", "Word", "load_content", "normalize", "stable_index",
 ]

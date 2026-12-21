@@ -119,12 +119,6 @@ def test_prayer_search(content):
     assert len(content.search_prayers("")) <= 25
 
 
-def test_roll_blessing_weights(content):
-    rng = random.Random(2)
-    tiers = [content.roll_blessing(rng)[0].key for _ in range(2000)]
-    assert tiers.count("bezne") > tiers.count("legendarni")
-
-
 def test_extra_games_from_admin_file(tmp_path):
     (tmp_path / "games.json").write_text(
         json.dumps({"games": [

@@ -25,10 +25,7 @@ log = logging.getLogger(__name__)
 
 HELP_SECTIONS = [
     ("📖 Víra", [
-        ("/verse [téma]", "verš dne a tvoje denní série"),
         ("/modlitba [název]", "Otče náš, ranní, před zkouškou, za nemocné…"),
-        ("/bless [uživatel]", "požehnání pro tebe nebo kamaráda"),
-        ("/rollblessing", "hoď si na vzácné požehnání (1× za hodinu)"),
     ]),
     ("🎵 Hudba", [
         ("/play <odkaz nebo název>", "YouTube video, playlist i vyhledávání (také /yt)"),
@@ -38,7 +35,6 @@ HELP_SECTIONS = [
     ]),
     ("🎮 Hry a statistiky", [
         ("/biblicquiz", "kvíz – sám nebo s ostatními"),
-        ("/versfight <soupeř>", "veršový duel, hlasují ostatní"),
         ("/profile · /leaderboard", "tvůj level, XP, hry a žebříček serveru"),
         ("/serverstats · /weeklysummary", "statistiky serveru a týdne"),
         ("/freegames", "hry zdarma (Epic, Steam, GOG, PS Plus)"),
@@ -67,16 +63,12 @@ class Admin(commands.Cog):
         e = embed("✝️ Ježíš Bot – co umím", "Všechny příkazy začínají lomítkem `/`. Odpovědi s chybami vidíš jen ty.", Colors.GOLD)
         for title, items in HELP_SECTIONS:
             e.add_field(name=title, value="\n".join(f"`{c}` – {d}" for c, d in items), inline=False)
-        e.add_field(name="🖱️ Tip", value="Pravým klikem na uživatele → **Aplikace** → 🙏 Požehnat / 👤 Profil.", inline=False)
+        e.add_field(name="🖱️ Tip", value="Pravým klikem na uživatele → **Aplikace** → 👤 Profil.", inline=False)
         e.set_footer(text=f"v{__version__} „{CODENAME}“ · ✝️ Ježíš Bot")
         return e
 
     @app_commands.command(name="help", description="Co bot umí – přehled příkazů")
     async def help(self, interaction: discord.Interaction) -> None:
-        await respond(interaction, embed=self.help_embed(), ephemeral=True)
-
-    @app_commands.command(name="commands", description="Přehled všech příkazů (stejné jako /help)")
-    async def commands_cmd(self, interaction: discord.Interaction) -> None:
         await respond(interaction, embed=self.help_embed(), ephemeral=True)
 
     # ── /version ──

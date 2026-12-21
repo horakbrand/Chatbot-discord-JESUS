@@ -2,6 +2,9 @@
 
 XP zůstává jedno na uživatele (jako ve v2, žádná data se nedělí), ale žebříček
 serveru ukazuje jen jeho členy. Level se počítá vždy z aktuálního XP (#4).
+
+Série veršů (/verse) je od v3 pryč. Sloupce streak_* v tabulce users zůstávají kvůli
+exportu zpět do v2 (tools/export_v2.py), bot je jen už nezobrazuje.
 """
 
 from __future__ import annotations
@@ -57,7 +60,7 @@ class Stats(commands.Cog):
         return discord.utils.escape_markdown(m.display_name) if m else f"<@{uid}>"
 
     # ── /profile ──
-    @app_commands.command(name="profile", description="Profil: level, XP, série veršů a nejhranější hry")
+    @app_commands.command(name="profile", description="Profil: level, XP a nejhranější hry")
     @app_commands.describe(uzivatel="Čí profil zobrazit (prázdné = tvůj)")
     async def profile(self, interaction: discord.Interaction, uzivatel: Optional[discord.User] = None) -> None:
         await self._send_profile(interaction, uzivatel or interaction.user)
@@ -70,8 +73,7 @@ class Stats(commands.Cog):
             await respond(interaction, embed=error_embed("Boti profil nemají."), ephemeral=True)
             return
         db = self.bot.db
-        row = await db.fetchone("SELECT xp, streak_count, streak_last, streak_best FROM users WHERE user_id = ?", (target.id,))
-        xp = int(row["xp"]) if row else 0
+        xp = int(await db.fetchval("SELECT xp FROM users WHERE user_id = ?", (target.id,), 0) or 0)
         info = level_info(xp)
         games = await db.fetchall(
             "SELECT game, hours FROM game_hours WHERE user_id = ? ORDER BY hours DESC LIMIT 5", (target.id,)
@@ -86,11 +88,6 @@ class Stats(commands.Cog):
             value=f"{progress_bar(info.progress, 14)}\n**{xp:,}** XP · do dalšího levelu {info.ceiling - xp:,} XP".replace(",", " "),
             inline=False,
         )
-        streak = int(row["streak_count"]) if row else 0
-        last = row["streak_last"] if row else None
-        alive = last in (calendar.today().isoformat(), (calendar.today() - dt.timedelta(days=1)).isoformat())
-        best = int(row["streak_best"]) if row else 0
-        e.add_field(name="🔥 Série veršů", value=f"{streak if alive else 0} dní (rekord {best})")
         if interaction.guild:
             rank = await self._rank_of(interaction.guild, target.id)
             if rank:
@@ -114,30 +111,22 @@ class Stats(commands.Cog):
         return None
 
     # ── /leaderboard ──
-    @app_commands.command(name="leaderboard", description="Žebříček serveru – XP, odehrané hodiny nebo série veršů")
+    @app_commands.command(name="leaderboard", description="Žebříček serveru – XP nebo odehrané hodiny")
     @app_commands.describe(podle="Podle čeho řadit")
     @app_commands.choices(podle=[
         app_commands.Choice(name="⭐ XP", value="xp"),
         app_commands.Choice(name="🎮 Odehrané hodiny", value="hours"),
         app_commands.Choice(name="📅 Hodiny tento týden", value="weekly"),
-        app_commands.Choice(name="🔥 Série veršů", value="streak"),
     ])
     @app_commands.guild_only()
     async def leaderboard(self, interaction: discord.Interaction, podle: Optional[app_commands.Choice[str]] = None) -> None:
         guild = interaction.guild
         assert guild is not None
         kind = podle.value if podle else "xp"
-        today = calendar.today()
-        yesterday = (today - dt.timedelta(days=1)).isoformat()
         queries = {
             "xp": ("⭐ Žebříček XP", "SELECT user_id, xp FROM users ORDER BY xp DESC"),
             "hours": ("🎮 Nejvíc odehráno", "SELECT user_id, SUM(hours) FROM game_hours GROUP BY user_id ORDER BY 2 DESC"),
             "weekly": ("📅 Nejvíc odehráno tento týden", "SELECT user_id, hours FROM weekly_hours ORDER BY hours DESC"),
-            "streak": (
-                "🔥 Nejdelší série veršů",
-                f"SELECT user_id, streak_count FROM users WHERE streak_last IN ('{today.isoformat()}', '{yesterday}') "
-                "ORDER BY streak_count DESC",
-            ),
         }
         title, sql = queries[kind]
         ranked = await self._ranked(guild, sql)
@@ -149,8 +138,6 @@ class Stats(commands.Cog):
             if kind == "xp":
                 info = level_info(int(value))
                 val = f"**{int(value):,}** XP · {info.title}".replace(",", " ")
-            elif kind == "streak":
-                val = f"**{int(value)}** dní"
             else:
                 val = f"**{fmt_hours(value)}**"
             lines.append(f"{medal(i)} {self._name(guild, uid)} – {val}")
@@ -184,7 +171,6 @@ class Stats(commands.Cog):
         e.add_field(name="⭐ Získáno XP", value=f"{int(c.get('xp_total', 0)):,}".replace(",", " "))
         e.add_field(name="🎮 Odehráno", value=fmt_hours(sum(per_game.values())))
         e.add_field(name="🧠 Kvízů", value=str(int(c.get("quizzes", 0))))
-        e.add_field(name="⚔️ Duelů", value=str(int(c.get("duels", 0))))
         if top:
             e.add_field(
                 name="🔥 Nejhranější hry",

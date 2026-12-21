@@ -59,7 +59,7 @@ python bot.py
 
 Bot by se měl přihlásit: `Bot je přihlášen jako ...`
 
-Otestuj v Discordu: `/commands`, `/verse`, `/yt https://www.youtube.com/watch?v=dQw4w9WgXcQ`
+Otestuj v Discordu: `/help`, `/modlitba`, `/yt https://www.youtube.com/watch?v=dQw4w9WgXcQ`
 
 > Existují i hotové instalační skripty – `scripts/install-desktop.sh` (Linux/macOS) a `scripts/install.bat` (Windows) – dělají kroky 2–4 automaticky.
 
@@ -140,7 +140,7 @@ chmod 600 .env      # jen vlastník smí číst
 python3 bot.py
 ```
 
-Zastav pomocí `Ctrl+C`, jakmile vidíš `Bot je přihlášen jako ...` a `/commands` funguje v Discordu.
+Zastav pomocí `Ctrl+C`, jakmile vidíš `Bot je přihlášen jako ...` a `/help` funguje v Discordu.
 
 ### 4) Vytvoř systemd službu
 
@@ -213,7 +213,7 @@ journalctl -u discordbot -f
 - [ ] `pip install -r config/requirements.txt` proběhlo bez chyb
 - [ ] `.env` obsahuje platný `DISCORD_TOKEN`
 - [ ] Privileged Intents zapnuté v Developer Portalu (Presence, Server Members, Message Content)
-- [ ] `python bot.py` se přihlásí a `/commands` odpoví v Discordu
+- [ ] `python bot.py` se přihlásí a `/help` odpoví v Discordu
 - [ ] (produkce) systemd služba je `enabled` a `active (running)`
 
 Něco nefunguje? → [docs/TROUBLESHOOTING.md](TROUBLESHOOTING.md)

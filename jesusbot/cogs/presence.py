@@ -32,11 +32,11 @@ TRACK_MINUTES = 5
 EVERY_MODE_COOLDOWN = 3600
 
 STATUSES = [
-    "📖 /verse – verš dne",
     "🎵 /play – hudba z YouTube",
     "🙏 /modlitba – modlitby",
-    "🎲 /rollblessing – zkus štěstí",
     "🧠 /biblicquiz – biblický kvíz",
+    "🎁 /freegames – hry zdarma",
+    "❓ /help – co umím",
 ]
 
 

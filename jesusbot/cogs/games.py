@@ -1,7 +1,7 @@
-"""Minihry: biblický kvíz a veršový duel.
+"""Minihry: biblický kvíz.
 
 Kvíz je jedna zpráva, která se postupně upravuje (v2 poslala 10 zpráv + 10 odpovědí).
-Duel se hlasuje tlačítky – jeden hlas na osobu (v2 počítala reakce, šlo podvádět).
+Veršový duel (/versfight) z v2 je od v3 pryč (rozhodnutí 21. 12. 2026).
 """
 
 from __future__ import annotations
@@ -27,7 +27,6 @@ log = logging.getLogger(__name__)
 LETTERS = ["🇦", "🇧", "🇨", "🇩"]
 XP_PER_LEVEL = {1: 2, 2: 3, 3: 5}
 QUIZ_XP_RUNS_PER_DAY = 3  # XP jen z prvních 3 kvízů denně (proti farmení)
-DUEL_XP = 25
 
 
 class QuestionView(discord.ui.View):
@@ -76,28 +75,6 @@ class QuestionView(discord.ui.View):
                     item.style = discord.ButtonStyle.success
                 elif self.answer == i:
                     item.style = discord.ButtonStyle.danger
-
-
-class DuelView(discord.ui.View):
-    def __init__(self, a: discord.abc.User, b: discord.abc.User) -> None:
-        super().__init__(timeout=None)
-        self.a, self.b = a, b
-        self.votes: Dict[int, str] = {}
-
-    async def _vote(self, interaction: discord.Interaction, side: str) -> None:
-        if interaction.user.id in (self.a.id, self.b.id):
-            await respond(interaction, embed=error_embed("Duelanti hlasovat nemůžou – nech to na ostatních. 😇"), ephemeral=True)
-            return
-        self.votes[interaction.user.id] = side
-        await respond(interaction, f"Hlas zapsán pro {'🔴' if side == 'a' else '🔵'}. (Můžeš ho změnit.)", ephemeral=True)
-
-    @discord.ui.button(emoji="🔴", label="Hlasuj", style=discord.ButtonStyle.danger)
-    async def vote_a(self, interaction: discord.Interaction, _: discord.ui.Button) -> None:
-        await self._vote(interaction, "a")
-
-    @discord.ui.button(emoji="🔵", label="Hlasuj", style=discord.ButtonStyle.primary)
-    async def vote_b(self, interaction: discord.Interaction, _: discord.ui.Button) -> None:
-        await self._vote(interaction, "b")
 
 
 class Games(commands.Cog):
@@ -189,7 +166,7 @@ class Games(commands.Cog):
                 res.set_footer(text="Body = XP (první 3 kvízy denně) · ✝️ Ježíš Bot")
         else:
             ratio = score / total if total else 0
-            comment = "🏆 Výborně, znáš Písmo!" if ratio >= 0.9 else "👏 Pěkný výsledek!" if ratio >= 0.6 else "📖 Příště to bude lepší – zkus /verse!"
+            comment = "🏆 Výborně, znáš Písmo!" if ratio >= 0.9 else "👏 Pěkný výsledek!" if ratio >= 0.6 else "📖 Příště to bude lepší!"
             gained = await self._quiz_xp(host.id, xp_points, interaction.guild)
             res = embed("🏁 Konec kvízu", f"**{score}/{total}** správně\n{comment}", Colors.SUCCESS if ratio >= 0.6 else Colors.WARN)
             res.add_field(name="XP", value=f"+{gained}" if gained else "0 (denní limit kvízů s XP vyčerpán)" if xp_points else "0")
@@ -205,40 +182,6 @@ class Games(commands.Cog):
             return 0
         await self.bot.db.counter_add("daily", key, 1)
         return await self.bot.award_xp(user_id, "game", amount=points, guild=guild)
-
-    # ── veršový duel ──
-    @app_commands.command(name="versfight", description="Veršový duel – ostatní hlasují, čí verš je lepší")
-    @app_commands.describe(souper="S kým se chceš utkat")
-    @app_commands.guild_only()
-    async def versfight(self, interaction: discord.Interaction, souper: discord.Member) -> None:
-        me = interaction.user
-        if souper.bot or souper.id == me.id:
-            await respond(interaction, embed=error_embed("Vyber si skutečného soupeře (ne sebe ani bota)."), ephemeral=True)
-            return
-        content = self.bot.content
-        v1 = content.random_verse()
-        v2 = content.random_verse(exclude=[v1.ref])
-        view = DuelView(me, souper)
-        e = embed("⚔️ Veršový duel", f"{me.mention} vs {souper.mention}\nHlasujte tlačítky – máte **30 s**!", Colors.ERROR)
-        e.add_field(name=f"🔴 {me.display_name}", value=f"*„{truncate(v1.text, 400)}“*\n— {v1.ref}", inline=False)
-        e.add_field(name=f"🔵 {souper.display_name}", value=f"*„{truncate(v2.text, 400)}“*\n— {v2.ref}", inline=False)
-        await interaction.response.send_message(embed=e, view=view)
-        await asyncio.sleep(30)
-        view.stop()
-        a = sum(1 for s in view.votes.values() if s == "a")
-        b = sum(1 for s in view.votes.values() if s == "b")
-        winner = me if a > b else souper if b > a else None
-        if winner:
-            await self.bot.award_xp(winner.id, "duel", amount=DUEL_XP, guild=interaction.guild)
-            result = f"🏆 Vítězí {winner.mention}! (+{DUEL_XP} XP)"
-        else:
-            result = "🤝 Remíza – oba verše jsou krásné."
-        e.description = f"{me.mention} vs {souper.mention}\n\n**Hlasy:** 🔴 {a} : {b} 🔵\n{result}"
-        try:
-            await interaction.edit_original_response(embed=e, view=None)
-        except discord.HTTPException:
-            pass
-        await self.bot.bump(interaction.guild_id, "duels")
 
 
 async def setup(bot: JesusBot) -> None:

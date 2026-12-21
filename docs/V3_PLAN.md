@@ -6,10 +6,11 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
 **Stav k 21. 12. 2026:**
 
-- **Fáze 1 je hotová a od 21. 12. 23:36 běží na Raspberry Pi** (commit `575d425`). Data z v2 převedená,
-  ověřeno: start, převod dat, restart, živá API her zdarma, YouTube + FFmpeg (sekce 8.5).
-- Zbývá ověřit klikání v Discordu (`/nastaveni`, role pro nováčky, přehrávač…), viz 8.5.
-- Nasazování je nově přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
+- **Fáze 1 je hotová, od 21. 12. 23:36 běží na Raspberry Pi a uživatel ji otestoval v Discordu**
+  (sekce 8.5). Data z v2 převedená.
+- **Úklid příkazů** (21. 12., zatím nenasazený): pryč jsou `/verse`, `/bless`, `/rollblessing`,
+  `/versfight`, `/commands` a menu 🙏 Požehnat. Zbývá 25 příkazů + menu 👤 Profil (sekce 7).
+- Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
 - Části fází 2–4 už jsou napsané (viz u jednotlivých fází).
 - Testy: **174 prošlo** (`pytest`), lint čistý (`ruff`).
 
@@ -46,8 +47,9 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 
 1. ~~Commit a push fáze 1~~ ✅
 2. ~~Zkontrolovat post-commit hook~~ ✅ – nahrazený nasazováním přes `git push` (sekce 4.1).
-3. ~~Nasazení na Pi~~ ✅ 21. 12. Zbývá **ověřit v Discordu** zbytek seznamu 8.5.
-4. Opravit, co se v Discordu ukáže. Oprava = commit + `scripts/deploy.sh`.
+3. ~~Nasazení na Pi~~ ✅ 21. 12., ~~ověření v Discordu~~ ✅ (uživatel: „fáze 1 otestováno“).
+4. ~~Úklid zbytečných příkazů~~ ✅ (sekce 7). **Commit + `scripts/deploy.sh`**, pak v Discordu
+   zkontrolovat, že smazané příkazy zmizely (sync proběhne sám, hash příkazů se změnil).
 5. Pak podle priorit uživatele:
    - **fáze 2** – aktualizace a samooprava;
    - nebo **fáze 3 a 4** – minihry, uvítací karta, zeď modliteb.
@@ -82,7 +84,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 
 | Fáze | Obsah | Stav |
 |---|---|---|
-| 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, **ověřit na Pi** |
+| 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, běží a ověřeno na Pi |
 | 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | 🟡 přehrávač hotový, zbytek ne |
 | 3 | Obsah víry: verše, modlitby, požehnání, katalog her, kvíz v2, nové minihry | 🟡 obsah hotový, minihry ne |
 | 4 | Vzhled: uvítací karta, karta profilu, zeď modliteb, liturgické barvy | 🟡 pravidla proti otravování a panel hotové, zbytek ne |
@@ -110,6 +112,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 21. 12. | Nastavení serveru jen v panelu `/nastaveni` (jako bot Šafář); `/config` a `/setchannel` z v2 zrušené; osobní nastavení je `/soukromi` | zadání uživatele „nastavení chci jako v discordbot-KCDII-RP" |
 | 21. 12. | Hudba má teď nízkou prioritu | uživatel: „jestli hudba přestane jít, tak bych si na to teď vykašlal" |
 | 21. 12. | **Nasazování přes `git push` do bare repa na Pi** (větev `live`, `scripts/deploy.sh`) místo post-commit hooku. Starý hook vypnutý. | uživatel: „jak chceš, co bude lepší“. Commit ≠ nasazení, kontrola nad kopií dat před nasazením, na Pi historie nasazení a návrat jedním příkazem. Pi nepotřebuje přístup na GitHub. |
+| 21. 12. | **Zrušené příkazy:** `/verse` (i se sérií veršů), `/bless`, menu 🙏 Požehnat, `/rollblessing`, `/versfight`. Z dvojice `/help` × `/commands` zůstává **`/help`**. | uživatel: „smazat zbytečné commandy/funkce“. `/help` je název, který lidi zkusí první. Požehnání ke hrám (automatické) zůstává. Série z v2 zůstává v DB (`users.streak_*`) kvůli exportu do v2, bot ji nezobrazuje. Test `test_removed_v2_commands_stay_removed` hlídá, že se nevrátí. |
 
 ---
 
@@ -249,13 +252,13 @@ jesusbot/
     ui.py                  barvy, embed(), respond(), progress_bar, fmt_*, plural (česká množná čísla)
     bot.py                 JesusBot: setup_hook, sync příkazů, award_xp, bump, guild_channel, notify_admins, restart
   cogs/
-    admin.py               /help /commands /version /diag, denní záloha, XP za příkazy
+    admin.py               /help /version /diag, denní záloha, XP za příkazy
     setup_panel.py         /nastaveni (panel správce), /soukromi (panel člena)
     welcome.py             role pro nováčky (on_member_join / po odsouhlasení pravidel)
     music.py               přehrávač, fronta, panel s tlačítky, obnova po restartu
-    faith.py               /verse /bless /rollblessing /modlitba, kontextové menu Požehnat, ranní a večerní zprávy
+    faith.py               /modlitba, ranní a večerní zprávy s veršem
     presence.py            požehnání při spuštění hry, měření hodin, XP za voice, rotace statusu
-    games.py               /biblicquiz /versfight
+    games.py               /biblicquiz
     stats.py               /profile /leaderboard /serverstats /weeklysummary, nedělní souhrn, oznámení levelu
     freegames.py           /freegames, denní přehled
   services/
@@ -351,11 +354,11 @@ Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
 | `meta(key, value)` | `legacy_import`, `command_hash`, `*_last`, `weekly_last_reset`, `weekly_last_reset_at`, `weekly_archive:<týden>`, `weekly_last_reset_legacy` |
 | `guild_settings(guild_id, key, value)` | nastavení serveru (JSON hodnoty), klíče v 6.6 |
 | `user_settings(user_id, key, value)` | soukromí člena |
-| `users(user_id, xp, streak_count, streak_last, streak_best, created_at)` | XP a série veršů (globální) |
+| `users(user_id, xp, streak_count, streak_last, streak_best, created_at)` | XP (globální); série veršů jen z v2 – `/verse` je zrušený, série se nezobrazuje, zůstává kvůli exportu do v2 |
 | `game_hours(user_id, game, hours, last_played)` | odehrané hodiny |
 | `weekly_hours(user_id, hours)` | hodiny za aktuální týden |
 | `counters(scope, key, value)` | statistiky; scope `global`, `guild:<id>`, `daily` |
-| `cooldowns(key, until)` | cooldowny (požehnání ke hrám `gb:…`, rollblessing…), `until` je unix čas REAL |
+| `cooldowns(key, until)` | cooldowny (požehnání ke hrám `gb:…`), `until` je unix čas REAL |
 | `posted_items(guild_id, kind, item_key, posted_at)` | co už bylo posláno (hry zdarma), čistí se po 120 dnech |
 | `daily_games(guild_id, user_id, game, day)` | kdo dnes co hrál (večerní souhrn), drží se 14 dní |
 | `prayer_requests`, `prayer_supporters` | připraveno pro zeď modliteb (fáze 4), zatím nepoužito |
@@ -395,17 +398,17 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
   |---|---|---|
   | music | 1–2 | 20 |
   | voice | 2–5 | 60 |
-  | verse | 3–5 | 1× denně přes sérii |
   | command | 1–3 | 30 |
   | prayer | 2–3 | 300 |
 
-  Kvíz dává XP podle obtížnosti (2/3/5 za správnou odpověď), jen z prvních 3 kvízů za den.
-  Vyhraný duel dává +25.
+  Kvíz dává XP podle obtížnosti (2/3/5 za správnou odpověď), jen z prvních 3 kvízů za den
+  (důvod `game`).
 - **Obsah** (`jesusbot/content/`, kontrolují ho testy):
   - 276 veršů BKR v 17 tématech;
   - 42 modliteb;
-  - požehnání v kategoriích (obecné, hraní, škola, práce, zdraví, Vánoce, Velikonoce) a raritách
-    pro `/rollblessing`;
+  - požehnání (`blessings.json`): jen `obecne` a `hrani` – `hrani` je poslední záchrana u neznámé
+    hry, `obecne` výchozí kategorie. Kategorie škola, práce, zdraví, Vánoce, Velikonoce a rarity
+    patřily k `/bless` a `/rollblessing` a jsou smazané (zůstaly v gitu, commit `0b3a097`);
   - **243 her** ve 24 žánrech, všech 65 her z v2 a uživatelovy hlášky;
   - 184 otázek kvízu ve 3 úrovních;
   - 48 citátů „kdo to řekl";
@@ -483,30 +486,35 @@ Platí na všech serverech.
 
 ---
 
-## 7. Příkazy (30 slash + 2 kontextová menu)
+## 7. Příkazy (25 slash + 1 kontextové menu)
 
 | Modul | Příkazy |
 |---|---|
-| admin | `/help`, `/commands`, `/version`, `/diag` (správci) |
+| admin | `/help`, `/version`, `/diag` (správci) |
 | setup_panel | `/nastaveni` (správci), `/soukromi` |
-| faith | `/verse [tema]`, `/bless [uzivatel] [tema]`, `/rollblessing`, `/modlitba [nazev] [soukrome]`, menu **🙏 Požehnat** |
+| faith | `/modlitba [nazev] [soukrome]` |
 | music | `/play`, `/yt`, `/skip`, `/pause`, `/resume`, `/stop`, `/leave`, `/np`, `/queue`, `/shuffle`, `/remove`, `/loop`, `/voicetest` |
-| games | `/biblicquiz [obtiznost] [pocet] [skupina]`, `/versfight souper` |
-| stats | `/profile`, `/leaderboard [podle]`, `/serverstats`, `/weeklysummary`, menu **👤 Profil** |
+| games | `/biblicquiz [obtiznost] [pocet] [skupina]` |
+| stats | `/profile`, `/leaderboard [podle]` (XP / hodiny / hodiny tento týden), `/serverstats`, `/weeklysummary`, menu **👤 Profil** |
 | freegames | `/freegames` |
 
 - **Proti v2:**
-  - zůstalo 23 z 25 příkazů;
-  - **zrušené** jsou `/config` a `/setchannel`, nahrazuje je `/nastaveni`;
+  - zůstalo 18 z 25 příkazů;
+  - **zrušené:**
+    - `/config` a `/setchannel` – nahrazuje je `/nastaveni`;
+    - `/verse`, `/bless`, `/rollblessing`, `/versfight`, `/commands` (= `/help`) – rozhodnutí
+      21. 12., sekce 3. Spolu s nimi zmizela série veršů v `/profile` a `/leaderboard`
+      a počet duelů v `/serverstats`;
   - **nové** jsou `/help`, `/play`, `/loop`, `/remove`, `/modlitba`, `/nastaveni`, `/soukromi`
-    a obě kontextová menu.
+    a menu 👤 Profil.
+- Zrušené příkazy z Discordu zmizí samy při dalším startu (sync podle hashe, 6.2).
 - Seznam pro `/help` je v `admin.py: HELP_SECTIONS`. Test hlídá, že zmiňuje jen existující příkazy.
 - Limity Discordu (délky popisů, počty voleb, 4000 znaků na příkaz) hlídá
   `tests/test_bot.py::test_commands_fit_discord_limits`.
 
 ---
 
-## 8. Fáze 1 – Základ ✅ (čeká na ověření na Pi)
+## 8. Fáze 1 – Základ ✅ (běží na Pi, ověřeno 21. 12.)
 
 ### 8.1 Hotovo
 
@@ -562,6 +570,7 @@ Platí na všech serverech.
 - Požehnání ke hrám chodí nejvýš 1× denně na hráče a ne v noci. Dřív chodilo při každém spuštění.
 - Bot už nedává role za hraní.
 - `/config` a `/setchannel` jsou pryč, místo nich `/nastaveni`.
+- `/verse` (se sérií), `/bless`, `/rollblessing`, `/versfight` a `/commands` jsou pryč (sekce 7).
 - Odpovědi s chybami a nastavení vidí jen autor.
 
 ### 8.4 Nasazení na Pi (první přechod v2 → v3) ✅ 21. 12. 2026
@@ -609,6 +618,9 @@ sudo systemctl edit discordbot    # vložit:
 
 ### 8.5 Kontrolní seznam na Pi
 
+Klikání v Discordu ověřil uživatel 21. 12. („fáze 1 otestováno“). Otevřená zůstává jen kontrola
+ranní a večerní zprávy, ta se ukáže sama během dne.
+
 - [x] výpis z 4. sekce (architektura, OS, Python, Node) zapsaný sem
 - [x] v logu `✅ Stará data importována …`: 6 uživatelů s XP (součet 987), 1 série, 753 záznamů her
       (9412,2 h), 6 týdenních, 1 server s nastavením, 6 statistik. Top XP sedí s `bot_data.json`,
@@ -617,23 +629,23 @@ sudo systemctl edit discordbot    # vložit:
       synchronizováno, žádná varování kromě Node 18
 - [x] yt-dlp 2026.08.19 + Node 18 (varování) na Pi: odkaz i hledání textem projdou (~2 s, opus),
       FFmpeg stream 8 s audia OK. Ověřeno skriptem na Pi, ne přes Discord.
-- [ ] `/diag` v Discordu: všechny moduly načtené, yt-dlp, FFmpeg, JS runtime, test videa
-- [ ] `/nastaveni`:
-  - [ ] všechny 4 stránky se otevřou;
-  - [ ] výběr kanálu se uloží;
-  - [ ] přepínače fungují;
-  - [ ] Kontrola dává smysl;
-  - [ ] u starých serverů je vidět kanál převzatý z v2.
-- [ ] role pro nováčky:
-  - [ ] vyber roli a připoj testovací účet → roli dostane;
-  - [ ] role s oprávněním správce jde odmítnout.
-- [ ] `/soukromi` – přepínače fungují
-- [ ] `/profile`, `/leaderboard` – stará XP a hodiny sedí
-- [ ] `/play` + tlačítka přehrávače, `/voicetest` (hudba má nízkou prioritu, ale zapiš výsledek)
+- [x] `/diag` v Discordu: všechny moduly načtené, yt-dlp, FFmpeg, JS runtime, test videa
+- [x] `/nastaveni`:
+  - [x] všechny 4 stránky se otevřou;
+  - [x] výběr kanálu se uloží;
+  - [x] přepínače fungují;
+  - [x] Kontrola dává smysl;
+  - [x] u starých serverů je vidět kanál převzatý z v2.
+- [x] role pro nováčky:
+  - [x] vyber roli a připoj testovací účet → roli dostane;
+  - [x] role s oprávněním správce jde odmítnout.
+- [x] `/soukromi` – přepínače fungují
+- [x] `/profile`, `/leaderboard` – stará XP a hodiny sedí
+- [x] `/play` + tlačítka přehrávače, `/voicetest` (hudba má nízkou prioritu, ale zapiš výsledek)
 - [x] hry zdarma živě na Pi (21. 12.): Epic, Steam, GOG i PlayStation `ok` – Demonic Mahjong (Epic),
       Dwarven Realms (Steam), PS Plus prosinec, Epic „brzy“: Mystery Game 7. GOG zrovna nic neměl.
-- [ ] `/freegames` v Discordu – vzhled zprávy
-- [ ] spusť hru → požehnání přijde 1×; podruhé ten den už ne; v noci ne
+- [x] `/freegames` v Discordu – vzhled zprávy
+- [x] spusť hru → požehnání přijde 1×; podruhé ten den už ne; v noci ne
 - [ ] ranní zpráva v 9:00 a večerní ve 22:00 přijdou jen jednou
 - [x] restart (`sudo systemctl restart discordbot`) proběhne bez opětovného převodu dat
       a se „Slash příkazy beze změny – sync přeskočen“
@@ -742,7 +754,8 @@ Záloha: `sudo apt install quickjs`. Ověřit, že ho yt-dlp přijme (verze z ap
 
 ## 10. Fáze 3 – Obsah víry 🟡
 
-**Hotové:** obsah z 6.7, `/verse`, `/bless`, `/rollblessing`, `/modlitba`, `/biblicquiz` v2, `/versfight`.
+**Hotové:** obsah z 6.7, `/modlitba`, `/biblicquiz` v2. (`/verse`, `/bless`, `/rollblessing`
+a `/versfight` byly hotové, ale uživatel je 21. 12. zrušil, sekce 3.)
 
 **Úkoly:**
 
@@ -816,6 +829,7 @@ Záloha: `sudo apt install quickjs`. Ověřit, že ho yt-dlp přijme (verze z ap
     `daily_games`, `prayer_*`.
 - **Dokumentace:**
   - README a `docs/FREE_GAMES.md` ještě zmiňují `/setchannel`, `/config` a role za hraní, opravit;
+    README navíc zrušené `/verse`, `/bless`, `/rollblessing`, `/versfight` a `/commands`;
   - INSTALL: Bookworm, Python 3.11, Node 22;
   - TROUBLESHOOTING;
   - `privacy-policy.md` a `terms-of-service.md`: jaká data bot ukládá, `/mojedata`;
@@ -832,11 +846,8 @@ Záloha: `sudo apt install quickjs`. Ověřit, že ho yt-dlp přijme (verze z ap
 
 ## 13. Rizika a neověřené věci
 
-- **v3 běží na Pi od 21. 12., ale klikání v Discordu zatím nikdo nezkoušel.** Hlavně ověřit:
-  - panel `/nastaveni` (Components V2);
-  - roli pro nováčky;
-  - přehrávač;
-  - ranní a večerní zprávy.
+- **v3 běží na Pi od 21. 12. a klikání v Discordu uživatel ověřil.** Neověřené zůstávají ranní
+  a večerní zprávy (8.5).
 - **Živá API her zdarma** ověřená na Pi 21. 12. (všechny 4 zdroje). Když zdroj formát změní,
   vrátí méně her, ale nespadne.
 - **Node 22 na armhf** má u Node.js status „experimental". Když nepůjde, zbývá QuickJS, nebo
