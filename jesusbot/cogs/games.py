@@ -17,7 +17,7 @@ from discord.ext import commands
 
 from ..content import QuizQuestion
 from ..core import calendar
-from ..core.ui import Colors, embed, error_embed, medal, plural, respond, truncate
+from ..core.ui import Colors, embed, error_embed, medal, plural, respond, season_color, truncate
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -159,7 +159,7 @@ class Games(commands.Cog):
         if group:
             ranking = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
             lines = [f"{medal(n)} **{discord.utils.escape_markdown(names[uid])}** – {pts} b." for n, (uid, pts) in enumerate(ranking, 1)]
-            res = embed("🏁 Konec kvízu", "\n".join(lines) or "Tentokrát nikdo nebodoval. Příště to vyjde! 🙏", Colors.GOLD)
+            res = embed("🏁 Konec kvízu", "\n".join(lines) or "Tentokrát nikdo nebodoval. Příště to vyjde! 🙏", season_color())
             for uid, pts in ranking:
                 await self._quiz_xp(uid, pts, interaction.guild)
             if ranking:

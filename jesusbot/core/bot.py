@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import signal
 import time
 from typing import Dict, Optional
 
@@ -30,11 +31,14 @@ EXTENSIONS = [
     "jesusbot.cogs.faith",
     "jesusbot.cogs.presence",
     "jesusbot.cogs.games",
+    "jesusbot.cogs.minigames",  # /minihra vers | kniha | citat | sibenice
+    "jesusbot.cogs.squad",  # /squadup
     "jesusbot.cogs.stats",
     "jesusbot.cogs.welcome",  # role pro nováčky, uvítací karta, rozloučení
     "jesusbot.cogs.setup_panel",
     "jesusbot.cogs.freegames",
     "jesusbot.cogs.news",
+    "jesusbot.cogs.maintenance",  # samooprava yt-dlp, hlášení verze a pádů
 ]
 
 
@@ -89,6 +93,14 @@ class JesusBot(commands.Bot):
 
         self.tree.on_error = self._on_tree_error
         await self._sync_commands()
+        try:  # systemctl stop/restart → čisté vypnutí (uloží frontu hudby, zavře DB), ne zabití procesu
+            asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, self._on_sigterm)
+        except (NotImplementedError, RuntimeError, AttributeError, ValueError):
+            pass  # Windows
+
+    def _on_sigterm(self) -> None:
+        log.info("SIGTERM – vypínám bota")
+        asyncio.ensure_future(self.close())
 
     async def _sync_commands(self) -> None:
         """Synchronizuje slash příkazy jen když se změnily (Discord má na sync rate limit)."""

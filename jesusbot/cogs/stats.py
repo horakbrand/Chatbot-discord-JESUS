@@ -19,7 +19,19 @@ from discord import app_commands
 from discord.ext import commands, tasks
 
 from ..core import calendar, legacy
-from ..core.ui import Colors, embed, error_embed, fmt_hours, medal, plural, progress_bar, respond, truncate
+from ..core.ui import (
+    Colors,
+    embed,
+    error_embed,
+    fmt_date,
+    fmt_hours,
+    medal,
+    plural,
+    progress_bar,
+    respond,
+    season_color,
+    truncate,
+)
 from ..core.xp import LevelInfo, level_info
 
 if TYPE_CHECKING:
@@ -33,6 +45,58 @@ WEEKLY_KEYS = ("weekly_songs", "weekly_xp", "weekly_hours")
 def fmt_int(n: float) -> str:
     """12345 → „12 345“."""
     return f"{int(n):,}".replace(",", " ")
+
+
+def profile_view(
+    *,
+    name: str,
+    avatar_url: str,
+    xp: int,
+    rank: Optional[int],
+    games: List[Tuple[str, float]],
+    n_games: int,
+    total_hours: float,
+    tracking: bool,
+    member_since: Optional[dt.date] = None,
+    guild_name: Optional[str] = None,
+    color: Optional[int] = None,
+) -> discord.ui.LayoutView:
+    """Karta profilu (Components V2): avatar, level, progress bar, pořadí, nejhranější hry."""
+    info = level_info(xp)
+    view = discord.ui.LayoutView(timeout=None)
+    card = discord.ui.Container(accent_colour=color if color is not None else season_color())
+    card.add_item(discord.ui.Section(
+        f"## 👤 {discord.utils.escape_markdown(truncate(name, 60))}\n**{info.title}** · level **{info.level}**",
+        accessory=discord.ui.Thumbnail(avatar_url, description="Profilový obrázek"),
+    ))
+    pct = round(info.progress * 100)
+    card.add_item(discord.ui.TextDisplay(
+        f"`{progress_bar(info.progress, 16)}` {pct} %\n"
+        f"⭐ **{fmt_int(xp)} XP** · do levelu {info.level + 1} zbývá {fmt_int(info.ceiling - xp)} XP"
+    ))
+    card.add_item(discord.ui.Separator())
+    facts = []
+    if rank:
+        facts.append(f"🏆 **{rank}.** na serveru")
+    if n_games:
+        facts.append(f"🎮 {plural(n_games, 'hra', 'hry', 'her')}")
+        facts.append(f"⏱️ {fmt_hours(total_hours)}")
+    if facts:
+        card.add_item(discord.ui.TextDisplay(" · ".join(facts)))
+    if games:
+        lines = [f"{medal(i)} {discord.utils.escape_markdown(truncate(g, 40))} – {fmt_hours(h)}" for i, (g, h) in enumerate(games, 1)]
+        card.add_item(discord.ui.TextDisplay("### 🎮 Nejhranější hry\n" + "\n".join(lines)))
+    elif not tracking:
+        card.add_item(discord.ui.TextDisplay("-# 🎮 Sledování her má vypnuté v /soukromi."))
+    else:
+        card.add_item(discord.ui.TextDisplay("-# 🎮 Zatím žádné odehrané hry."))
+    footer = []
+    if member_since and guild_name:
+        footer.append(f"na serveru {discord.utils.escape_markdown(truncate(guild_name, 40))} od {fmt_date(member_since)}")
+    footer.append("✝️ Ježíš Bot")
+    card.add_item(discord.ui.TextDisplay("-# " + " · ".join(footer)))
+    view.add_item(card)
+    return view
 
 
 class Stats(commands.Cog):
@@ -84,34 +148,32 @@ class Stats(commands.Cog):
             return
         db = self.bot.db
         xp = int(await db.fetchval("SELECT xp FROM users WHERE user_id = ?", (target.id,), 0) or 0)
-        info = level_info(xp)
         games = await db.fetchall(
             "SELECT game, hours FROM game_hours WHERE user_id = ? ORDER BY hours DESC LIMIT 5", (target.id,)
         )
         total = await db.fetchval("SELECT COALESCE(SUM(hours),0) FROM game_hours WHERE user_id = ?", (target.id,), 0)
         n_games = await db.fetchval("SELECT COUNT(*) FROM game_hours WHERE user_id = ?", (target.id,), 0)
-
-        e = embed(f"👤 {target.display_name}", None, Colors.GOLD)
-        e.set_thumbnail(url=target.display_avatar.url)
-        e.add_field(
-            name=f"{info.title} · level {info.level}",
-            value=f"{progress_bar(info.progress, 14)}\n**{xp:,}** XP · do dalšího levelu {info.ceiling - xp:,} XP".replace(",", " "),
-            inline=False,
+        guild = interaction.guild
+        member = guild.get_member(target.id) if guild else None
+        view = profile_view(
+            name=target.display_name,
+            avatar_url=target.display_avatar.url,
+            xp=xp,
+            rank=await self._rank_of(guild, target.id) if guild else None,
+            games=[(str(g["game"]), float(g["hours"])) for g in games],
+            n_games=int(n_games or 0),
+            total_hours=float(total or 0),
+            tracking=bool(self.bot.settings.user(target.id, "tracking")),
+            member_since=member.joined_at.date() if member is not None and member.joined_at else None,
+            guild_name=guild.name if guild else None,
         )
-        if interaction.guild:
-            rank = await self._rank_of(interaction.guild, target.id)
-            if rank:
-                e.add_field(name="🏆 Pořadí na serveru", value=f"{rank}.")
-        if games:
-            lines = [f"`{fmt_hours(float(g['hours'])):>7}` {truncate(g['game'], 40)}" for g in games]
-            e.add_field(
-                name=f"🎮 Hry ({plural(int(n_games), 'hra', 'hry', 'her')}, celkem {fmt_hours(float(total))})",
-                value="\n".join(lines),
-                inline=False,
-            )
-        elif not self.bot.settings.user(target.id, "tracking"):
-            e.add_field(name="🎮 Hry", value="Sledování her má vypnuté.", inline=False)
-        await respond(interaction, embed=e, ephemeral=ephemeral)
+        try:
+            if interaction.response.is_done():
+                await interaction.followup.send(view=view, ephemeral=ephemeral)
+            else:
+                await interaction.response.send_message(view=view, ephemeral=ephemeral)
+        except discord.HTTPException as e:
+            log.warning("Profil se nepodařilo poslat: %s", e)
 
     async def _rank_of(self, guild: discord.Guild, user_id: int) -> Optional[int]:
         ranked = await self._ranked(guild, "SELECT user_id, xp FROM users ORDER BY xp DESC", limit=100000)
@@ -151,7 +213,7 @@ class Stats(commands.Cog):
             else:
                 val = f"**{fmt_hours(value)}**"
             lines.append(f"{medal(i)} {self._name(guild, uid)} – {val}")
-        e = embed(title, "\n".join(lines), Colors.GOLD)
+        e = embed(title, "\n".join(lines), season_color())
         e.set_footer(text=f"{guild.name} · ✝️ Ježíš Bot")
         await respond(interaction, embed=e)
 
@@ -214,6 +276,8 @@ class Stats(commands.Cog):
         e.add_field(name="🎵 Skladeb", value=fmt_int(c.get("songs_total", 0)))
         e.add_field(name="⭐ XP", value=fmt_int(c.get("xp_total", 0)))
         e.add_field(name="🧠 Kvízů", value=fmt_int(c.get("quizzes", 0)))
+        e.add_field(name="🎲 Miniher", value=fmt_int(c.get("minigames", 0)))
+        e.add_field(name="👥 Part", value=fmt_int(c.get("squads", 0)))
         e.add_field(
             name="📅 Tento týden",
             value=f"⏱️ {fmt_hours(c.get('weekly_hours', 0.0))} · ⭐ {fmt_int(c.get('weekly_xp', 0))} XP · "
@@ -334,7 +398,7 @@ class Stats(commands.Cog):
         member = guild.get_member(user_id)
         if member is None:
             return
-        e = embed(None, f"🎉 **{discord.utils.escape_markdown(member.display_name)}** dosáhl(a) levelu **{info.level}** – {info.title}!", Colors.GOLD)
+        e = embed(None, f"🎉 **{discord.utils.escape_markdown(member.display_name)}** dosáhl(a) levelu **{info.level}** – {info.title}!", season_color())
         e.set_footer(text="Oznámení vypneš v /soukromi · ✝️ Ježíš Bot")
         try:
             await ch.send(embed=e)

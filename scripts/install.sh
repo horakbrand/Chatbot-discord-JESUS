@@ -8,7 +8,8 @@
 #   SERVICE_NAME=discordbot     – název systemd služby
 #
 # Tento skript nainstaluje všechno co je potřeba:
-#   ✅ Systémové balíčky (Python, FFmpeg, Opus, Node.js pro yt-dlp)
+#   ✅ Systémové balíčky (Python, FFmpeg, Opus)
+#   ✅ Node.js 22 pro yt-dlp (scripts/install-node.sh – Node 18 z apt nestačí)
 #   ✅ Virtual environment
 #   ✅ Python závislosti
 #   ✅ Discord bot (git clone)
@@ -117,9 +118,8 @@ info "Systém aktualizován"
 # 4. Instaluj potřebné balíčky
 echo ""
 echo "4️⃣  Instalace systémových balíčků..."
-# nodejs (v2.8.3): yt-dlp od cca YouTube 2026.08 potřebuje JS runtime, jinak extrakce
-# končí "Sign in to confirm you're not a bot". apt balíček dá /usr/bin/node i pro ARM.
-PACKAGES="python3-pip python3-venv ffmpeg libopus0 git nodejs"
+# Node.js se neinstaluje z apt (Bookworm má 18, yt-dlp chce 22+) – viz krok 7b.
+PACKAGES="python3-pip python3-venv ffmpeg libopus0 git curl ca-certificates"
 for pkg in $PACKAGES; do
     if dpkg -l | grep -q "^ii  $pkg"; then
         info "$pkg již nainstalován"
@@ -135,10 +135,8 @@ echo ""
 echo "5️⃣  Ověřování verzí..."
 PYTHON_VER=$(python3 --version | awk '{print $2}')
 FFMPEG_VER=$(ffmpeg -version 2>/dev/null | head -1 | awk '{print $3}')
-NODE_VER=$(node --version 2>/dev/null || echo "N/A")
 info "Python: $PYTHON_VER"
 info "FFmpeg: $FFMPEG_VER"
-info "Node.js: $NODE_VER  (pro yt-dlp JS challenge)"
 
 # 6. Vytvoř složku pro bota
 echo ""
@@ -184,6 +182,19 @@ fi
 
 info "Soubory hotovy"
 
+# 7b. Node.js 22 (yt-dlp ho potřebuje na YouTube)
+echo ""
+echo "7️⃣b Node.js 22 pro yt-dlp..."
+NODE_NOW="$(/opt/nodejs/bin/node --version 2>/dev/null || node --version 2>/dev/null || echo v0)"
+NODE_MAJOR_NOW="$(echo "$NODE_NOW" | sed -E 's/^v([0-9]+).*/\1/')"
+if [ "${NODE_MAJOR_NOW:-0}" -ge 22 ] 2>/dev/null; then
+    info "Node.js $NODE_NOW – OK"
+elif [ -f "$BOTDIR/scripts/install-node.sh" ]; then
+    sudo bash "$BOTDIR/scripts/install-node.sh" || warn "Node.js 22 se nepodařilo nainstalovat – hudba z YouTube nemusí jít (docs/TROUBLESHOOTING.md)"
+else
+    warn "Chybí scripts/install-node.sh – Node.js 22 doinstaluj ručně (docs/INSTALL.md)"
+fi
+
 # 8. Vytvoř venv
 echo ""
 echo "8️⃣  Virtuální prostředí..."
@@ -217,11 +228,11 @@ echo "🔟 Konfigurace .env..."
 if [ -f ".env" ]; then
     warn ".env již existuje"
 else
-    if [ -f "config/.env.example" ]; then
-        cp config/.env.example .env
+    if [ -f ".env.example" ]; then
+        cp .env.example .env
         info ".env vytvořen"
     else
-        error "config/.env.example nenalezen!"
+        error ".env.example nenalezen!"
     fi
 fi
 

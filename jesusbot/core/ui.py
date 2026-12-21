@@ -29,6 +29,13 @@ class Colors:
 FOOTER = "✝️ Ježíš Bot"
 
 
+def season_color() -> int:
+    """Liturgická barva dne – proužek „víra a komunita“ karet (advent fialová, mezidobí zelená…)."""
+    from .calendar import liturgical_color
+
+    return liturgical_color()
+
+
 def embed(
     title: Optional[str] = None,
     description: Optional[str] = None,

@@ -28,10 +28,16 @@ NEWS: List[Release] = [
         changes=(
             "Požehnání ke hrám chodí nejvýš jednou denně a v noci bot mlčí. Vypnout si je můžeš "
             "v **/soukromi** – tam taky vypneš sledování her nebo oznámení levelu.",
+            "Nové minihry: **/minihra** – doplň verš, ze které knihy je verš, kdo to řekl a šibenice. "
+            "Jde to hrát i společně s ostatními v kanálu.",
+            "**/squadup** sežene partu na hraní: kartu s tlačítky Jdu / Nejdu, nikoho neoznačí.",
+            "**/profile** je nová karta s levelem, postupem k dalšímu levelu a nejhranějšími hrami.",
             "Nová hudba: **/play** pustí odkaz i hledání z YouTube, ovládá se tlačítky pod přehrávačem "
             "a fronta přežije i restart bota.",
             "**/modlitba** – Otče náš, ranní a večerní modlitba, před zkouškou, za nemocné a další.",
             "**/serverstats** ukáže, kolik se tu hraje, co se hraje dnes a jak jde tento týden.",
+            "Hry zdarma nově i z itch.io a u Epicu uvidíš, co bude zdarma brzy.",
+            "Barva zpráv se mění podle církevního roku – v adventu fialová, o Vánocích zlatá, v mezidobí zelená.",
             "Nováčky může bot vítat uvítací kartou a s odcházejícími se krátce rozloučí.",
             "Málo používané příkazy (/verse, /bless, /rollblessing, /versfight) zmizely. Co bot umí, "
             "najdeš v **/help**.",

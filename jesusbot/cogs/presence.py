@@ -21,7 +21,7 @@ from discord.ext import commands, tasks
 
 from ..content import normalize
 from ..core import calendar
-from ..core.ui import Colors, embed
+from ..core.ui import embed, season_color
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -35,6 +35,8 @@ STATUSES = [
     "🎵 /play – hudba z YouTube",
     "🙏 /modlitba – modlitby",
     "🧠 /biblicquiz – biblický kvíz",
+    "🎲 /minihra – biblické minihry",
+    "👥 /squadup – parta na hraní",
     "🎁 /freegames – hry zdarma",
     "❓ /help – co umím",
 ]
@@ -120,7 +122,7 @@ class Presence(commands.Cog):
 
             line, match = self.bot.content.game_line(game, s.guild(guild.id, "tone"))
             name = discord.utils.escape_markdown(member.display_name)
-            e = embed(None, f"🎮 **{name}** právě hraje **{discord.utils.escape_markdown(game)}**.\n{line}", Colors.GOLD)
+            e = embed(None, f"🎮 **{name}** právě hraje **{discord.utils.escape_markdown(game)}**.\n{line}", season_color())
             if match.genre:
                 e.set_footer(text=f"{match.genre.label} · ✝️ Ježíš Bot · požehnání vypneš v /soukromi")
             else:

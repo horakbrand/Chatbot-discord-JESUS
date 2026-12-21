@@ -13,8 +13,9 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
   repa na Pi (větev `live`). Pi ho nejdřív zkontroluje nad kopií dat, pak nasadí a restartuje bota
   (sekce 4.1 plánu). Commit sám nic nenasazuje, necommitnuté změny na Pi nedojdou. Bot si kód sám
   nestahuje. Nasazení = zásah do produkce, dělej ho jen když o to uživatel požádá.
-- Bot běží 24/7 na Raspberry Pi (32bit armhf, nejspíš Bookworm / Python 3.11). Kód musí jít na
-  Pythonu 3.9+ (`from __future__ import annotations`, v příkazech `Optional[...]`, žádné `match`).
+- Bot běží **jen** na Raspberry Pi, 24/7 (32bit armhf, nejspíš Bookworm / Python 3.11, Node 22 přes
+  `scripts/install-node.sh`). Na počítači se nespouští, tam jen testy. Kód musí jít na Pythonu 3.9+
+  (`from __future__ import annotations`, v příkazech `Optional[...]`, žádné `match`).
 - Data uživatelů se nesmí rozbít: `bot_data.json` z v2 se nikdy nepřepisuje, změny schématu jen
   novou migrací v `jesusbot/core/db.py`, před migrací záloha.
 - Bot nesmí rozdávat role kromě volitelné role pro nováčky z `/nastaveni`. Nesmí být otravný:
@@ -31,7 +32,7 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
 pip install -r config/requirements-dev.txt
 pytest -q                                            # bez sítě a tokenu
 ruff check jesusbot tests tools/export_v2.py bot.py
-python bot.py                                        # potřebuje .env s DISCORD_TOKEN
 ```
 
-Na Windows nastav `PYTHONIOENCODING=utf-8`.
+Totéž pouští CI (`.github/workflows/ci.yml`, Python 3.11 a 3.13). Na Windows nastav
+`PYTHONIOENCODING=utf-8`. Vzor `.env` je `.env.example` v kořeni repa.

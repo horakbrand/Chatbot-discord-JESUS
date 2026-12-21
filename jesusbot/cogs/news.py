@@ -16,7 +16,7 @@ from discord.ext import commands, tasks
 
 from .. import news as news_mod
 from ..core import calendar
-from ..core.ui import Colors, fmt_date
+from ..core.ui import fmt_date
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -28,7 +28,7 @@ CHECK_MINUTES = 30
 
 def news_view(release: news_mod.Release, day) -> discord.ui.LayoutView:
     view = discord.ui.LayoutView(timeout=None)
-    card = discord.ui.Container(accent_colour=Colors.GOLD)
+    card = discord.ui.Container(accent_colour=calendar.liturgical_color(day))
     card.add_item(discord.ui.TextDisplay(
         f"### 📣 {release.title}\n"
         + "\n".join(f"- {change}" for change in release.changes)

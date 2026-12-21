@@ -4,6 +4,67 @@ Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
 
 ---
 
+## [v3.0.0] – 2026-12-22 – „Genesis“
+
+Celý bot je přepsaný: místo jednoho `bot.py` je balíček `jesusbot/`, data jsou v SQLite a
+nastavení v panelu. Data z v2 se při prvním startu převedou samy, `bot_data.json` zůstává
+beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
+
+### Pro členy
+
+- **Požehnání ke hrám** 1× denně na hráče, denní limit na server, noční klid 22–8. Každý si
+  ho může vypnout v `/soukromi` (stejně jako sledování her a oznámení levelu).
+- **Minihry** `/minihra vers | kniha | citat | sibenice`, i společně v kanálu (`skupina`).
+  Každá hra je jedna zpráva s tlačítkem 🔁 Další. XP jen z prvních 3 výher denně.
+- **`/squadup`** – karta „kdo jde hrát“ s tlačítky Jdu / Nejdu / Uzavřít, nikoho neoznačí,
+  zavře se po zaplnění nebo po 2 h.
+- **`/profile`** jako karta (avatar, level, progress bar, pořadí, nejhranější hry).
+- **Hudba** `/play` (odkaz, playlist i hledání), ovládací panel s tlačítky, fronta přežije restart.
+- **`/modlitba`** s našeptávačem, **`/biblicquiz`** sám i ve skupině (jedna upravovaná zpráva).
+- **`/serverstats`**: lidé, hráči, hry, tento týden, „dnes se hraje“; nedělní souhrn s hrami týdne.
+- **Uvítací karta** a rozloučení, volitelná role pro nováčky (i s ověřením pravidel).
+- **Liturgické barvy**: proužek zpráv podle církevního roku (advent fialová, Vánoce zlatá,
+  mezidobí zelená, Letnice červená).
+- **Hry zdarma** i z itch.io, „brzy zdarma“ z Epicu jako řádek v přehledu, každá hra jen jednou.
+- **Novinky** o botovi do kanálu 📣 Novinky (bez označení).
+
+### Pro správce
+
+- Všechno nastavení v **`/nastaveni`** (Kanály, Zprávy, Požehnání ke hrám, Hry zdarma, Nováčci)
+  s Kontrolou oprávnění. `/setchannel` a `/config` jsou pryč.
+- Hry zdarma: výběr obchodů pro server a volitelná role k označení (bez výběru nikoho neoznačí).
+- **Bot nerozdává role za hraní** (v2 vytvářela Gamer, No Lifer…). Staré role na serveru zůstanou,
+  bot na ně nesahá.
+- `/diag`: systém, YouTube (živý test), samooprava yt-dlp s tlačítkem pro vlastníka, verze.
+- Hlášení do log kanálu (nebo DM vlastníkovi): nasazená verze, výsledek samoopravy yt-dlp,
+  pád bota před posledním startem.
+
+### Zrušené příkazy
+
+`/verse` (i se sérií), `/bless`, menu 🙏 Požehnat, `/rollblessing`, `/versfight`, `/commands`
+(zůstává `/help`), `/setchannel`, `/config`.
+
+### Technické
+
+- SQLite (WAL) místo JSONu, migrace se zálohou, denní záloha ve 4:30 (drží se 14).
+- Převod z v2 jednou a s kontrolou, zpět do v2 jde `tools/export_v2.py`.
+- Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou jedinému serveru z v2.
+- **Samooprava yt-dlp** (`AUTO_UPDATE_YTDLP=true`): při chybě YouTube nejvýš 1× za 6 h
+  `pip install -U yt-dlp[default]`, případně nightly, restart až nikdo neposlouchá, pak zkušební
+  video. Kód bota se tím nemění.
+- **Node.js 22** pro yt-dlp: `sudo bash scripts/install-node.sh` (oficiální build, ověření SHA-256,
+  `/opt/nodejs`). `install.sh` ho použije místo `apt install nodejs` (Node 18 nestačí).
+- Nasazování z počítače přes `scripts/deploy.sh` (`git push` na Pi, kontrola nad kopií dat,
+  restart). Bot si kód sám nestahuje.
+- Čisté vypnutí na SIGTERM (`systemctl restart` uloží frontu hudby a zavře databázi).
+- Hry zdarma přes `aiohttp` (v2 zamrzala na `requests`), Epic + GamerPower + PS Blog RSS.
+- Opravené chyby v2: společné XP a žebříčky přes všechny servery, level se nepřepočítával,
+  jedno rozbité video zastavilo frontu, po `/leave` nešla přidat stejná skladba, reconnect
+  restartoval smyčky, opotřebení SD karty.
+- CI (GitHub Actions): ruff + pytest na Pythonu 3.11 a 3.13.
+
+---
+
 ## [v2.8.3] – 2026-09-07 – yt-dlp JS Runtime Fix
 
 Pokračování hudební ságy z v2.8.1/v2.8.2. Po nasazení v2.8.2 na produkční Pi YouTube
@@ -645,15 +706,16 @@ Tato verze se zaměřuje na:
 
 ### Jak přispět?
 
-Máte bug report nebo feature request? Napište na GitHub nebo zkontrolujte sekci Troubleshooting v README.md.
+Máte bug report nebo nápad? Napište do [GitHub Issues](https://github.com/horakbrand/Chatbot-discord-JESUS/issues) nebo mrkněte do [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-### Kompatibilita
+### Kompatibilita (v3)
 
-- **Python:** 3.10+
-- **discord.py:** 2.0+
-- **Systém:** Linux, macOS, Windows, Raspberry Pi OS
+- **Python:** 3.11+ (Raspberry Pi OS Bookworm; nové yt-dlp starší Python nepodporuje)
+- **discord.py:** 2.7.1+ (`discord.py[voice]`)
+- **Node.js:** 22+ (pro yt-dlp)
+- **Systém:** Raspberry Pi OS / Linux (produkce). Na Windows/macOS jen vývoj a testy.
 
 ---
 
-**Poslední aktualizace:** 2026-09-07
+**Poslední aktualizace:** 2026-12-22
 **Maintainer:** Matěj Horák (horakbrand)

@@ -145,7 +145,7 @@ def welcome_view(
     view = discord.ui.LayoutView(timeout=None)
     for item in before:
         view.add_item(item)
-    card = discord.ui.Container(accent_colour=color if color is not None else calendar.season_for().color)
+    card = discord.ui.Container(accent_colour=color if color is not None else calendar.liturgical_color())
     if banner_name:
         card.add_item(discord.ui.MediaGallery(
             discord.MediaGalleryItem(f"attachment://{banner_name}", description=f"Vítej na serveru {guild_name}"),

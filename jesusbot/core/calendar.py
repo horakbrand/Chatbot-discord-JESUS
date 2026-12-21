@@ -83,9 +83,11 @@ class Season:
     color: int  # pro embedy a karty
 
 
+# Liturgické barvy: advent a půst fialová, Vánoce a Velikonoce bílá/zlatá, mezidobí zelená
+# (červená jen v jednotlivé dny, viz liturgical_color). Bílá by v Discordu zanikla → světle zlatá.
 SEASONS = {
     "advent": Season("advent", "Advent", "🕯️", 0x6A4C93),
-    "christmas": Season("christmas", "Vánoční doba", "🎄", 0xC0392B),
+    "christmas": Season("christmas", "Vánoční doba", "🎄", 0xF3DFA2),
     "lent": Season("lent", "Postní doba", "🌿", 0x7D3C98),
     "holyweek": Season("holyweek", "Svatý týden", "✝️", 0x5B2C6F),
     "easter": Season("easter", "Velikonoční doba", "🌅", 0xF1C40F),
@@ -110,6 +112,18 @@ def season_for(d: Optional[datetime.date] = None) -> Season:
     if e <= d <= e + datetime.timedelta(days=49):
         return SEASONS["easter"]
     return SEASONS["ordinary"]
+
+
+RED = 0xC0392B  # Květná neděle, Velký pátek, Letnice
+
+
+def liturgical_color(d: Optional[datetime.date] = None) -> int:
+    """Barva proužku karet a embedů podle církevního roku."""
+    d = d or today()
+    e = easter(d.year)
+    if d in (e - datetime.timedelta(days=7), e - datetime.timedelta(days=2), e + datetime.timedelta(days=49)):
+        return RED
+    return season_for(d).color
 
 
 @dataclass(frozen=True)

@@ -28,6 +28,8 @@ GUILD_DEFAULTS: Dict[str, Any] = {
     "evening.enabled": True,
     "weekly.enabled": True,
     "freegames.enabled": True,
+    "freegames.platforms": None,  # seznam obchodů (services/freegames.PLATFORMS), None = všechny
+    "freegames.role": None,  # ID role, kterou bot označí u nových her – jen když ji správce vybere
     "seasonal.enabled": True,  # sváteční pozdravy (Vánoce, Velikonoce…)
     # požehnání ke hrám
     "blessings.mode": "daily",  # off | daily | every | digest

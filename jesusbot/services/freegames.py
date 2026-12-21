@@ -1,4 +1,4 @@
-"""Hry zdarma: Epic Games (oficiální API), GamerPower (Steam, GOG…) a PlayStation Plus (blog RSS).
+"""Hry zdarma: Epic Games (oficiální API), GamerPower (Steam, GOG, itch.io) a PlayStation Plus (blog RSS).
 
 Všechno je asynchronní (aiohttp) – v2 stahovala přes `requests` přímo v event loopu
 a celý bot na desítky sekund zamrzl (#1). Parsery jsou čisté funkce → dají se testovat.
@@ -52,6 +52,9 @@ class FetchResult:
     status: Dict[str, str] = field(default_factory=dict)  # zdroj → "ok" / chyba
     fetched_at: float = 0.0
 
+
+# Obchody v pořadí, v jakém se ukazují (a nabízí v /nastaveni → Hry zdarma)
+PLATFORMS = ("epic", "steam", "gog", "itchio", "playstation")
 
 SOURCE_LABELS = {
     "epic": ("Epic Games", 0x2A2A2A, "🟣"),
@@ -150,7 +153,7 @@ def parse_epic(data: dict, now: Optional[dt.datetime] = None) -> List[FreeGame]:
 # ──────────────────────────────────────────────────────────────────────────────
 #  GamerPower
 # ──────────────────────────────────────────────────────────────────────────────
-_GP_TITLE = re.compile(r"\s*(\((steam|gog|epic games|itch\.io|pc)\)|giveaway|free|key)\s*$", re.I)
+_GP_TITLE = re.compile(r"\s*(\((steam|gog|epic games|itch\.?io|pc)\)|giveaway|free|key)\s*$", re.I)
 
 
 def _clean_gp_title(title: str) -> str:
@@ -304,7 +307,10 @@ class FreeGamesService:
             async def ps():
                 return parse_ps_feed(await self._bytes(PS_FEED_URL))
 
-            await asyncio.gather(run("epic", epic()), run("steam", gp("steam")), run("gog", gp("gog")), run("playstation", ps()))
+            await asyncio.gather(
+                run("epic", epic()), run("steam", gp("steam")), run("gog", gp("gog")), run("itchio", gp("itchio")),
+                run("playstation", ps()),
+            )
             # duplicitní tituly napříč zdroji (stejná hra na Steamu i GOG) – nech první
             seen = set()
             unique = []
@@ -313,7 +319,7 @@ class FreeGamesService:
                 if k not in seen:
                     seen.add(k)
                     unique.append(g)
-            order = {"epic": 0, "steam": 1, "gog": 2, "playstation": 3}
+            order = {p: i for i, p in enumerate(PLATFORMS)}
             unique.sort(key=lambda g: (g.upcoming, order.get(g.source, 9)))
             result.games = unique
             if any(v == "ok" for v in result.status.values()):
@@ -321,4 +327,7 @@ class FreeGamesService:
             return result
 
 
-__all__ = ["FetchResult", "FreeGame", "FreeGamesService", "SOURCE_LABELS", "parse_epic", "parse_gamerpower", "parse_ps_feed"]
+__all__ = [
+    "FetchResult", "FreeGame", "FreeGamesService", "PLATFORMS", "SOURCE_LABELS",
+    "parse_epic", "parse_gamerpower", "parse_ps_feed",
+]

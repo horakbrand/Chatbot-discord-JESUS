@@ -55,30 +55,41 @@ def main() -> int:
     import discord
 
     from .content import ContentError
+    from .core import bootguard
     from .core.bot import JesusBot
     from .core.legacy import LegacyImportError
+
+    bootguard.mark_start(config.state_dir)
 
     try:
         bot = JesusBot(config)
     except ContentError as e:
         log.error("❌ %s", e)
+        bootguard.mark_stopped(config.state_dir)
         return 3
 
     try:
         bot.run(config.token, log_handler=None)
     except discord.LoginFailure:
         log.error("❌ Discord odmítl token – zkontroluj DISCORD_TOKEN v .env.")
+        bootguard.mark_stopped(config.state_dir)
         return 2
     except discord.PrivilegedIntentsRequired:
         log.error(
             "❌ Bot potřebuje zapnuté intenty SERVER MEMBERS a PRESENCE v Discord Developer Portalu "
             "(Bot → Privileged Gateway Intents)."
         )
+        bootguard.mark_stopped(config.state_dir)
         return 2
     except LegacyImportError as e:
         log.error("❌ Převod starých dat selhal – bot se raději nespustí, aby nic nepoškodil: %s", e)
         log.error("   Původní bot_data.json zůstal beze změny. Pošli prosím tuhle chybu správci.")
+        bootguard.mark_stopped(config.state_dir)
         return 4
+    except Exception as e:  # neočekávaný pád – zapíše se, po dalším naběhnutí ho bot nahlásí správci
+        bootguard.mark_crash(config.state_dir, f"{type(e).__name__}: {e}")
+        raise
+    bootguard.mark_stopped(config.state_dir)
 
     if bot.restart_reason:
         _restart()

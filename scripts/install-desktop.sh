@@ -90,11 +90,11 @@ echo "7️⃣  Konfigurace .env..."
 if [ -f ".env" ]; then
     warn ".env již existuje"
 else
-    if [ -f "config/.env.example" ]; then
-        cp config/.env.example .env
+    if [ -f ".env.example" ]; then
+        cp .env.example .env
         info ".env vytvořen"
     else
-        error "config/.env.example nenalezen!"
+        error ".env.example nenalezen!"
     fi
 fi
 

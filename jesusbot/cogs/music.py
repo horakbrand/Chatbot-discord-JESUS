@@ -559,7 +559,7 @@ class Music(commands.Cog):
         self._platform_alert_at = 0.0
 
     async def on_platform_failure(self, player: GuildPlayer, kind: str, error: BaseException) -> None:
-        """YouTube/ffmpeg selhává. (Ve fázi 2 tady naběhne automatická oprava yt-dlp.)"""
+        """YouTube/ffmpeg selhává. Samoopravu yt-dlp řeší cogs/maintenance.py (událost níž)."""
         self.bot.dispatch("jesus_ytdlp_failure", player.guild_id, kind, error)
         now = time.time()
         if now - self._platform_alert_at < 6 * 3600:
@@ -571,7 +571,9 @@ class Music(commands.Cog):
             f"**yt-dlp:** {st['yt_dlp']} · **JS runtime:** {st['js_runtime'] or '❌ chybí'}"
             f"{'' if st['js_ok'] else ' (potřeba ' + st['js_requirement'] + ')'} · "
             f"**FFmpeg:** {'✅' if st['ffmpeg'] else '❌ chybí'}\n\n"
-            "Na Raspberry Pi pomůže: `sudo systemctl start discordbot-update` nebo `/diag`."
+            + ("Bot zkusí yt-dlp aktualizovat sám (`AUTO_UPDATE_YTDLP`), výsledek pošle sem. "
+               if self.bot.config.auto_update_ytdlp else "Samooprava je vypnutá (`AUTO_UPDATE_YTDLP=false`). ")
+            + "Ručně: tlačítko v `/diag`."
         )
         await self.bot.notify_admins("🎵 Přehrávání z YouTube selhává", desc, color=Colors.WARN)
 

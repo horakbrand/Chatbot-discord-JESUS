@@ -20,6 +20,8 @@ from discord.ext import commands
 from ..core import calendar
 from ..core.permissions import join_role_problem, missing_channel_permissions, unsafe_join_role
 from ..core.ui import Colors, respond_error, truncate
+from ..services.freegames import PLATFORMS
+from .freegames import platform_label, server_platforms
 from .welcome import WELCOME_MAX, build_welcome, clean_welcome_text, default_welcome_text, find_banner
 
 if TYPE_CHECKING:
@@ -52,10 +54,6 @@ CHANNEL_FIELDS = [
         "ranní, večerní a nedělní zprávy ani požehnání ke hrám se neposílají",
     ),
     ChannelField(
-        "freegames", "🎁 Hry zdarma", "denní přehled her zdarma (Epic, Steam, GOG, PS Plus)",
-        "přehled her zdarma se neposílá (příkaz /freegames funguje dál)",
-    ),
-    ChannelField(
         "news", "📣 Novinky", "nepovinné · co je v botovi nového, po každé aktualizaci · nikoho neoznačí",
         "novinky o botovi se neposílají", optional=True,
     ),
@@ -65,6 +63,14 @@ CHANNEL_FIELDS = [
     ),
 ]
 
+
+# kanál na stránce Hry zdarma
+FREEGAMES_FIELDS = [
+    ChannelField(
+        "freegames", "📺 Kanál", "sem chodí denní přehled nových her zdarma",
+        "přehled her zdarma se neposílá (příkaz /freegames funguje dál)",
+    ),
+]
 
 # kanály na stránce Nováčci
 NEWCOMER_FIELDS = [
@@ -91,10 +97,10 @@ MESSAGE_TOGGLES = [
     Toggle("morning.enabled", "🌅", "Ranní zpráva", "9:00 · pozdrav a verš dne, o svátcích sváteční přání"),
     Toggle("evening.enabled", "🌙", "Večerní zpráva", "22:00 · verš na dobrou noc"),
     Toggle("weekly.enabled", "📊", "Nedělní souhrn", "19:00 · kdo nejvíc hrál a kolik XP padlo"),
-    Toggle("freegames.enabled", "🎁", "Hry zdarma", "20:10 · jen nové hry, žádné opakování"),
     Toggle("seasonal.enabled", "🎄", "Svátky", "Vánoce, Velikonoce, Letnice… místo běžného ranního pozdravu"),
 ]
 
+FREEGAMES_TOGGLE = Toggle("freegames.enabled", "🎁", "Denní přehled", "20:10 · jen nové hry, žádné opakování")
 QUIET_TOGGLE = Toggle("blessings.quiet_hours", "🌙", "Noční klid", "22:00–8:00 žádná požehnání ke hrám")
 WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivítá každého nováčka kartou s jeho avatarem · označí jen jeho")
 GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpráva bez označení, když někdo odejde")
@@ -121,6 +127,7 @@ PAGES = {
     "kanaly": ("Kanály", "📺"),
     "zpravy": ("Zprávy", "🔔"),
     "hry": ("Požehnání ke hrám", "🎮"),
+    "hryzdarma": ("Hry zdarma", "🎁"),
     "novacci": ("Nováčci", "👋"),
 }
 
@@ -131,7 +138,7 @@ PAGES = {
 def _channel_used(bot: JesusBot, guild_id: int, kind: str) -> bool:
     s = bot.settings
     if kind == "blessing":
-        return any(s.guild(guild_id, t.key) for t in MESSAGE_TOGGLES if t.key != "freegames.enabled") or (
+        return any(s.guild(guild_id, t.key) for t in MESSAGE_TOGGLES) or (
             s.guild(guild_id, "blessings.mode") != "off"
         )
     if kind == "freegames":
@@ -147,7 +154,7 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
     """Co v nastavení chybí nebo čemu brání oprávnění. Prázdný seznam = vše v pořádku."""
     s = bot.settings
     issues: List[str] = []
-    for f in CHANNEL_FIELDS + NEWCOMER_FIELDS:
+    for f in CHANNEL_FIELDS + FREEGAMES_FIELDS + NEWCOMER_FIELDS:
         used = _channel_used(bot, guild.id, f.kind)
         cid = s.channel_id(guild.id, f.kind)
         if cid is None:
@@ -177,6 +184,19 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
         problem = join_role_problem(guild, guild.get_role(rid))
         if problem:
             issues.append(f"⚠️ 👋 Role pro nováčky: {problem}")
+
+    ping = s.role_id(guild.id, "freegames.role")
+    if ping is not None and s.guild(guild.id, "freegames.enabled"):
+        role = guild.get_role(ping)
+        channel = bot.guild_channel(guild, "freegames")
+        if role is None:
+            issues.append("⚠️ 🎁 Role k označení: role už neexistuje – vyber jinou, nebo ji zruš.")
+        elif channel is not None and guild.me is not None and not getattr(role, "mentionable", True) \
+                and not channel.permissions_for(guild.me).mention_everyone:
+            issues.append(
+                f"⚠️ 🎁 Role k označení: {role.mention} nejde označit – zapni u ní „Povolit všem @zmínit tuto roli“, "
+                "nebo dej botovi v kanálu oprávnění Zmínit @everyone."
+            )
     return issues
 
 
@@ -250,11 +270,11 @@ class SettingsPanel(discord.ui.LayoutView):
         send = discord.ui.Button(label="Poslat nejnovější novinky", emoji="📣", style=discord.ButtonStyle.secondary)
         send.callback = self._on_send_news
         yield discord.ui.ActionRow(send)
-        yield discord.ui.TextDisplay("-# Kanály pro uvítání a pravidla jsou na stránce 👋 Nováčci.")
+        yield discord.ui.TextDisplay("-# Kanál pro hry zdarma je na stránce 🎁 Hry zdarma, pro uvítání a pravidla na 👋 Nováčci.")
 
     def _page_zpravy(self) -> Iterator[discord.ui.Item]:
         yield discord.ui.TextDisplay(
-            "-# Ranní, večerní a nedělní zprávy jdou do kanálu 🙏 Požehnání a zprávy, hry zdarma do svého kanálu."
+            "-# Ranní, večerní a nedělní zprávy jdou do kanálu 🙏 Požehnání a zprávy. Hry zdarma mají svou stránku 🎁."
         )
         for t in MESSAGE_TOGGLES:
             yield _toggle_section(t, bool(self.bot.settings.guild(self.guild.id, t.key)), self._on_toggle(t))
@@ -286,6 +306,35 @@ class SettingsPanel(discord.ui.LayoutView):
         )
         yield _toggle_section(QUIET_TOGGLE, bool(s.guild(gid, QUIET_TOGGLE.key)), self._on_toggle(QUIET_TOGGLE))
         yield discord.ui.TextDisplay("-# Každý člen si požehnání může vypnout sám příkazem /soukromi.")
+
+    def _page_hryzdarma(self) -> Iterator[discord.ui.Item]:
+        s = self.bot.settings
+        gid = self.guild.id
+        yield _toggle_section(FREEGAMES_TOGGLE, bool(s.guild(gid, FREEGAMES_TOGGLE.key)), self._on_toggle(FREEGAMES_TOGGLE))
+        for f in FREEGAMES_FIELDS:
+            yield from self._channel_picker(f)
+        chosen = server_platforms(s.guild(gid, "freegames.platforms"))
+        yield discord.ui.TextDisplay("**🛒 Obchody** · ze kterých posílat hry (platí i pro /freegames na tomhle serveru)")
+        sel: discord.ui.Select = discord.ui.Select(
+            options=[discord.SelectOption(label=platform_label(p), value=p, default=p in chosen) for p in PLATFORMS],
+            placeholder="Vyber obchody…", min_values=1, max_values=len(PLATFORMS),
+        )
+        sel.callback = self._on_platforms(sel)
+        yield discord.ui.ActionRow(sel)
+
+        rid = s.role_id(gid, "freegames.role")
+        current = self.guild.get_role(rid) if rid else None
+        yield discord.ui.TextDisplay(
+            "**🔔 Role k označení** · nepovinné · bot ji označí jen u nových her\n"
+            "-# Bez výběru nikoho neoznačí. Roli bot nikomu nedává – lidi si ji berou sami (třeba přes Kanály a role)."
+        )
+        role_sel = discord.ui.RoleSelect(
+            placeholder="Nikoho neoznačovat", min_values=0, max_values=1,
+            default_values=[discord.Object(current.id, type=discord.Role)] if current is not None else [],
+        )
+        role_sel.callback = self._on_ping_role(role_sel)
+        yield discord.ui.ActionRow(role_sel)
+        yield discord.ui.TextDisplay("-# 🔜 Hry, které budou zdarma brzy (Epic), jsou jen řádek v přehledu – samostatně nechodí.")
 
     def _page_novacci(self) -> Iterator[discord.ui.Item]:
         rid = self.bot.settings.role_id(self.guild.id, "roles.join")
@@ -390,6 +439,32 @@ class SettingsPanel(discord.ui.LayoutView):
             await self.bot.settings.set_guild(self.guild.id, key, convert(str(raw)))
             log.info("Nastavení %s: %s = %s (%s)", self.guild.id, key, raw, interaction.user.id)
             await self._rerender(interaction, notice=f"-# ✅ Uloženo: {describe(str(raw))}")
+
+        return callback
+
+    def _on_platforms(self, sel: discord.ui.Select) -> Callback:
+        async def callback(interaction: discord.Interaction) -> None:
+            chosen = [p for p in PLATFORMS if p in sel.values]
+            value = None if not chosen or len(chosen) == len(PLATFORMS) else chosen
+            await self.bot.settings.set_guild(self.guild.id, "freegames.platforms", value)
+            log.info("Nastavení %s: freegames.platforms = %s (%s)", self.guild.id, value, interaction.user.id)
+            label = "všechny obchody" if value is None else ", ".join(platform_label(p) for p in chosen)
+            await self._rerender(interaction, notice=f"-# ✅ Hry zdarma: {label}")
+
+        return callback
+
+    def _on_ping_role(self, sel: discord.ui.RoleSelect) -> Callback:
+        async def callback(interaction: discord.Interaction) -> None:
+            role = sel.values[0] if sel.values else None
+            if role is not None and (role.is_default() or role.managed):
+                await self._rerender(interaction, notice="❌ Tuhle roli bot označovat nebude – vyber roli, kterou si lidi berou sami.")
+                return
+            await self.bot.settings.set_guild(self.guild.id, "freegames.role", role.id if role else None)
+            log.info("Nastavení %s: freegames.role = %s (%s)", self.guild.id, role.id if role else None, interaction.user.id)
+            notice = (
+                f"-# ✅ U nových her bot označí {role.mention}." if role else "-# ✅ U her zdarma bot nikoho neoznačí."
+            )
+            await self._rerender(interaction, notice=notice)
 
         return callback
 

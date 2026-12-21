@@ -13,15 +13,18 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
-from .. import CODENAME, RELEASE_DATE, REPO_URL, __version__
+from .. import AUTHOR, CODENAME, RELEASE_DATE, REPO_URL, __version__
 from ..core import calendar
 from ..core.logs import recent_problems
-from ..core.ui import Colors, embed, respond, truncate
+from ..core.ui import Colors, embed, respond, season_color, truncate
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
 
 log = logging.getLogger(__name__)
+
+PRIVACY_URL = f"{REPO_URL}/blob/main/privacy-policy.md"
+TERMS_URL = f"{REPO_URL}/blob/main/terms-of-service.md"
 
 HELP_SECTIONS = [
     ("📖 Víra", [
@@ -35,13 +38,15 @@ HELP_SECTIONS = [
     ]),
     ("🎮 Hry a statistiky", [
         ("/biblicquiz", "kvíz – sám nebo s ostatními"),
+        ("/minihra vers · kniha · citat · sibenice", "krátké biblické minihry"),
+        ("/squadup <hra>", "sežeň partu na hraní – nikoho neoznačí"),
         ("/profile · /leaderboard", "tvůj level, XP, hry a žebříček serveru"),
         ("/serverstats · /weeklysummary", "statistiky serveru a týdne"),
-        ("/freegames", "hry zdarma (Epic, Steam, GOG, PS Plus)"),
+        ("/freegames", "hry zdarma (Epic, Steam, GOG, itch.io, PS Plus)"),
     ]),
     ("⚙️ Nastavení", [
         ("/soukromi", "tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu"),
-        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, nováčci (role, uvítání)"),
+        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, hry zdarma, nováčci"),
         ("/diag", "pro adminy: kontrola, jestli vše funguje"),
     ]),
 ]
@@ -60,10 +65,15 @@ class Admin(commands.Cog):
 
     # ── /help ──
     def help_embed(self) -> discord.Embed:
-        e = embed("✝️ Ježíš Bot – co umím", "Všechny příkazy začínají lomítkem `/`. Odpovědi s chybami vidíš jen ty.", Colors.GOLD)
+        e = embed("✝️ Ježíš Bot – co umím", "Všechny příkazy začínají lomítkem `/`. Odpovědi s chybami vidíš jen ty.", season_color())
         for title, items in HELP_SECTIONS:
             e.add_field(name=title, value="\n".join(f"`{c}` – {d}" for c, d in items), inline=False)
         e.add_field(name="🖱️ Tip", value="Pravým klikem na uživatele → **Aplikace** → 👤 Profil.", inline=False)
+        e.add_field(
+            name="🔒 Soukromí",
+            value=f"[Zásady ochrany soukromí]({PRIVACY_URL}) · [Podmínky]({TERMS_URL}) · sledování her vypneš v /soukromi",
+            inline=False,
+        )
         e.set_footer(text=f"v{__version__} „{CODENAME}“ · ✝️ Ježíš Bot")
         return e
 
@@ -77,11 +87,17 @@ class Admin(commands.Cog):
         up = int(time.time() - self.bot.started_at)
         days, rem = divmod(up, 86400)
         hours, rem = divmod(rem, 3600)
-        e = embed(f"✝️ Ježíš Bot v{__version__}", f"„{CODENAME}“ · vydáno {RELEASE_DATE}", Colors.GOLD)
+        e = embed(f"✝️ Ježíš Bot v{__version__}", f"„{CODENAME}“ · vydáno {RELEASE_DATE}", season_color())
         e.add_field(name="⏱️ Běží", value=f"{days} d {hours} h {rem // 60} min")
         e.add_field(name="🌍 Serverů", value=str(len(self.bot.guilds)))
         e.add_field(name="🐍 Python", value=platform.python_version())
-        e.add_field(name="📚 Odkazy", value=f"[GitHub]({REPO_URL}) · [Změny]({REPO_URL}/blob/main/docs/CHANGELOG.md)", inline=False)
+        e.add_field(
+            name="📚 Odkazy",
+            value=f"[GitHub]({REPO_URL}) · [Změny]({REPO_URL}/blob/main/docs/CHANGELOG.md) · "
+                  f"[Soukromí]({PRIVACY_URL}) · [Podmínky]({TERMS_URL})",
+            inline=False,
+        )
+        e.set_footer(text=f"Autor: {AUTHOR} · ✝️ Ježíš Bot")
         await respond(interaction, embed=e)
 
     # ── /diag ──
@@ -126,13 +142,33 @@ class Admin(commands.Cog):
                 value="\n".join(f"`{k.rsplit('.', 1)[-1]}`: {truncate(v, 120)}" for k, v in bot.failed_extensions.items()),
                 inline=False,
             )
+        maint = bot.get_cog("Maintenance")
+        if maint is not None:
+            st = await maint.status()
+            auto = "zapnutá" if bot.config.auto_update_ytdlp else "vypnutá (`AUTO_UPDATE_YTDLP=false`)"
+            lines = [f"Samooprava: {auto}"]
+            if st.get("at"):
+                lines.append(f"Poslední pokus <t:{int(st['at'])}:R>: {truncate(str(st.get('summary', '?')), 150)}")
+            if maint.restart_reason:
+                lines.append(f"⏳ Čeká na restart: {truncate(maint.restart_reason, 100)}")
+            e.add_field(name="🔧 yt-dlp", value="\n".join(lines), inline=False)
+        e.add_field(name="🚀 Verze", value=f"v{__version__} „{CODENAME}“ · naběhla <t:{int(bot.started_at)}:R>", inline=False)
         rep = bot.legacy_report
         if rep is not None:
             e.add_field(name="📦 Převod dat z v2", value=truncate(rep.summary(), 300), inline=False)
         problems = recent_problems(5)
         if problems:
             e.add_field(name="⚠️ Poslední varování", value="\n".join(f"`{truncate(p, 110)}`" for p in problems), inline=False)
-        await respond(interaction, embed=e, ephemeral=True)
+        view = None
+        try:
+            owner = await bot.is_owner(interaction.user)
+        except Exception:  # bez odpovědi Discordu (application_info) radši bez tlačítka
+            owner = False
+        if maint is not None and owner:
+            from .maintenance import UpdateButton
+
+            view = UpdateButton(maint)
+        await respond(interaction, embed=e, ephemeral=True, view=view)
 
     # ── XP za používání příkazů (jako ve v2) ──
     @commands.Cog.listener()

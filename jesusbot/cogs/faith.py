@@ -15,7 +15,7 @@ from discord import app_commands
 from discord.ext import commands, tasks
 
 from ..core import calendar
-from ..core.ui import Colors, embed, error_embed, respond, truncate
+from ..core.ui import Colors, embed, error_embed, respond, season_color, truncate
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -61,7 +61,7 @@ class Faith(commands.Cog):
             season = calendar.season_for()
             seasonal = {"advent": "advent", "christmas": "vanoce", "lent": "pust", "holyweek": "pust", "easter": "velikonoce"}
             prayer = content.prayer(seasonal.get(season.key, "")) or random.choice(content.prayers)
-        e = embed(f"{prayer.emoji} {prayer.title}", prayer.text, Colors.PRAYER)
+        e = embed(f"{prayer.emoji} {prayer.title}", prayer.text, season_color())
         await respond(interaction, embed=e, ephemeral=soukrome)
         await self.bot.award_xp(interaction.user.id, "prayer", guild=interaction.guild)
 
@@ -99,7 +99,7 @@ class Faith(commands.Cog):
             topic = {"christmas": "vanoce", "easter": "velikonoce"}.get(season.key) if feast else None
             v = content.verse_of_day(day, salt=str(guild.id), topic=topic)
             if feast and self.bot.settings.guild(guild.id, "seasonal.enabled"):
-                e = embed(f"{feast.emoji} {feast.name}", feast.greeting, season.color)
+                e = embed(f"{feast.emoji} {feast.name}", feast.greeting, calendar.liturgical_color(day))
             else:
                 greeting = random.choice([
                     "Ať tě Bůh provází celým dnem!",
