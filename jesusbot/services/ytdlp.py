@@ -59,6 +59,7 @@ _PATTERNS: List[Tuple[str, Tuple[str, ...]]] = [
         "js challenge", "n challenge", "jsc", "no supported javascript runtime", "player response",
         "stream bez zvuku", "precondition check failed", "http error 429", "too many requests",
         "failed to extract any player response", "only images are available",
+        "not available on this app", "watch on the latest version of youtube",
     )),
     (ErrorKind.NETWORK, (
         "timed out", "timeout", "temporary failure in name resolution", "name or service not known",

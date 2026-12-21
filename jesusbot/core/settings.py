@@ -38,8 +38,9 @@ GUILD_DEFAULTS: Dict[str, Any] = {
     "welcome.enabled": False,
     "welcome.message": "Jsme rádi, že jsi tu, {user}! Rozhlédni se, představ se a užij si to tu. 🙏",
     "welcome.goodbye": False,
-    # role za hraní (None = automaticky podle toho, jestli už na serveru existují)
-    "roles.enabled": None,
+    # role: bot žádné role za hraní nerozdává (v2 ano). Jediná role, kterou smí přidělit,
+    # je volitelná role pro nováčky z panelu /nastaveni (ID role nebo None).
+    "roles.join": None,
     # starý server z v2 (nastaví import)
     "legacy": False,
 }
@@ -110,8 +111,14 @@ class Settings:
         self._guild[(guild_id, key)] = value
 
     def channel_id(self, guild_id: int, kind: str) -> Optional[int]:
-        value = self.guild(guild_id, f"channel.{kind}")
-        return int(value) if isinstance(value, (int, str)) and str(value).isdigit() else None
+        return self._snowflake(self.guild(guild_id, f"channel.{kind}"))
+
+    def role_id(self, guild_id: int, key: str) -> Optional[int]:
+        return self._snowflake(self.guild(guild_id, key))
+
+    @staticmethod
+    def _snowflake(value: Any) -> Optional[int]:
+        return int(value) if isinstance(value, (int, str)) and not isinstance(value, bool) and str(value).isdigit() else None
 
     # ── uživatel ──
     def user(self, user_id: int, key: str) -> Any:

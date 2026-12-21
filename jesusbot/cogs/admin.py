@@ -1,4 +1,4 @@
-"""Správa: nápověda, verze, diagnostika, nastavení serveru a uživatele, zálohy."""
+"""Správa: nápověda, verze, diagnostika, zálohy. Nastavení je v cogs/setup_panel.py."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import logging
 import platform
 import sys
 import time
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 import discord
 from discord import app_commands
@@ -16,21 +16,12 @@ from discord.ext import commands, tasks
 from .. import CODENAME, RELEASE_DATE, REPO_URL, __version__
 from ..core import calendar
 from ..core.logs import recent_problems
-from ..core.settings import CHANNEL_KINDS
-from ..core.ui import Colors, embed, error_embed, ok_embed, respond, truncate
+from ..core.ui import Colors, embed, respond, truncate
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
 
 log = logging.getLogger(__name__)
-
-MODES = {
-    "off": "vypnuto",
-    "daily": "1× denně na hráče",
-    "every": "při každé hře (max 1× za hodinu)",
-    "digest": "jen večerní souhrn",
-}
-TONES = {"cisty": "čistý", "drsny": "drsný (jako ve v2)"}
 
 HELP_SECTIONS = [
     ("📖 Víra", [
@@ -53,8 +44,8 @@ HELP_SECTIONS = [
         ("/freegames", "hry zdarma (Epic, Steam, GOG, PS Plus)"),
     ]),
     ("⚙️ Nastavení", [
-        ("/nastaveni", "tvoje soukromí: požehnání, sledování her, oznámení"),
-        ("/setchannel · /config", "pro adminy: kanály a chování bota"),
+        ("/soukromi", "tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu"),
+        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, role pro nováčky"),
         ("/diag", "pro adminy: kontrola, jestli vše funguje"),
     ]),
 ]
@@ -149,144 +140,6 @@ class Admin(commands.Cog):
         problems = recent_problems(5)
         if problems:
             e.add_field(name="⚠️ Poslední varování", value="\n".join(f"`{truncate(p, 110)}`" for p in problems), inline=False)
-        await respond(interaction, embed=e, ephemeral=True)
-
-    # ── /setchannel ──
-    @app_commands.command(name="setchannel", description="Nastav kanál pro zprávy bota (pro adminy)")
-    @app_commands.describe(typ="K čemu kanál slouží", kanal="Kanál (prázdné = zrušit nastavení)")
-    @app_commands.choices(typ=[app_commands.Choice(name=label, value=key) for key, label in CHANNEL_KINDS.items()])
-    @app_commands.default_permissions(manage_guild=True)
-    @app_commands.guild_only()
-    async def setchannel(
-        self, interaction: discord.Interaction, typ: app_commands.Choice[str], kanal: Optional[discord.TextChannel] = None
-    ) -> None:
-        assert interaction.guild is not None
-        if kanal is not None and not self.bot.can_send(kanal):
-            await respond(interaction, embed=error_embed(f"Do {kanal.mention} nemůžu psát – zkontroluj oprávnění (psát zprávy, vkládat odkazy)."), ephemeral=True)
-            return
-        await self.bot.settings.set_guild(interaction.guild.id, f"channel.{typ.value}", kanal.id if kanal else None)
-        if kanal:
-            await respond(interaction, embed=ok_embed(f"**{typ.name}** → {kanal.mention}"))
-        else:
-            await respond(interaction, embed=ok_embed(f"**{typ.name}** – nastavení zrušeno."))
-
-    # ── /config ──
-    @app_commands.command(name="config", description="Nastavení bota na serveru – zobrazit nebo změnit (pro adminy)")
-    @app_commands.describe(
-        pozehnani_ke_hram="Jak často posílat požehnání, když někdo začne hrát",
-        ton="Tón hlášek ke hrám",
-        limit_za_den="Max. počet požehnání ke hrám za den (0 = bez limitu)",
-        nocni_klid="Žádná automatická požehnání 22:00–8:00",
-        ranni_zprava="Ranní zpráva s veršem v 9:00",
-        vecerni_zprava="Večerní zpráva ve 22:00",
-        tydenni_souhrn="Nedělní souhrn v 19:00",
-        hry_zdarma="Denní přehled nových her zdarma",
-        svatky="Sváteční pozdravy (Vánoce, Velikonoce…)",
-        role="Přidělovat role za hraní (jen existující role)",
-    )
-    @app_commands.choices(
-        pozehnani_ke_hram=[app_commands.Choice(name=v, value=k) for k, v in MODES.items()],
-        ton=[app_commands.Choice(name=v, value=k) for k, v in TONES.items()],
-        role=[
-            app_commands.Choice(name="automaticky (když role na serveru existují)", value="auto"),
-            app_commands.Choice(name="zapnout", value="on"),
-            app_commands.Choice(name="vypnout", value="off"),
-        ],
-    )
-    @app_commands.default_permissions(manage_guild=True)
-    @app_commands.guild_only()
-    async def config(
-        self,
-        interaction: discord.Interaction,
-        pozehnani_ke_hram: Optional[app_commands.Choice[str]] = None,
-        ton: Optional[app_commands.Choice[str]] = None,
-        limit_za_den: Optional[app_commands.Range[int, 0, 200]] = None,
-        nocni_klid: Optional[bool] = None,
-        ranni_zprava: Optional[bool] = None,
-        vecerni_zprava: Optional[bool] = None,
-        tydenni_souhrn: Optional[bool] = None,
-        hry_zdarma: Optional[bool] = None,
-        svatky: Optional[bool] = None,
-        role: Optional[app_commands.Choice[str]] = None,
-    ) -> None:
-        guild = interaction.guild
-        assert guild is not None
-        s = self.bot.settings
-        changes = {
-            "blessings.mode": pozehnani_ke_hram.value if pozehnani_ke_hram else None,
-            "tone": ton.value if ton else None,
-            "blessings.daily_cap": limit_za_den,
-            "blessings.quiet_hours": nocni_klid,
-            "morning.enabled": ranni_zprava,
-            "evening.enabled": vecerni_zprava,
-            "weekly.enabled": tydenni_souhrn,
-            "freegames.enabled": hry_zdarma,
-            "seasonal.enabled": svatky,
-        }
-        changed = 0
-        for key, value in changes.items():
-            if value is not None:
-                await s.set_guild(guild.id, key, value)
-                changed += 1
-        if role is not None:
-            await s.set_guild(guild.id, "roles.enabled", {"auto": None, "on": True, "off": False}[role.value])
-            changed += 1
-
-        def yn(key: str) -> str:
-            return "✅" if s.guild(guild.id, key) else "❌"
-
-        e = embed("⚙️ Nastavení serveru", f"Změněno: {changed}" if changed else "Změny uděláš parametry tohoto příkazu.", Colors.INFO)
-        chans = []
-        for kind, label in CHANNEL_KINDS.items():
-            ch = self.bot.guild_channel(guild, kind)
-            chans.append(f"{label}: {ch.mention if ch else '—'}")
-        e.add_field(name="📺 Kanály (/setchannel)", value="\n".join(chans), inline=False)
-        cap = s.guild(guild.id, "blessings.daily_cap")
-        e.add_field(
-            name="🎮 Požehnání ke hrám",
-            value=f"Režim: **{MODES.get(s.guild(guild.id, 'blessings.mode'), '?')}**\n"
-                  f"Tón: **{TONES.get(s.guild(guild.id, 'tone'), '?')}**\n"
-                  f"Limit: **{cap or 'bez limitu'}** za den · noční klid {yn('blessings.quiet_hours')}",
-            inline=False,
-        )
-        e.add_field(
-            name="🕘 Automatické zprávy",
-            value=f"{yn('morning.enabled')} ranní · {yn('evening.enabled')} večerní · {yn('weekly.enabled')} týdenní souhrn\n"
-                  f"{yn('freegames.enabled')} hry zdarma · {yn('seasonal.enabled')} svátky",
-            inline=False,
-        )
-        roles = s.guild(guild.id, "roles.enabled")
-        e.add_field(name="🏅 Role za hraní", value={None: "automaticky", True: "zapnuto", False: "vypnuto"}.get(roles, "?"))
-        await respond(interaction, embed=e, ephemeral=True)
-
-    # ── /nastaveni (uživatel) ──
-    @app_commands.command(name="nastaveni", description="Tvoje nastavení – požehnání ke hrám, sledování her, oznámení")
-    @app_commands.describe(
-        pozehnani="Dostávat požehnání, když začneš hrát",
-        sledovani_her="Bot smí počítat, kolik hodin hraješ (pro profil a žebříčky)",
-        oznameni_levelu="Oznámit, když dosáhneš nového levelu",
-    )
-    async def nastaveni(
-        self,
-        interaction: discord.Interaction,
-        pozehnani: Optional[bool] = None,
-        sledovani_her: Optional[bool] = None,
-        oznameni_levelu: Optional[bool] = None,
-    ) -> None:
-        s = self.bot.settings
-        uid = interaction.user.id
-        for key, value in (("blessings", pozehnani), ("tracking", sledovani_her), ("levelup", oznameni_levelu)):
-            if value is not None:
-                await s.set_user(uid, key, value)
-
-        def yn(key: str) -> str:
-            return "✅ zapnuto" if s.user(uid, key) else "❌ vypnuto"
-
-        e = embed("🔧 Tvoje nastavení", None, Colors.INFO)
-        e.add_field(name="🙏 Požehnání ke hrám", value=yn("blessings"))
-        e.add_field(name="🎮 Sledování her", value=yn("tracking"))
-        e.add_field(name="🎉 Oznámení levelu", value=yn("levelup"))
-        e.set_footer(text="Změníš parametry tohoto příkazu, např. /nastaveni pozehnani:False")
         await respond(interaction, embed=e, ephemeral=True)
 
     # ── XP za používání příkazů (jako ve v2) ──

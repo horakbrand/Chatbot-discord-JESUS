@@ -1,10 +1,11 @@
-"""Hry: požehnání při spuštění hry, měření odehraných hodin a (volitelné) role.
+"""Hry: požehnání při spuštění hry a měření odehraných hodin.
 
 Proti v2:
 - požehnání nejvýš 1× denně na hráče (režim „daily“), denní limit na server, noční klid,
-  každý si ho může vypnout přes /nastaveni,
+  každý si ho může vypnout přes /soukromi,
 - hodiny se zapisují jednou za 5 minut jedním malým zápisem (v2 přepisovala celý JSON),
-- role se NIKDY nevytváří – bot jen přidělí ty, které admin na serveru založil.
+- žádné role za hraní: v2 je sama vytvářela a rozdávala (Gamer, No Lifer…), v3 role
+  nevytváří ani nepřiděluje. Existující role z v2 na serverech zůstanou, bot na ně nesahá.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import datetime as dt
 import logging
 import random
 import time
-from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Dict, Optional, Set, Tuple
 
 import discord
 from discord.ext import commands, tasks
@@ -29,14 +30,6 @@ log = logging.getLogger(__name__)
 
 TRACK_MINUTES = 5
 EVERY_MODE_COOLDOWN = 3600
-
-# (název role, popis, podmínka(hodiny celkem, počet her)) – stejné názvy jako ve v2
-ROLE_RULES: List[Tuple[str, str, object]] = [
-    ("🎮 Gamer", "1 h hraní", lambda h, n: h >= 1),
-    ("🔥 Hardcore Gamer", "10 h hraní", lambda h, n: h >= 10),
-    ("💀 No Lifer", "70 h hraní", lambda h, n: h >= 70),
-    ("🎯 Collector", "10 různých her", lambda h, n: n >= 10),
-]
 
 STATUSES = [
     "📖 /verse – verš dne",
@@ -129,9 +122,9 @@ class Presence(commands.Cog):
             name = discord.utils.escape_markdown(member.display_name)
             e = embed(None, f"🎮 **{name}** právě hraje **{discord.utils.escape_markdown(game)}**.\n{line}", Colors.GOLD)
             if match.genre:
-                e.set_footer(text=f"{match.genre.label} · ✝️ Ježíš Bot · požehnání vypneš v /nastaveni")
+                e.set_footer(text=f"{match.genre.label} · ✝️ Ježíš Bot · požehnání vypneš v /soukromi")
             else:
-                e.set_footer(text="✝️ Ježíš Bot · požehnání vypneš v /nastaveni")
+                e.set_footer(text="✝️ Ježíš Bot · požehnání vypneš v /soukromi")
             await channel.send(embed=e)
         except discord.HTTPException as ex:
             log.warning("Požehnání ke hře na %s selhalo: %s", guild.name, ex)
@@ -142,7 +135,6 @@ class Presence(commands.Cog):
     @tasks.loop(minutes=TRACK_MINUTES)
     async def track(self) -> None:
         players: Dict[int, Tuple[str, Set[int]]] = {}
-        members: Dict[Tuple[int, int], discord.Member] = {}
         for guild in self.bot.guilds:
             for m in guild.members:
                 if m.bot or m.status == discord.Status.offline:
@@ -152,7 +144,6 @@ class Presence(commands.Cog):
                     continue
                 entry = players.setdefault(m.id, (game, set()))
                 entry[1].add(guild.id)
-                members[(guild.id, m.id)] = m
         if not players:
             return
         delta = TRACK_MINUTES / 60
@@ -188,45 +179,10 @@ class Presence(commands.Cog):
             await self.bot.db.transaction(_write)
         except Exception:
             log.exception("Zápis odehraných hodin selhal")
-            return
-        await self._assign_roles(members)
 
     @track.before_loop
     async def _before_track(self) -> None:
         await self.bot.wait_until_ready()
-
-    # ── role (jen existující) ──
-    def roles_enabled(self, guild: discord.Guild) -> bool:
-        setting = self.bot.settings.guild(guild.id, "roles.enabled")
-        if setting is None:  # automaticky: zapnuto, pokud admin role z v2 na serveru má
-            return any(discord.utils.get(guild.roles, name=name) for name, _, _ in ROLE_RULES)
-        return bool(setting)
-
-    async def _assign_roles(self, members: Dict[Tuple[int, int], discord.Member]) -> None:
-        cache: Dict[int, Tuple[float, int]] = {}
-        for (gid, uid), member in members.items():
-            guild = member.guild
-            me = guild.me
-            if not self.roles_enabled(guild) or not me.guild_permissions.manage_roles:
-                continue
-            wanted = [discord.utils.get(guild.roles, name=name) for name, _, _ in ROLE_RULES]
-            if not any(wanted):
-                continue
-            if uid not in cache:
-                row = await self.bot.db.fetchone(
-                    "SELECT COALESCE(SUM(hours),0) AS h, COUNT(*) AS n FROM game_hours WHERE user_id = ?", (uid,)
-                )
-                cache[uid] = (float(row["h"]), int(row["n"])) if row else (0.0, 0)
-            hours, n = cache[uid]
-            to_add = [
-                role for role, (_, _, rule) in zip(wanted, ROLE_RULES)
-                if role is not None and role not in member.roles and role < me.top_role and rule(hours, n)  # type: ignore[operator]
-            ]
-            if to_add:
-                try:
-                    await member.add_roles(*to_add, reason="Ježíš Bot – odehrané hodiny")
-                except discord.HTTPException as e:
-                    log.warning("Přidání role na %s selhalo: %s", guild.name, e)
 
     # ── XP za poslech hudby ve voice ──
     @commands.Cog.listener()

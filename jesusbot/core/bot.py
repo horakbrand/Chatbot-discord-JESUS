@@ -31,7 +31,8 @@ EXTENSIONS = [
     "jesusbot.cogs.presence",
     "jesusbot.cogs.games",
     "jesusbot.cogs.stats",
-    "jesusbot.cogs.welcome",
+    "jesusbot.cogs.welcome",  # role pro nováčky; uvítací karta přibude ve fázi 4
+    "jesusbot.cogs.setup_panel",
     "jesusbot.cogs.freegames",
 ]
 
@@ -200,8 +201,8 @@ class JesusBot(commands.Bot):
                     log.warning("Hlášení do log kanálu na %s selhalo", guild.name)
         if sent == 0:
             for owner_id in await self._owner_ids():
-                user = self.get_user(owner_id) or await self.fetch_user(owner_id)
                 try:
+                    user = self.get_user(owner_id) or await self.fetch_user(owner_id)
                     await user.send(embed=e, view=view)
                     sent += 1
                 except discord.HTTPException:

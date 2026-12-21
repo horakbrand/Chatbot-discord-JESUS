@@ -1,0 +1,853 @@
+# ✝️ Ježíš Bot v3 „Genesis" – plán, stav a předávací dokument
+
+Tenhle dokument je **jediný zdroj pravdy** o přepracování z v2.8.3 na v3.0.0. Je napsaný tak,
+aby šlo navázat na jiném počítači (nebo v nové konverzaci s Claudem) bez jakéhokoli dalšího
+kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
+
+**Stav k 21. 12. 2026:**
+
+- **Fáze 1 je hotová** včetně panelu `/nastaveni` a role pro nováčky. Čeká na první nasazení na Raspberry Pi.
+- Části fází 2–4 už jsou napsané (viz u jednotlivých fází).
+- Testy: **174 prošlo** (`pytest`), lint čistý (`ruff`).
+- Na Discordu ani na Pi zatím nic z v3 neběželo.
+
+---
+
+## 0. Jak navázat (na jiném počítači)
+
+### 0.1 Kód
+
+```bash
+git fetch origin
+git checkout v3-redesign          # všechna práce na v3 je tady, main = v2.8.3
+git log --oneline -5              # poslední commit by měl být „v3 fáze 1 …“
+```
+
+Když poslední commit v3 chybí, uživatel ho ještě nepushnul z původního počítače.
+
+### 0.2 Vývojové prostředí (Windows/Linux/macOS, Python 3.9+; vyvíjeno na 3.13)
+
+```bash
+python -m venv .venv
+.venv/Scripts/activate            # Windows (Git Bash: source .venv/Scripts/activate)
+source .venv/bin/activate         # Linux/macOS
+pip install -r config/requirements-dev.txt
+pytest -q                         # musí projít všech 174 testů
+ruff check jesusbot tests tools/export_v2.py bot.py
+```
+
+- Testy nepotřebují síť ani Discord token.
+- Na Windows nastav `PYTHONIOENCODING=utf-8`, jinak konzole cp1250 padá na české znaky
+  a emoji (UnicodeEncodeError).
+
+### 0.3 Kde jsme skončili a co dál
+
+1. **Uživatel commitne a pushne** fázi 1 na původním počítači (zprávu navrhl Claude, viz sekce 8.6).
+   Tam žádný hook není, takže se nic nenasadí.
+2. Na počítači s připojením na Pi: `git pull` větve `v3-redesign`, a **hned potom zkontrolovat
+   post-commit hook** podle sekce 4.1 – ještě před prvním commitem. Tam totiž **každý commit
+   rovnou nasadí kód na Pi**, a v3 má jinou strukturu souborů než v2.
+3. **Nasazení na Pi a ověření** podle sekce 8.4 a 8.5. To je teď nejdůležitější: nic z v3 ještě
+   neběželo naostro.
+4. Opravit, co se na Pi ukáže.
+5. Pak podle priorit uživatele:
+   - **fáze 2** – aktualizace a samooprava;
+   - nebo **fáze 3 a 4** – minihry, uvítací karta, zeď modliteb.
+
+   Uživatel řekl, že hudbu teď neřeší („jestli hudba přestane jít, tak bych si na to teď
+   vykašlal"), takže fáze 2 nemusí být první.
+
+---
+
+## 1. Pravidla spolupráce
+
+- **Jazyk:** česky, neformálně (tykání). Texty bota taky česky.
+- **Commity dělá uživatel sám.** Claude necommituje ani nepushuje. Po dokončení fáze nebo většího
+  kroku jen ohlásí, co je hotové, a navrhne commit zprávu (končí řádkem `Co-Authored-By`).
+- **Větev:** všechno do `v3-redesign`. `main` zůstává na v2, dokud v3 neprojde testem na Pi.
+- **Nasazování:** na počítači uživatele s připojením na Pi pošle post-commit hook nový kód na Pi
+  po každém commitu. **Commit tam = nasazení.** Na Pi se nepoužívá `git pull` a bot si kód sám
+  nestahuje (sekce 4.1).
+- **Data se nesmí rozbít** (viz sekce 5). Bot musí jít dál hostovat na Raspberry Pi (sekce 4).
+- **Postupovat po krocích:** nejdřív dodělat rozdělané, teprve pak další věci.
+- **Bot nesmí být otravný:**
+  - automatické zprávy mají limity, noční klid a jdou vypnout;
+  - chyby a nastavení vidí jen ten, kdo příkaz zadal (ephemeral);
+  - nikoho zbytečně nezmiňuje.
+- **Role:** bot **nesmí rozdávat žádné role** kromě volitelné role pro nováčky z `/nastaveni`
+  (rozhodnutí uživatele 21. 12. 2026). Role nevytváří.
+- **Nastavení** se dělá v panelu jako u bota Šafáře (sekce 6.8). Žádné příkazy s desítkou parametrů.
+- Testy nesmí sahat na síť. Parsery se testují na vzorcích (`tests/test_services.py`).
+
+---
+
+## 2. Stav fází
+
+| Fáze | Obsah | Stav |
+|---|---|---|
+| 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, **ověřit na Pi** |
+| 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | 🟡 přehrávač hotový, zbytek ne |
+| 3 | Obsah víry: verše, modlitby, požehnání, katalog her, kvíz v2, nové minihry | 🟡 obsah hotový, minihry ne |
+| 4 | Vzhled: uvítací karta, karta profilu, zeď modliteb, liturgické barvy | 🟡 pravidla proti otravování a panel hotové, zbytek ne |
+| 5 | Dokončení: hry zdarma v2, statistiky, dokumentace, `/mojedata`, CI, vydání v3.0.0 | ⏳ |
+
+---
+
+## 3. Rozhodnutí (deník)
+
+| Datum | Rozhodnutí | Proč / poznámka |
+|---|---|---|
+| 21. 12. | Všechno do větve `v3-redesign` | zadání uživatele |
+| 21. 12. | Po krocích, data se nesmí rozbít, musí běžet na Pi | zadání uživatele |
+| 21. 12. | Commity dělá uživatel | zadání uživatele |
+| 21. 12. | Bible kralická (BKR) | volné dílo; výchozí volba, uživatel neodporoval |
+| 21. 12. | Tón hlášek: `cisty` / `drsny`, výchozí `drsny` | drsný = chování v2; `cisty` bere jen slušné hlášky, `drsny` obojí |
+| 21. 12. | Požehnání ke hrám 1× denně na hráče, limit 15/den/server, noční klid 22–8 | proti otravování; mění se v `/nastaveni` |
+| 21. 12. | yt-dlp se na Pi aktualizuje sám (pip), `AUTO_UPDATE_YTDLP=true` | YouTube se mění často, bez toho hudba časem přestane jít |
+| 21. 12. | Kód bota na Pi posílá **post-commit hook z počítače uživatele**, bot si kód nestahuje. Klíče `BOT_UPDATE_MODE` a `UPDATE_BRANCH` zrušené. | uživatel: „není to vázané na git. I když by v budoucnu mohlo, ale teď to tak není" |
+| 21. 12. | XP globální na uživatele, žebříčky filtrované na členy serveru | jako v2, bez rozdělení dat |
+| 21. 12. | Hry zdarma po upgradu bez předplnění „už posláno" | 1 duplicitní zpráva po přechodu je OK |
+| 21. 12. | Svátky jmen vynechány | málo užitku, hodně dat |
+| 21. 12. | Uživatelovy hlášky ke hrám (46 her + KCD-MP) doslova v `games.json` | zadání uživatele |
+| 21. 12. | **Žádné role za hraní.** Bot nevytváří ani nepřiděluje role (v2 vytvářela Gamer, Hardcore Gamer, No Lifer, Collector, Night Warrior, Weekend Crusader). Jediná výjimka: volitelná role pro nováčky. | zadání uživatele; existující role z v2 na serverech zůstanou, bot na ně nesahá |
+| 21. 12. | Nastavení serveru jen v panelu `/nastaveni` (jako bot Šafář); `/config` a `/setchannel` z v2 zrušené; osobní nastavení je `/soukromi` | zadání uživatele „nastavení chci jako v discordbot-KCDII-RP" |
+| 21. 12. | Hudba má teď nízkou prioritu | uživatel: „jestli hudba přestane jít, tak bych si na to teď vykašlal" |
+
+---
+
+## 4. Raspberry Pi
+
+- **Produkce:** Raspberry Pi s Raspberry Pi OS, **32bit userland (armhf)**, Node.js 18.20.4 z apt
+  (zjištěno ze zápisu v2.8.3 v CHANGELOGu). Node 18.20.4 je verze z Debianu Bookworm,
+  takže tam s velkou pravděpodobností běží **Python 3.11**.
+- **Potvrdit na Pi:**
+
+  ```bash
+  uname -m; getconf LONG_BIT; head -3 /etc/os-release; python3 --version; node --version
+  ```
+
+  Výsledek zapiš sem.
+- **Služba (výchozí z `scripts/install.sh`):**
+  - adresář `/opt/discordbot`, služba `discordbot.service`, venv `.venv/`;
+  - `ExecStart=/opt/discordbot/.venv/bin/python3 /opt/discordbot/bot.py`.
+
+  Skutečné hodnoty na Pi se mohou lišit, ověř `systemctl cat discordbot`.
+- **Python:**
+  - minimum bota je 3.9;
+  - nové yt-dlp potřebuje 3.11+, `/diag` na starší verzi upozorní;
+  - kód nesmí používat nic novějšího než 3.9: všude `from __future__ import annotations`,
+    v signaturách příkazů `Optional[...]` (discord.py anotace vyhodnocuje), žádné `match`.
+- **JS runtime pro yt-dlp:**
+  - aktuální yt-dlp chce Node 22+ nebo Deno 2.3+;
+  - Node 18 bot pořád předá yt-dlp (lepší starý runtime než žádný) a `/diag` ukáže varování;
+  - Deno pro armhf neexistuje;
+  - Node 22 má oficiální build `linux-armv7l` (Pi 2/3/4/5); Pi 1 a Zero (ARMv6) mají jen
+    neoficiální buildy na unofficial-builds.nodejs.org;
+  - náhradní možnost je QuickJS (`qjs`), bot ho umí najít.
+- **SD karta:** zápisy jdou do SQLite (WAL) po dávkách. Hodiny her se zapisují 1× za 5 min
+  jednou transakcí a nastavení se drží v paměti.
+- **SQLite na Bookworm** je 3.40 (UPSERT potřebuje ≥ 3.24, OK).
+- **Instalace balíčků na armhf:** `yt-dlp[default]` tahá i `brotli` a `pycryptodomex`. Raspberry
+  Pi OS bere hotové balíčky z piwheels; jinak se kompilují (pomalé, ale jednorázové).
+
+### 4.1 Jak se kód dostane na Pi (post-commit hook)
+
+- Kód na Pi posílá **post-commit hook na počítači uživatele**, který má připojení na Pi.
+  Nová verze odejde **po každém commitu**.
+- Na Pi neběží `git pull` a bot si kód sám nestahuje. V budoucnu by to mohlo jít přes git,
+  teď ne.
+- Hook **není v repu** ani na počítači, kde vznikala fáze 1. Je jen na tom druhém. Jak přesně
+  funguje, zatím nevíme.
+
+**Úkol č. 1 na tom počítači:** najít hook a zapsat sem, jak funguje.
+- Kde hledat: `.git/hooks/post-commit`, `git config core.hooksPath`, případně rozšíření
+  editoru nebo skript.
+- Co zapsat:
+  - co kopíruje a kam;
+  - jakým nástrojem (scp, rsync, …);
+  - jestli maže soubory, které lokálně nejsou;
+  - jestli restartuje službu;
+  - jestli spouští `pip install`;
+  - na které větve reaguje.
+
+**Co musí hook splňovat pro v3** (v2 byl jeden soubor `bot.py`, v3 je balíček):
+
+1. **Kopírovat celý projekt, ne jen `bot.py`.**
+   - Bot potřebuje `jesusbot/` (kód i obsah `*.json`), `config/requirements.txt` a `tools/`.
+   - `tests/` a `docs/` nevadí, ale nejsou potřeba.
+   - Když hook pošle jen `bot.py`, nový spouštěč na Pi spadne s
+     `ModuleNotFoundError: No module named 'jesusbot'`.
+2. **Nikdy nepřepsat ani nesmazat data na Pi.** Týká se to:
+   - `storage/` – databáze a zálohy;
+   - `.env`;
+   - `bot_data.json` a `bot_data_backup.json`;
+   - `.venv/`;
+   - `cookies.txt`.
+
+   U rsync to znamená
+   `--exclude storage/ --exclude .env --exclude 'bot_data*.json' --exclude .venv/ --exclude cookies.txt --exclude __pycache__/`
+   a **nikdy `--delete` bez těchhle výjimek**.
+
+   Pozor: když na počítači bot někdy běžel lokálně, má tam vlastní `storage/`. Bez výjimky
+   by přepsala databázi na Pi.
+3. **Lepší je posílat soubory z commitu** (`git archive HEAD` nebo `git ls-files`), ne celou
+   pracovní složku. Necommitnuté soubory a `__pycache__` pak na Pi nedojdou.
+4. **Po nahrání:**
+   - když se změnil `config/requirements.txt`, spustit na Pi
+     `.venv/bin/pip install -r config/requirements.txt`;
+   - pak `sudo systemctl restart discordbot`.
+5. **Větve:** když hook reaguje na commit v jakékoli větvi, **první commit ve `v3-redesign`
+   nasadí v3**. Proto nejdřív sekce 8.4. Případně omezit hook na jednu větev.
+
+Volitelná vylepšení (fáze 2, sekce 9.2):
+- kontrola před restartem (`python -m jesusbot --selftest`);
+- nasazení do vedlejší složky a přepnutí až po úspěšné kontrole.
+
+---
+
+## 5. Bezpečnost dat (platí pro všechny fáze)
+
+1. **`bot_data.json` z v2 se nikdy nepřepisuje ani nemaže.**
+   - Při prvním startu v3 se jednou převede do `storage/jesusbot.db` v jediné transakci
+     (`core/legacy.py: ensure_imported`).
+   - Po převodu se výsledek porovná s originálem. Když nesedí, transakce se vrátí a bot se
+     **nespustí** (exit 4) – radši nic, než poškozená data.
+   - Úspěšný převod si bot poznamená v `meta.legacy_import`, takže proběhne jen jednou.
+2. Když je `bot_data.json` poškozený, použije se `bot_data_backup.json` (záloha z v2). Když jsou
+   rozbité oba, bot se nespustí.
+3. Vadné položky (rozbitá XP, nesmyslné ID) se přeskočí a vypíšou do logu i do `/diag`.
+4. **Zálohy databáze** v `storage/backups/`:
+   - před každou migrací schématu `jesusbot-…-pre-…db` – ty se nikdy nemažou;
+   - denní ve 4:30;
+   - po startu, pokud dnešní chybí (Pi bývá vypnutý);
+   - drží se 14 běžných záloh.
+
+   Kopie původního JSON je v `storage/backups/legacy/`.
+5. Týdenní statistiky se před nulováním archivují do `meta.weekly_archive:<týden>` (26 týdnů).
+6. **Cesta zpět na v2:**
+   - `python tools/export_v2.py` uloží export do `storage/export/`;
+   - `--replace` přepíše `bot_data.json` a původní si předtím zazálohuje.
+
+   Formát je přesně v2.8.3 včetně jmen levelů.
+7. Databáze má verzi schématu (`PRAGMA user_version`). Starší kód odmítne novější databázi
+   (exit 4) místo toho, aby ji poškodil.
+
+---
+
+## 6. Architektura
+
+### 6.1 Soubory
+
+```
+bot.py                     spouštěč (jen stdlib) → jesusbot.launcher.main(); systemd volá tenhle soubor
+jesusbot/
+  __init__.py              __version__ (teď "3.0.0a1"), CODENAME, RELEASE_DATE, REPO_URL – jediné místo s verzí
+  __main__.py              python -m jesusbot
+  launcher.py              .env → logování → JesusBot → run; exit kódy; restart přes os.execv
+  core/
+    config.py              Config z .env (DATA_DIR, TIMEZONE, OWNER_IDS, YTDLP_*, AUTO_UPDATE_YTDLP…)
+    logs.py                formát logů, rotované soubory (LOG_FILE), recent_problems() pro /diag
+    db.py                  SQLite: migrace, zálohy, Database (async obal, jedno vlákno), meta/counters/cooldowns
+    legacy.py              převod z bot_data.json (import + ověření) a export zpět do v2
+    settings.py            GUILD_DEFAULTS, USER_DEFAULTS, Settings (cache v paměti + zápis do DB)
+    permissions.py         kontroly oprávnění kanálů a bezpečnosti role pro nováčky
+    xp.py                  levely (25·n·(n+1) XP), REWARDS + cooldowny podle zdroje XP
+    calendar.py            časová zóna, Velikonoce, advent, liturgická období, svátky, noční klid
+    ui.py                  barvy, embed(), respond(), progress_bar, fmt_*, plural (česká množná čísla)
+    bot.py                 JesusBot: setup_hook, sync příkazů, award_xp, bump, guild_channel, notify_admins, restart
+  cogs/
+    admin.py               /help /commands /version /diag, denní záloha, XP za příkazy
+    setup_panel.py         /nastaveni (panel správce), /soukromi (panel člena)
+    welcome.py             role pro nováčky (on_member_join / po odsouhlasení pravidel)
+    music.py               přehrávač, fronta, panel s tlačítky, obnova po restartu
+    faith.py               /verse /bless /rollblessing /modlitba, kontextové menu Požehnat, ranní a večerní zprávy
+    presence.py            požehnání při spuštění hry, měření hodin, XP za voice, rotace statusu
+    games.py               /biblicquiz /versfight
+    stats.py               /profile /leaderboard /serverstats /weeklysummary, nedělní souhrn, oznámení levelu
+    freegames.py           /freegames, denní přehled
+  services/
+    ytdlp.py               yt-dlp: hledání JS runtime, volby, třídění chyb, české hlášky
+    freegames.py           Epic API, GamerPower, PS blog RSS – čisté parsery + aiohttp služba
+  content/
+    __init__.py            načítání a validace obsahu (ContentError = bot se nespustí, exit 3), hledání her
+    *.json                 verses, prayers, blessings, games, quiz, quotes, words
+tests/                     pytest (conftest.py má vzorová v2 data LEGACY_SAMPLE)
+tools/
+  build_verses.py          generátor verses.json z BKR
+  export_v2.py             export dat zpět do bot_data.json
+  rpi_voice_diagnostics.py diagnostika voice na Pi (z v2)
+  test_freegames_steam.py  starý v2 skript s `requests` – smazat ve fázi 5
+storage/                   (v .gitignore) jesusbot.db, backups/, state/ (yt-dlp cache), logs/, content/, export/
+```
+
+### 6.2 Start bota
+
+1. `bot.py` → `launcher.main()`:
+   - kontrola Pythonu, `load_config()`, `setup_logging()`;
+   - bez tokenu skončí s exit 2.
+2. `JesusBot(config)` načte obsah. Rozbitý JSON znamená `ContentError` a exit 3.
+3. `bot.run()` → `setup_hook()`:
+   1. `ensure_dirs`;
+   2. `db.connect()` (migrace plus záloha před migrací);
+   3. `legacy.ensure_imported`;
+   4. `settings.load`;
+   5. načtení `EXTENSIONS` – rozbitý cog nespadne celý bot, chyba se uloží do
+      `bot.failed_extensions` a ukáže v `/diag`;
+   6. `_sync_commands` – sync na Discord jen při změně, hash v `meta.command_hash`.
+4. `on_ready` proběhne jen poprvé, další jsou reconnecty. Vyšle událost `jesus_ready`
+   (hudba podle ní obnoví frontu).
+5. Restart: `bot.request_restart(důvod)`:
+   - `close()` nejdřív odpojí cogy, hudba si v `cog_unload` uloží frontu;
+   - pak se zavře databáze;
+   - launcher nakonec proces nahradí přes `os.execv`, takže systemd vidí pořád stejné PID.
+
+**Exit kódy:**
+
+- 0 = konec;
+- 1 = starý Python;
+- 2 = token nebo intenty;
+- 3 = obsah;
+- 4 = převod dat nebo novější databáze.
+
+Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
+
+### 6.3 Konvence v kódu
+
+- Do DB jen přes `bot.db` (async, jedno vlákno):
+  - `execute`, `fetchone`, `fetchall`, `fetchval`;
+  - `transaction(fn)` – víc zápisů atomicky;
+  - `run(fn)`;
+  - `meta_get/set`, `counter_add/get`, `cooldown_left/set`.
+- Nastavení jen přes `bot.settings`:
+  - čtení `guild(gid, key)`, `user(uid, key)`, `channel_id(gid, kind)`, `role_id(gid, key)`;
+  - zápis `set_guild`, `set_user` – hodnota `None` smaže klíč a platí zase výchozí.
+- XP jen přes `bot.award_xp(user_id, reason, amount=?, guild=?)`. Při novém levelu vyšle událost
+  `jesus_levelup` a oznámí ho `stats.py`.
+- Statistiky přes `bot.bump(guild_id, key)` (globálně i za server).
+- Kanál podle typu: `bot.guild_channel(guild, kind)`. Bere nastavený kanál, jinak dohledá kanál
+  podle jména z v2 (`požehnání🙏`, `hry_zdarma💵`).
+- Odpovědi:
+  - `core/ui.respond()`;
+  - chyby `respond_error()` (vždy ephemeral);
+  - embed přes `embed(title, desc, color)`, patička `✝️ Ježíš Bot`.
+- Panely nastavení používají **Components V2** (`discord.ui.LayoutView`, `Container`, `Section`,
+  `TextDisplay`, `Separator`, `ActionRow`). Pozor:
+  - limit je 40 komponent a 4000 znaků na zprávu;
+  - nejde kombinovat s embedem ani obyčejným textem.
+- Plánované úlohy (`tasks.loop(time=…)`) mají časy s časovou zónou z `calendar.local_time()`,
+  takže přechod na letní čas sedí. Startují v `cog_load` a ruší se v `cog_unload`.
+- Každá automatická zpráva má pojistku proti dvojímu odeslání v `meta`
+  (`morning_last`, `evening_last`, `freegames_last`, `weekly_last_reset`).
+
+### 6.4 Plánované úlohy
+
+| Čas | Co | Kde |
+|---|---|---|
+| každých 5 min | odehrané hodiny (game_hours, weekly_hours, counters) | presence.track |
+| každých 10 min | rotace statusu bota (o svátcích sváteční) | presence.rotate_status |
+| 4:30 | záloha databáze | admin.backup_task |
+| 9:00 | ranní zpráva: svátek nebo pozdrav + verš dne | faith.morning |
+| 20:10 (+ 20:40, 21:30 při selhání) | hry zdarma | freegames.daily |
+| 22:00 | večerní verš (+ souhrn her v režimu „digest") | faith.evening |
+| neděle 19:00 | týdenní souhrn, archiv a vynulování týdne, úklid | stats.weekly |
+
+### 6.5 Databáze (schéma v1, `core/db.py: MIGRATIONS`)
+
+| Tabulka | Obsah |
+|---|---|
+| `meta(key, value)` | `legacy_import`, `command_hash`, `*_last`, `weekly_last_reset`, `weekly_last_reset_at`, `weekly_archive:<týden>`, `weekly_last_reset_legacy` |
+| `guild_settings(guild_id, key, value)` | nastavení serveru (JSON hodnoty), klíče v 6.6 |
+| `user_settings(user_id, key, value)` | soukromí člena |
+| `users(user_id, xp, streak_count, streak_last, streak_best, created_at)` | XP a série veršů (globální) |
+| `game_hours(user_id, game, hours, last_played)` | odehrané hodiny |
+| `weekly_hours(user_id, hours)` | hodiny za aktuální týden |
+| `counters(scope, key, value)` | statistiky; scope `global`, `guild:<id>`, `daily` |
+| `cooldowns(key, until)` | cooldowny (požehnání ke hrám `gb:…`, rollblessing…), `until` je unix čas REAL |
+| `posted_items(guild_id, kind, item_key, posted_at)` | co už bylo posláno (hry zdarma), čistí se po 120 dnech |
+| `daily_games(guild_id, user_id, game, day)` | kdo dnes co hrál (večerní souhrn), drží se 14 dní |
+| `prayer_requests`, `prayer_supporters` | připraveno pro zeď modliteb (fáze 4), zatím nepoužito |
+| `music_resume(guild_id, voice_channel_id, text_channel_id, queue, saved_at)` | fronta uložená při restartu |
+
+Nová tabulka nebo sloupec = nový klíč v `MIGRATIONS` (2, 3, …), nikdy nepřepisovat starou
+migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
+
+### 6.6 Klíče nastavení
+
+**Server (`GUILD_DEFAULTS`):**
+
+| Klíč | Výchozí | Mění se v |
+|---|---|---|
+| `channel.blessing` / `channel.freegames` / `channel.log` | None | `/nastaveni` → Kanály |
+| `channel.welcome` / `channel.rules` / `channel.prayer` | None | zatím nikde (fáze 4) |
+| `morning.enabled` / `evening.enabled` / `weekly.enabled` / `freegames.enabled` / `seasonal.enabled` | True | → Zprávy |
+| `blessings.mode` | `daily` (`off`/`daily`/`every`/`digest`) | → Požehnání ke hrám |
+| `blessings.daily_cap` | 15 (0 = bez limitu) | → Požehnání ke hrám |
+| `blessings.quiet_hours` | True (22–8) | → Požehnání ke hrám |
+| `tone` | `drsny` | → Požehnání ke hrám |
+| `roles.join` | None (ID role) | → Nováčci |
+| `welcome.enabled` / `welcome.message` / `welcome.goodbye` | False / text / False | zatím nikde (fáze 4) |
+| `legacy` | False | nastaví převod z v2 (server existoval ve v2) |
+
+**Uživatel (`USER_DEFAULTS`, platí na všech serverech):**
+
+- `blessings`, `tracking`, `levelup` – vše výchozí True;
+- mění se v `/soukromi`.
+
+### 6.7 XP a obsah
+
+- **Level n** potřebuje celkem `25·n·(n+1)` XP. Level se počítá z XP, neukládá se.
+- **XP za zdroj** (`core/xp.py: REWARDS`, min–max a cooldown v s):
+
+  | Zdroj | XP | Cooldown |
+  |---|---|---|
+  | music | 1–2 | 20 |
+  | voice | 2–5 | 60 |
+  | verse | 3–5 | 1× denně přes sérii |
+  | command | 1–3 | 30 |
+  | prayer | 2–3 | 300 |
+
+  Kvíz dává XP podle obtížnosti (2/3/5 za správnou odpověď), jen z prvních 3 kvízů za den.
+  Vyhraný duel dává +25.
+- **Obsah** (`jesusbot/content/`, kontrolují ho testy):
+  - 276 veršů BKR v 17 tématech;
+  - 42 modliteb;
+  - požehnání v kategoriích (obecné, hraní, škola, práce, zdraví, Vánoce, Velikonoce) a raritách
+    pro `/rollblessing`;
+  - **243 her** ve 24 žánrech, všech 65 her z v2 a uživatelovy hlášky;
+  - 184 otázek kvízu ve 3 úrovních;
+  - 48 citátů „kdo to řekl";
+  - 90 slov na šibenici.
+- **Vlastní doplňky správce:** `storage/content/games.json` se přimíchá k vestavěnému katalogu
+  a aktualizace ho nepřepíše. Formát je stejný jako `jesusbot/content/games.json`. Chyby v něm
+  jdou jen do logu.
+- **Hledání hry** (`Content.match_game`), v tomto pořadí:
+  1. přesný název (normalizace bez diakritiky);
+  2. název bez závorek;
+  3. před „ - " nebo „: ";
+  4. bez přípon (demo, remastered…);
+  5. nejdelší známý začátek názvu;
+  6. klíčové slovo žánru;
+  7. obecné požehnání ke hraní.
+
+### 6.8 Panel nastavení (vzor: bot Šafář)
+
+Vzorem je soukromé repo uživatele `horakbrand/discordbot-KCDII-RP` (TypeScript, discord.js).
+Jde stáhnout přes `gh api repos/horakbrand/discordbot-KCDII-RP/contents/<cesta> -H "Accept: application/vnd.github.raw"`.
+
+Užitečné soubory:
+
+- `src/ui/setupView.ts` – vzhled panelu, stránky;
+- `src/handlers/setup.ts` – ukládání po výběru;
+- `src/services/permissions.ts` – sekce Kontrola;
+- `src/ui/kit.ts` – karty (Components V2);
+- `src/ui/welcome.ts`, `src/handlers/welcome.ts`, `src/services/welcomeBanner.ts` – uvítání, vzor pro fázi 4.
+
+**Co je převzaté** (`cogs/setup_panel.py`):
+
+- `/nastaveni` vidí jen správci (`default_permissions(manage_guild)`) a oprávnění se kontroluje
+  **při každém kliknutí** (`interaction_check`);
+- jedna ephemeral karta se zlatým proužkem;
+- nahoře nadpis a „Změny se ukládají hned po výběru. Tuto zprávu vidíš jen ty.";
+- stránky tlačítky: **📺 Kanály · 🔔 Zprávy · 🎮 Požehnání ke hrám · 👋 Nováčci**;
+- výběr kanálu nebo role přes ChannelSelect / RoleSelect, uloží se hned a karta se překreslí
+  s potvrzením „✅ Uloženo…";
+- zapnutí a vypnutí je řádek s popisem a tlačítkem vpravo („Zapnuto" zeleně, „Vypnuto" šedě);
+- dole **Kontrola** (`setup_checks`):
+  - nevybraný nebo smazaný kanál (jen když se kanál k něčemu používá);
+  - kanál nalezený jen podle jména z v2;
+  - chybějící oprávnění bota v kanálu (vidět, psát, vkládat odkazy, číst historii);
+  - problém s rolí pro nováčky.
+
+**Role pro nováčky** (`cogs/welcome.py` + `core/permissions.py`):
+
+- nepovinná; bot ji dá každému novému člověku (ne botům);
+- když má server ověření pravidel (`member.pending`), dá ji až po jejich odsouhlasení
+  (`on_member_update`);
+- **nikdy nedá roli**, která:
+  - je @everyone;
+  - patří integraci;
+  - má nebezpečné oprávnění (správce, spravovat server/role/kanály/zprávy/přezdívky/webhooky,
+    vyhazovat, banovat, umlčet, zmínit @everyone, ztlumit, ohlušit, přesouvat…).
+
+  Takovou roli panel ani neuloží;
+- když je role výš než role bota nebo bot nemá Spravovat role, panel to ukáže v Kontrole
+  a do logu jde varování max. 1× denně;
+- stávajícím členům se role nepřidává, jen novým.
+
+**`/soukromi`** – stejný styl, tři přepínače:
+
+- požehnání ke hrám;
+- sledování her;
+- oznámení levelu.
+
+Platí na všech serverech.
+
+**Omezení:**
+
+- panel neběží přes restart. Po restartu bota tlačítka na otevřeném panelu přestanou reagovat,
+  stačí znovu `/nastaveni`. Dá se zlepšit přes `discord.ui.DynamicItem`, zatím není potřeba;
+- ephemeral zprávu jde upravovat jen 15 min, panel má timeout 14 min.
+
+---
+
+## 7. Příkazy (30 slash + 2 kontextová menu)
+
+| Modul | Příkazy |
+|---|---|
+| admin | `/help`, `/commands`, `/version`, `/diag` (správci) |
+| setup_panel | `/nastaveni` (správci), `/soukromi` |
+| faith | `/verse [tema]`, `/bless [uzivatel] [tema]`, `/rollblessing`, `/modlitba [nazev] [soukrome]`, menu **🙏 Požehnat** |
+| music | `/play`, `/yt`, `/skip`, `/pause`, `/resume`, `/stop`, `/leave`, `/np`, `/queue`, `/shuffle`, `/remove`, `/loop`, `/voicetest` |
+| games | `/biblicquiz [obtiznost] [pocet] [skupina]`, `/versfight souper` |
+| stats | `/profile`, `/leaderboard [podle]`, `/serverstats`, `/weeklysummary`, menu **👤 Profil** |
+| freegames | `/freegames` |
+
+- **Proti v2:**
+  - zůstalo 23 z 25 příkazů;
+  - **zrušené** jsou `/config` a `/setchannel`, nahrazuje je `/nastaveni`;
+  - **nové** jsou `/help`, `/play`, `/loop`, `/remove`, `/modlitba`, `/nastaveni`, `/soukromi`
+    a obě kontextová menu.
+- Seznam pro `/help` je v `admin.py: HELP_SECTIONS`. Test hlídá, že zmiňuje jen existující příkazy.
+- Limity Discordu (délky popisů, počty voleb, 4000 znaků na příkaz) hlídá
+  `tests/test_bot.py::test_commands_fit_discord_limits`.
+
+---
+
+## 8. Fáze 1 – Základ ✅ (čeká na ověření na Pi)
+
+### 8.1 Hotovo
+
+- Struktura z 6.1; `bot.py` je jen spouštěč, takže služba na Pi se nemění.
+- SQLite s migracemi, převod dat z v2 s ověřením, zálohy, export zpět.
+- Logy, `/diag`:
+  - systém;
+  - Python;
+  - databáze;
+  - yt-dlp, JS runtime, FFmpeg + živý test videa;
+  - nenačtené moduly;
+  - zpráva o převodu dat;
+  - poslední varování.
+- Nový přehrávač hudby:
+  - jedna fronta na server, jeden živý panel s tlačítky;
+  - přednačítání, `codec=copy` u opus;
+  - rozbité video přeskočí; při výpadku YouTube frontu podrží a nahlásí správci (max. 1× za 6 h);
+  - fronta přežije restart (obnoví se do 15 min);
+  - odchod po 60 s o samotě, po 180 s bez hudby.
+- Pravidla proti otravování (6.6), panel `/nastaveni`, `/soukromi`, role pro nováčky.
+- Odstraněné role za hraní (rozhodnutí 21. 12.).
+- Hry zdarma asynchronně (Epic API, GamerPower pro Steam a GOG, PS blog RSS), bez duplicit.
+- Obsah fáze 3 (6.7).
+- Requirements: bez `requests` a `pytz`, `yt-dlp[default]`, `tzdata` jen pro Windows.
+- `.env.example` (kořen i `config/`, jsou stejné) se všemi klíči.
+- Testy (174):
+  - převod dat;
+  - obsah;
+  - kalendář;
+  - XP;
+  - parsery her zdarma;
+  - třídění chyb yt-dlp;
+  - start celého bota bez Discordu;
+  - limity příkazů a panelů;
+  - bezpečnost role.
+
+### 8.2 Opravené chyby z v2
+
+| # | Chyba ve v2 | Oprava |
+|---|---|---|
+| 1 | Hry zdarma blokovaly celého bota (synchronní `requests`) | `aiohttp`, cache 30 min |
+| 2 | Jedno rozbité video zastavilo frontu | přeskočí se s upozorněním; výpadek YouTube = podržení fronty + hlášení |
+| 3 | XP, žebříčky a souhrn sdílené přes všechny servery | žebříčky jen členové serveru, statistiky i za server |
+| 4 | Level se nikdy nepřepočítal | level se počítá z XP |
+| 5 | Společný cooldown XP polykal XP z kvízu | cooldown zvlášť pro každý zdroj |
+| 6 | Reconnect restartoval smyčky (RuntimeError) a znovu synchronizoval příkazy | smyčky jen v `cog_load`, sync jen při změně |
+| 7 | Opotřebení SD karty (celý JSON při každém XP, čtení disku při každé presence) | SQLite, dávky co 5 min, nastavení v paměti |
+| 8 | Po `/leave` nešla přidat stejná skladba | fronta se po odpojení zahodí celá |
+| 9 | yt-dlp chce Node 22+, Pi má 18 | **fáze 2** (instalace Node 22) |
+
+### 8.3 Změny chování proti v2, které si všimnou lidé
+
+- Požehnání ke hrám chodí nejvýš 1× denně na hráče a ne v noci. Dřív chodilo při každém spuštění.
+- Bot už nedává role za hraní.
+- `/config` a `/setchannel` jsou pryč, místo nich `/nastaveni`.
+- Odpovědi s chybami a nastavení vidí jen autor.
+
+### 8.4 Nasazení na Pi (první přechod v2 → v3)
+
+Kód na Pi posílá post-commit hook (sekce 4.1). Postup:
+
+1. **Na Pi** (ssh) si udělej pojistku navíc. Bot si zálohu dělá i sám.
+
+   ```bash
+   cd /opt/discordbot                                  # skutečnou cestu ukáže `systemctl cat discordbot`
+   cp bot_data.json ~/bot_data.json.pred-v3
+   ```
+
+2. **Na počítači** zkontroluj a případně uprav hook podle sekce 4.1. Musí poslat celý projekt
+   a nesmí sáhnout na `storage/`, `.env`, `bot_data*.json` ani `.venv/`.
+3. **Nasaď v3** commitem ve větvi `v3-redesign`, nebo spusť hook ručně.
+4. **Na Pi** doinstaluj nové balíčky a restartuj. Na armhf to může trvat (piwheels / kompilace).
+
+   ```bash
+   cd /opt/discordbot && source .venv/bin/activate
+   pip install -r config/requirements.txt
+   sudo systemctl restart discordbot
+   journalctl -u discordbot -f                         # čekej „Stará data importována" a „Bot je přihlášen"
+   ```
+
+   - v3 naběhne i před `pip install`, protože všechno z v2 už v `.venv` je. Bez `yt-dlp[default]`
+     ale může dočasně zlobit hudba.
+   - `.env` není potřeba měnit, nové klíče jsou volitelné. Přehled je v `config/.env.example`.
+
+Volitelně do stávající služby přidat ochranu proti nekonečným restartům:
+
+```bash
+sudo systemctl edit discordbot    # vložit:
+# [Service]
+# RestartPreventExitStatus=2 3 4
+```
+
+### 8.5 Kontrolní seznam na Pi
+
+- [ ] výpis z 4. sekce (architektura, OS, Python, Node) zapsaný sem
+- [ ] v logu `✅ Stará data importována …` a počty uživatelů, her a XP odpovídají v2
+- [ ] v logu `✅ Bot je přihlášen jako …`, žádný `Nepodařilo se načíst jesusbot.cogs…`
+- [ ] `/diag`: všechny moduly načtené, yt-dlp, FFmpeg, JS runtime (Node 18 = varování, ne chyba), test videa
+- [ ] `/nastaveni`:
+  - [ ] všechny 4 stránky se otevřou;
+  - [ ] výběr kanálu se uloží;
+  - [ ] přepínače fungují;
+  - [ ] Kontrola dává smysl;
+  - [ ] u starých serverů je vidět kanál převzatý z v2.
+- [ ] role pro nováčky:
+  - [ ] vyber roli a připoj testovací účet → roli dostane;
+  - [ ] role s oprávněním správce jde odmítnout.
+- [ ] `/soukromi` – přepínače fungují
+- [ ] `/profile`, `/leaderboard` – stará XP a hodiny sedí
+- [ ] `/play` + tlačítka přehrávače, `/voicetest` (hudba má nízkou prioritu, ale zapiš výsledek)
+- [ ] `/freegames` – **parsery Epic, GamerPower a PS Plus nešlo ověřit živě** (vývojové prostředí
+      nemělo přístup na tyhle API); otestované jsou jen na vzorcích
+- [ ] spusť hru → požehnání přijde 1×; podruhé ten den už ne; v noci ne
+- [ ] ranní zpráva v 9:00 a večerní ve 22:00 přijdou jen jednou
+- [ ] restart (`sudo systemctl restart discordbot`) proběhne bez opětovného převodu dat
+
+**Návrat na v2, když by se něco pokazilo:**
+
+1. **Na Pi** zastav bota a převeď data zpátky. Původní `bot_data.json` se zazálohuje.
+
+   ```bash
+   sudo systemctl stop discordbot
+   cd /opt/discordbot && source .venv/bin/activate
+   python tools/export_v2.py --replace
+   ```
+
+2. **Na počítači** pošli na Pi `bot.py` z v2 (větev `main`) stejnou cestou jako obvykle. Hook
+   reaguje na commit, takže ho spusť ručně, nebo `bot.py` zkopíruj.
+   - Složka `jesusbot/` na Pi může zůstat, v2 ji ignoruje.
+   - v2 potřebuje `requests` a `pytz`. V `.venv` zůstaly, jinak `pip install requests pytz`.
+3. **Na Pi** bota znovu spusť: `sudo systemctl start discordbot`.
+
+### 8.6 Commit
+
+Uživatel commituje sám. Návrh zprávy pro tenhle krok je v konverzaci. Když chybí:
+
+```
+v3 fáze 1: spouštěč, panel /nastaveni, role pro nováčky, bez rolí za hraní
+```
+
+---
+
+## 9. Fáze 2 – Hudba a aktualizace 🟡
+
+**Hotové:** přehrávač (8.1), třídění chyb yt-dlp, hlášení správci.
+
+**Úkoly (návrh řešení):**
+
+### 9.1 Samooprava yt-dlp (`services/updater.py`)
+
+- **Spouštěč:** událost `jesus_ytdlp_failure` s chybou typu `youtube` (vysílá ji `music.py`)
+  a `AUTO_UPDATE_YTDLP=true`. Nejvýš 1× za 6 h, poslední pokus v `meta.ytdlp_update_last`.
+- **Postup:**
+  1. `asyncio.create_subprocess_exec(sys.executable, "-m", "pip", "install", "-U", "yt-dlp[default]")`
+     s timeoutem 10 min a výstupem do logu;
+  2. porovnat verzi před a po;
+  3. když se nezměnila a chyby trvají, zkusit nightly:
+     `pip install -U --pre "yt-dlp[default]"`.
+- **Restart** jen když nikdo neposlouchá (`bot.is_busy()` kontrolovat po minutě, max. 2 h) přes
+  `bot.request_restart("yt-dlp X → Y")`. Podržená fronta se po startu obnoví.
+- **Po restartu:**
+  - test videa `jNQXAC9IVRw`;
+  - výsledek a verze do log kanálu nebo DM vlastníkovi (`bot.notify_admins`);
+  - když ani nightly nepomůže, jedno hlášení s návodem (cookies, `YTDLP_PLAYER_CLIENTS`, Node 22).
+- Ruční spuštění: tlačítko v `/diag` „Aktualizovat yt-dlp" (jen vlastník, `bot.is_owner`).
+
+### 9.2 Nasazování kódu (post-commit hook)
+
+Kód posílá na Pi hook z počítače uživatele (sekce 4.1). Bot si ho **nestahuje**: žádný `git pull`,
+tlačítko „Aktualizovat" ani `BOT_UPDATE_MODE`. Uživatel to teď nechce, možná někdy později.
+
+Co pomůže i při nasazování hookem:
+- **`python -m jesusbot --selftest`** (přidat do `launcher.py`):
+  - načte obsah a naimportuje všechny cogy;
+  - zkusí migrace na kopii databáze;
+  - skončí 0 = OK, jinak kód chyby.
+
+  Hook ho může spustit na Pi po nahrání a **restartovat jen když projde**.
+- **Bezpečnější nasazení** (volitelné):
+  - hook nahraje kód do `releases/<sha>/`, spustí selftest a teprve pak přepne odkaz
+    `current` → nová verze;
+  - předchozí verze zůstane na disku a vrátí se jedním příkazem;
+  - služba by pak spouštěla `.../current/bot.py`, `storage/` a `.env` sdílené mimo `releases/`.
+- **Hlášení o nové verzi:**
+  - bot si v `meta.last_version` pamatuje poslední verzi;
+  - po startu s jinou `__version__` napíše do log kanálu nebo DM vlastníkovi
+    „✅ Nasazena verze X" a krátký výpis z CHANGELOGu.
+- **Boot guard:** když nová verze 3× za sebou spadne při startu, napsat vlastníkovi do DM
+  (ne vracet kód – to dělá uživatel z počítače).
+
+### 9.3 Node.js 22 na Pi (`scripts/install-node.sh`)
+
+1. Podle `uname -m` vybrat build:
+   - `armv7l` → oficiální `linux-armv7l`;
+   - `aarch64` → `linux-arm64`;
+   - `x86_64` → `linux-x64`;
+   - `armv6l` → unofficial-builds.
+2. Stáhnout `https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt`, najít v něm název tarballu
+   a ověřit kontrolní součet.
+3. Rozbalit do `/opt/nodejs` (sudo). Bot `/opt/nodejs/bin/node` hledá sám (`services/ytdlp.py:
+   find_js_runtime`), PATH ani `.env` netřeba.
+4. `/diag` má pak ukázat `node 22.x` bez varování.
+
+Záloha: `sudo apt install quickjs`. Ověřit, že ho yt-dlp přijme (verze z apt může být stará).
+
+### 9.4 `install.sh`
+
+- `install.sh` je jen pro **novou instalaci** (klonuje repo na Pi). Běžné nasazování jde přes
+  hook (4.1). Jeho `git pull origin main` při existující složce u uživatele nehraje roli.
+- Node 22 přes `install-node.sh` místo apt `nodejs`.
+- `RestartPreventExitStatus` už je přidané.
+- Výchozí `REPO_URL` je `horakbrand/...`, ale origin repa je `Braska-botmaker/...` a
+  `jesusbot/__init__.py: REPO_URL` taky. Sjednotit (zeptat se uživatele, které je správné).
+
+### 9.5 `/diag`
+
+- Stav samoopravy yt-dlp: verze, poslední pokus a výsledek.
+- Tlačítko „Aktualizovat yt-dlp" pro vlastníka.
+- Nasazená verze a kdy naběhla.
+
+---
+
+## 10. Fáze 3 – Obsah víry 🟡
+
+**Hotové:** obsah z 6.7, `/verse`, `/bless`, `/rollblessing`, `/modlitba`, `/biblicquiz` v2, `/versfight`.
+
+**Úkoly:**
+
+- **Minihry** – obsah je připravený, chybí příkazy. Doporučení: jedna skupina `/minihra`, ať
+  nepřibývá moc příkazů:
+  - `vers` – doplň chybějící slovo ve verši (`verses.json`, 4 možnosti, tlačítka);
+  - `kniha` – ze které knihy je verš (4 knihy jako možnosti);
+  - `citat` – kdo to řekl (`quotes.json`: `text`, `who`, `wrong`, `ref`);
+  - `sibenice` – šibenice (`words.json`: `word`, `cat`, `hint`), písmena přes tlačítka nebo modal,
+    jedna zpráva se upravuje.
+
+  XP jako u kvízu: důvod `game`, jen první 3 hry za den (counter scope `daily`). Statistika
+  `bot.bump(gid, "minigames")`.
+- **`/squadup hra [pocet] [kdy]`:**
+  - karta „kdo jde hrát" s tlačítky Jdu / Nejdu;
+  - nikoho nezmiňuje;
+  - po zaplnění nebo po 2 h se zavře.
+- **Kontrola obsahu uživatelem**, hlavně drsná sada hlášek v `games.json` a `blessings.json`.
+
+---
+
+## 11. Fáze 4 – Vzhled 🟡
+
+**Hotové:** pravidla proti otravování, panel `/nastaveni`, `/soukromi`, role pro nováčky.
+
+**Úkoly:**
+
+- **Uvítací karta** (`cogs/welcome.py`). Vzor je Šafář (`src/ui/welcome.ts`), karta
+  v Components V2:
+  - nahoře obrázek přes celou šířku z `jesusbot/assets/` (zimní varianta 1. 12.–6. 1., jako
+    `welcomeBanner.ts`);
+  - `Section` s textem a avatarem nováčka jako miniatura;
+  - text z `welcome.message` (`{user}`);
+  - podtext „datum · je nás už N" (počet lidí bez botů);
+  - tlačítko **📜 Pravidla** (odkaz na `channel.rules`);
+  - ping jen na nováčka;
+  - volitelně rozloučení při odchodu (`welcome.goodbye`): jen jméno textem, bez zmínky, tlumená barva.
+
+  Obrázek generovaný přes Pillow (avatar + jméno + verš) jen volitelně. Statický banner je pro Pi
+  lehčí a uživatel ho má u Šafáře.
+- **Panel → stránka Nováčci**, doplnit:
+  - kanál **🚪 Uvítání**;
+  - kanál **📜 Pravidla**;
+  - přepínač rozloučení;
+  - tlačítko **✏️ Upravit text** (modal);
+  - tlačítko **👋 Náhled uvítání** – ephemeral náhled jako u Šafáře.
+- **Zeď modliteb:**
+  - `/prosba` otevře modal s textem a volbou anonymně;
+  - karta v `channel.prayer` s tlačítkem **🙏 Modlím se** (počet v `prayer_supporters`);
+  - autor může označit **Vyslyšeno** (`answered`);
+  - tlačítka persistentní přes `DynamicItem` (`jesus:prayer:<id>:…`), ať fungují i po restartu;
+  - kanál přidat na stránku Kanály, až bude hotovo (teď tam záměrně není).
+- **Karta profilu:** `/profile` jako karta Components V2 s avatarem, levelem, progress barem,
+  sérií a top hrami. Pillow netřeba.
+- **Liturgické barvy:** proužek karet a embedů podle `calendar.season_for()` (advent fialová,
+  Vánoce bílá a zlatá, půst fialová, Velikonoce zlatá, Letnice červená, mezidobí zelená).
+
+---
+
+## 12. Fáze 5 – Dokončení ⏳
+
+- **Hry zdarma v2:**
+  - stránka v panelu s výběrem platforem pro server;
+  - ping role jen když ji správce vybere;
+  - itch.io přes GamerPower;
+  - lepší zobrazení „brzy zdarma" z Epicu.
+- **Statistiky za server:** `/serverstats` a týdenní souhrn z counterů `guild:<id>` (už se plní).
+- **`/mojedata`:**
+  - export vlastních dat jako JSON (ephemeral soubor);
+  - smazání po potvrzení tlačítkem: `users`, `game_hours`, `weekly_hours`, `user_settings`,
+    `daily_games`, `prayer_*`.
+- **Dokumentace:**
+  - README a `docs/FREE_GAMES.md` ještě zmiňují `/setchannel`, `/config` a role za hraní, opravit;
+  - INSTALL: Bookworm, Python 3.11, Node 22;
+  - TROUBLESHOOTING;
+  - `privacy-policy.md` a `terms-of-service.md`: jaká data bot ukládá, `/mojedata`;
+  - CHANGELOG v3.0.0.
+- **CI:** `.github/workflows/ci.yml` – ruff + pytest na Pythonu 3.9 a 3.11.
+- **Úklid:** smazat `tools/test_freegames_steam.py`.
+- **Vydání:**
+  - `__version__ = "3.0.0"`, `RELEASE_DATE`;
+  - CHANGELOG;
+  - merge `v3-redesign` → `main`;
+  - tag `v3.0.0`.
+
+---
+
+## 13. Rizika a neověřené věci
+
+- **Nic z v3 zatím neběželo na Discordu.** Testy pokrývají logiku a limity Discordu, ne skutečné
+  klikání. Hlavně ověřit:
+  - panel `/nastaveni` (Components V2);
+  - roli pro nováčky;
+  - přehrávač;
+  - ranní a večerní zprávy.
+- **Živá API her zdarma** (Epic, GamerPower, PS blog) neověřená, parsery jsou psané obranně
+  podle známých formátů. Když zdroj formát změní, vrátí méně her, ale nespadne.
+- **Node 22 na armhf** má u Node.js status „experimental". Když nepůjde, zbývá QuickJS, nebo
+  přechod Pi na 64bit OS.
+- **Python na Pi** nepotvrzený (předpoklad 3.11).
+- **Post-commit hook neznámý.** Když posílá jen `bot.py` nebo maže soubory na Pi, v3 nenaběhne
+  nebo by mohla přijít o data. Zkontrolovat před prvním nasazením (4.1).
+- **Staré role z v2** na serverech zůstanou viset. Bot je nemaže, správce je může smazat ručně.
+- **Hlášky ke hrám** kontroloval jen Claude. Uživatel by měl projít hlavně drsnou sadu.
+
+## 14. Odkazy
+
+- yt-dlp a JS runtime: https://github.com/yt-dlp/yt-dlp/wiki/EJS
+- Node.js 22 pro 32bit ARM (`linux-armv7l`): https://nodejs.org/dist/latest-v22.x/
+- Neoficiální buildy (ARMv6): https://github.com/nodejs/unofficial-builds
+- Components V2 v discord.py: `discord.ui.LayoutView` (od 2.6)
+- Vzor nastavení a uvítání: soukromé repo `horakbrand/discordbot-KCDII-RP` (viz 6.8)

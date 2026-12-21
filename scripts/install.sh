@@ -70,6 +70,8 @@ Environment="PATH=$BOTDIR/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/us
 ExecStart=$BOTDIR/.venv/bin/python3 $BOTDIR/bot.py
 Restart=on-failure
 RestartSec=10
+# 2 = špatný token/intenty, 3 = rozbitý obsah, 4 = selhal převod dat z v2 → restart nepomůže
+RestartPreventExitStatus=2 3 4
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=$SERVICE_NAME

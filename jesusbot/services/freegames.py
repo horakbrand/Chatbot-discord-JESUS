@@ -119,7 +119,10 @@ def _active_free_offer(offer_groups: Any, now: dt.datetime) -> Optional[Tuple[dt
 
 def parse_epic(data: dict, now: Optional[dt.datetime] = None) -> List[FreeGame]:
     now = now or _now()
-    elements = (((data or {}).get("data") or {}).get("Catalog") or {}).get("searchStore", {}).get("elements") or []
+    if not isinstance(data, dict):
+        return []
+    store = ((data.get("data") or {}).get("Catalog") or {}).get("searchStore") or {}
+    elements = store.get("elements") or []
     out: List[FreeGame] = []
     for el in elements:
         if not isinstance(el, dict):

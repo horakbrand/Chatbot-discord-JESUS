@@ -295,7 +295,7 @@ class Stats(commands.Cog):
         if member is None:
             return
         e = embed(None, f"🎉 **{discord.utils.escape_markdown(member.display_name)}** dosáhl(a) levelu **{info.level}** – {info.title}!", Colors.GOLD)
-        e.set_footer(text="Oznámení vypneš v /nastaveni · ✝️ Ježíš Bot")
+        e.set_footer(text="Oznámení vypneš v /soukromi · ✝️ Ježíš Bot")
         try:
             await ch.send(embed=e)
         except discord.HTTPException:

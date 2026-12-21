@@ -290,9 +290,13 @@ class Content:
         full = cands[0]
         best: Optional[Tuple[int, Game]] = None
         for key, g in self._game_index.items():
-            if len(key) >= 4 and not key.isdigit() and full.startswith(key + " "):
-                if best is None or len(key) > best[0]:
-                    best = (len(key), g)
+            if (
+                len(key) >= 4
+                and not key.isdigit()
+                and full.startswith(key + " ")
+                and (best is None or len(key) > best[0])
+            ):
+                best = (len(key), g)
         if best:
             g = best[1]
             return GameMatch(name, g, self.genres.get(g.genre or ""), "prefix")

@@ -46,10 +46,9 @@ class Config:
     ytdlp_js_runtime: str = ""
     max_playlist_tracks: int = 100
 
-    # Aktualizace
+    # Samooprava: na Pi se aktualizuje jen balíček yt-dlp (pip). Kód bota se nasazuje
+    # z počítače uživatele (post-commit hook), bot si ho sám nestahuje.
     auto_update_ytdlp: bool = True
-    bot_update_mode: str = "notify"  # off | notify | auto
-    update_branch: str = ""  # prázdné = aktuální větev repa
 
     @property
     def state_dir(self) -> pathlib.Path:
@@ -90,10 +89,6 @@ def load_config(env_file: Optional[pathlib.Path] = None) -> Config:
     except ImportError:  # python-dotenv je v requirements, ale ať start nespadne
         pass
 
-    mode = _env("BOT_UPDATE_MODE", "notify").lower()
-    if mode not in ("off", "notify", "auto"):
-        mode = "notify"
-
     try:
         max_pl = int(_env("MAX_PLAYLIST_TRACKS", "100"))
     except ValueError:
@@ -112,6 +107,4 @@ def load_config(env_file: Optional[pathlib.Path] = None) -> Config:
         ytdlp_js_runtime=_env("YTDLP_JS_RUNTIME"),
         max_playlist_tracks=max(1, min(max_pl, 500)),
         auto_update_ytdlp=_env_bool("AUTO_UPDATE_YTDLP", True),
-        bot_update_mode=mode,
-        update_branch=_env("UPDATE_BRANCH"),
     )
