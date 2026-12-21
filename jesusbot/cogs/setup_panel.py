@@ -17,8 +17,10 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from ..core import calendar
 from ..core.permissions import join_role_problem, missing_channel_permissions, unsafe_join_role
-from ..core.ui import Colors, respond_error
+from ..core.ui import Colors, respond_error, truncate
+from .welcome import WELCOME_MAX, build_welcome, clean_welcome_text, default_welcome_text, find_banner
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -41,6 +43,7 @@ class ChannelField:
     hint: str
     missing: str  # co se nestane, když kanál chybí
     optional: bool = False
+    needs_send: bool = True  # bot do kanálu píše (jinak se kontroluje jen, že existuje)
 
 
 CHANNEL_FIELDS = [
@@ -55,6 +58,19 @@ CHANNEL_FIELDS = [
     ChannelField(
         "log", "🛠️ Log pro správce", "nepovinné · hlášení o problémech a aktualizacích",
         "hlášení chodí vlastníkovi bota do soukromé zprávy", optional=True,
+    ),
+]
+
+
+# kanály na stránce Nováčci
+NEWCOMER_FIELDS = [
+    ChannelField(
+        "welcome", "🚪 Uvítání", "sem přijde uvítací karta a rozloučení",
+        "uvítání ani rozloučení se neposílají",
+    ),
+    ChannelField(
+        "rules", "📜 Pravidla", "nepovinné · kam vede tlačítko Pravidla na uvítací kartě",
+        "karta bude bez tlačítka Pravidla", optional=True, needs_send=False,
     ),
 ]
 
@@ -76,6 +92,8 @@ MESSAGE_TOGGLES = [
 ]
 
 QUIET_TOGGLE = Toggle("blessings.quiet_hours", "🌙", "Noční klid", "22:00–8:00 žádná požehnání ke hrám")
+WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivítá každého nováčka kartou s jeho avatarem · označí jen jeho")
+GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpráva bez označení, když někdo odejde")
 
 USER_TOGGLES = [
     Toggle("blessings", "🙏", "Požehnání ke hrám", "bot ti popřeje, když začneš hrát"),
@@ -114,6 +132,10 @@ def _channel_used(bot: JesusBot, guild_id: int, kind: str) -> bool:
         )
     if kind == "freegames":
         return bool(s.guild(guild_id, "freegames.enabled"))
+    if kind == "welcome":
+        return bool(s.guild(guild_id, "welcome.enabled") or s.guild(guild_id, "welcome.goodbye"))
+    if kind == "rules":
+        return bool(s.guild(guild_id, "welcome.enabled"))
     return True
 
 
@@ -121,7 +143,8 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
     """Co v nastavení chybí nebo čemu brání oprávnění. Prázdný seznam = vše v pořádku."""
     s = bot.settings
     issues: List[str] = []
-    for f in CHANNEL_FIELDS:
+    for f in CHANNEL_FIELDS + NEWCOMER_FIELDS:
+        used = _channel_used(bot, guild.id, f.kind)
         cid = s.channel_id(guild.id, f.kind)
         if cid is None:
             fallback = bot.guild_channel(guild, f.kind)  # kanál podle jména z v2
@@ -130,18 +153,20 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
                 missing = missing_channel_permissions(fallback)
                 if missing:
                     issues.append(f"⚠️ {f.label}: v {fallback.mention} bot potřebuje {', '.join(missing)}.")
-            elif f.optional:
-                issues.append(f"-# {f.label}: není vybraný – {f.missing}.")
-            elif _channel_used(bot, guild.id, f.kind):
-                issues.append(f"⚠️ {f.label}: kanál není vybraný – {f.missing}.")
+            elif used:
+                issues.append(f"-# {f.label}: není vybraný – {f.missing}." if f.optional else f"⚠️ {f.label}: kanál není vybraný – {f.missing}.")
             continue
         channel = guild.get_channel(cid)
         if channel is None:
-            issues.append(f"⚠️ {f.label}: kanál už neexistuje – vyber jiný.")
+            if used or not f.optional:
+                issues.append(f"⚠️ {f.label}: kanál už neexistuje – vyber jiný.")
             continue
-        missing = missing_channel_permissions(channel)
-        if missing:
+        missing = missing_channel_permissions(channel) if f.needs_send else []
+        if missing and used:
             issues.append(f"⚠️ {f.label}: v {channel.mention} bot potřebuje {', '.join(missing)}.")
+        elif f.kind == "welcome" and used and find_banner(calendar.today()) is not None and guild.me is not None \
+                and not channel.permissions_for(guild.me).attach_files:
+            issues.append(f"-# {f.label}: bot v {channel.mention} nesmí přikládat soubory – karta bude bez obrázku.")
 
     rid = s.role_id(guild.id, "roles.join")
     if rid is not None:
@@ -217,16 +242,8 @@ class SettingsPanel(discord.ui.LayoutView):
     # ── stránky ──
     def _page_kanaly(self) -> Iterator[discord.ui.Item]:
         for f in CHANNEL_FIELDS:
-            yield discord.ui.TextDisplay(f"**{f.label}** · {f.hint}")
-            current = self.guild.get_channel(self.bot.settings.channel_id(self.guild.id, f.kind) or 0)
-            sel = discord.ui.ChannelSelect(
-                channel_types=[discord.ChannelType.text, discord.ChannelType.news],
-                placeholder="Vyber kanál…" if not f.optional else "Nepovinné – vyber kanál…",
-                min_values=0, max_values=1,
-                default_values=[discord.Object(current.id, type=discord.abc.GuildChannel)] if current is not None else [],
-            )
-            sel.callback = self._on_channel(f, sel)
-            yield discord.ui.ActionRow(sel)
+            yield from self._channel_picker(f)
+        yield discord.ui.TextDisplay("-# Kanály pro uvítání a pravidla jsou na stránce 👋 Nováčci.")
 
     def _page_zpravy(self) -> Iterator[discord.ui.Item]:
         yield discord.ui.TextDisplay(
@@ -277,6 +294,39 @@ class SettingsPanel(discord.ui.LayoutView):
             default_values=[discord.Object(current.id, type=discord.Role)] if current is not None else [],
         )
         sel.callback = self._on_join_role(sel)
+        yield discord.ui.ActionRow(sel)
+        yield discord.ui.Separator(visible=False)
+
+        s = self.bot.settings
+        gid = self.guild.id
+        yield _toggle_section(WELCOME_TOGGLE, bool(s.guild(gid, WELCOME_TOGGLE.key)), self._on_toggle(WELCOME_TOGGLE))
+        for f in NEWCOMER_FIELDS:
+            yield from self._channel_picker(f)
+        yield _toggle_section(GOODBYE_TOGGLE, bool(s.guild(gid, GOODBYE_TOGGLE.key)), self._on_toggle(GOODBYE_TOGGLE))
+
+        custom = s.guild_is_set(gid, "welcome.message")
+        text = str(s.guild(gid, "welcome.message") or default_welcome_text())
+        quoted = "\n".join(f"> {line}" if line.strip() else ">" for line in truncate(text, 300).splitlines())
+        yield discord.ui.TextDisplay(
+            f"**✏️ Text uvítání** · {'vlastní' if custom else 'výchozí'}\n{quoted}\n"
+            "-# `{user}` = označení nováčka, `{server}` = název serveru"
+        )
+        edit = discord.ui.Button(label="Upravit text", emoji="✏️", style=discord.ButtonStyle.secondary)
+        edit.callback = self._on_edit_welcome
+        preview = discord.ui.Button(label="Náhled uvítání", emoji="👀", style=discord.ButtonStyle.secondary)
+        preview.callback = self._on_preview
+        yield discord.ui.ActionRow(edit, preview)
+
+    def _channel_picker(self, f: ChannelField) -> Iterator[discord.ui.Item]:
+        yield discord.ui.TextDisplay(f"**{f.label}** · {f.hint}")
+        current = self.guild.get_channel(self.bot.settings.channel_id(self.guild.id, f.kind) or 0)
+        sel = discord.ui.ChannelSelect(
+            channel_types=[discord.ChannelType.text, discord.ChannelType.news],
+            placeholder="Vyber kanál…" if not f.optional else "Nepovinné – vyber kanál…",
+            min_values=0, max_values=1,
+            default_values=[discord.Object(current.id, type=discord.abc.GuildChannel)] if current is not None else [],
+        )
+        sel.callback = self._on_channel(f, sel)
         yield discord.ui.ActionRow(sel)
 
     @staticmethod
@@ -333,6 +383,30 @@ class SettingsPanel(discord.ui.LayoutView):
 
         return callback
 
+    async def _on_edit_welcome(self, interaction: discord.Interaction) -> None:
+        current = str(self.bot.settings.guild(self.guild.id, "welcome.message") or default_welcome_text())
+        await interaction.response.send_modal(WelcomeTextModal(self, current))
+
+    async def _on_preview(self, interaction: discord.Interaction) -> None:
+        member = interaction.user
+        if not isinstance(member, discord.Member):
+            await respond_error(interaction, "Náhled jde jen na serveru.")
+            return
+        notice = discord.ui.TextDisplay("-# 👀 Náhled – takhle uvidí uvítání nováček (tady bez označení):")
+        view, files = build_welcome(self.bot, member, before=[notice])
+        await interaction.response.send_message(view=view, files=files, ephemeral=True)
+
+    async def save_welcome_text(self, interaction: discord.Interaction, raw: Optional[str]) -> None:
+        value = clean_welcome_text(raw)
+        await self.bot.settings.set_guild(self.guild.id, "welcome.message", value)
+        log.info("Nastavení %s: welcome.message = %s (%s)", self.guild.id, "vlastní" if value else "výchozí", interaction.user.id)
+        notice = "-# ✅ Text uvítání uložen." if value else "-# ✅ Text uvítání: výchozí."
+        try:
+            await self._rerender(interaction, notice=notice)
+        except discord.HTTPException:
+            # panel je starší než 15 min (modal byl dlouho otevřený) – uloženo je, jen ho nejde překreslit
+            await respond_error(interaction, "Text je uložený, ale panel už vypršel – otevři `/nastaveni` znovu.")
+
     def _on_join_role(self, sel: discord.ui.RoleSelect) -> Callback:
         async def callback(interaction: discord.Interaction) -> None:
             role = sel.values[0] if sel.values else None
@@ -350,6 +424,29 @@ class SettingsPanel(discord.ui.LayoutView):
             await self._rerender(interaction, notice=notice)
 
         return callback
+
+
+class WelcomeTextModal(discord.ui.Modal):
+    """Úprava textu uvítací karty. Prázdné pole = výchozí text."""
+
+    def __init__(self, panel: SettingsPanel, current: str) -> None:
+        super().__init__(title="Text uvítání", timeout=PANEL_TIMEOUT)
+        self.panel = panel
+        self.text: discord.ui.TextInput = discord.ui.TextInput(
+            style=discord.TextStyle.paragraph, default=current[:WELCOME_MAX], max_length=WELCOME_MAX, required=False,
+            placeholder="Jsme rádi, že jsi tu, {user}!",
+        )
+        self.add_item(discord.ui.Label(
+            text="Text pod nadpisem karty",
+            description="{user} = označení nováčka, {server} = název serveru · prázdné = výchozí text",
+            component=self.text,
+        ))
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return await self.panel.interaction_check(interaction)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        await self.panel.save_welcome_text(interaction, self.text.value)
 
 
 # ──────────────────────────────────────────────────────────────────────────────

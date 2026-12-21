@@ -4,15 +4,17 @@ Tenhle dokument je **jediný zdroj pravdy** o přepracování z v2.8.3 na v3.0.0
 aby šlo navázat na jiném počítači (nebo v nové konverzaci s Claudem) bez jakéhokoli dalšího
 kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
-**Stav k 21. 12. 2026:**
+**Stav k 22. 12. 2026:**
 
 - **Fáze 1 je hotová, od 21. 12. 23:36 běží na Raspberry Pi a uživatel ji otestoval v Discordu**
   (sekce 8.5). Data z v2 převedená.
-- **Úklid příkazů** (21. 12., zatím nenasazený): pryč jsou `/verse`, `/bless`, `/rollblessing`,
-  `/versfight`, `/commands` a menu 🙏 Požehnat. Zbývá 25 příkazů + menu 👤 Profil (sekce 7).
+- **Úklid příkazů** (21. 12., commit `ca30d96`, zatím nenasazený): pryč jsou `/verse`, `/bless`,
+  `/rollblessing`, `/versfight`, `/commands` a menu 🙏 Požehnat. Zbývá 25 příkazů + menu 👤 Profil (sekce 7).
+- **Fáze 4 – uvítací karta a rozloučení** (22. 12., necommitnuté, v Discordu nevyzkoušené):
+  stránka 👋 Nováčci v `/nastaveni`, sekce 11.1.
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
 - Části fází 2–4 už jsou napsané (viz u jednotlivých fází).
-- Testy: **174 prošlo** (`pytest`), lint čistý (`ruff`).
+- Testy: **190 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
 
@@ -35,7 +37,7 @@ python -m venv .venv
 .venv/Scripts/activate            # Windows (Git Bash: source .venv/Scripts/activate)
 source .venv/bin/activate         # Linux/macOS
 pip install -r config/requirements-dev.txt
-pytest -q                         # musí projít všech 174 testů
+pytest -q                         # musí projít všech 190 testů
 ruff check jesusbot tests tools/export_v2.py bot.py
 ```
 
@@ -48,11 +50,14 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 1. ~~Commit a push fáze 1~~ ✅
 2. ~~Zkontrolovat post-commit hook~~ ✅ – nahrazený nasazováním přes `git push` (sekce 4.1).
 3. ~~Nasazení na Pi~~ ✅ 21. 12., ~~ověření v Discordu~~ ✅ (uživatel: „fáze 1 otestováno“).
-4. ~~Úklid zbytečných příkazů~~ ✅ (sekce 7). **Commit + `scripts/deploy.sh`**, pak v Discordu
-   zkontrolovat, že smazané příkazy zmizely (sync proběhne sám, hash příkazů se změnil).
-5. Pak podle priorit uživatele:
-   - **fáze 2** – aktualizace a samooprava;
-   - nebo **fáze 3 a 4** – minihry, uvítací karta, zeď modliteb.
+4. ~~Úklid zbytečných příkazů~~ ✅ (sekce 7, commit `ca30d96`).
+5. ~~Uvítací karta + stránka Nováčci~~ ✅ napsané (11.1). **Commit + `scripts/deploy.sh`**, pak
+   v Discordu projít kontrolní seznam 11.1 a ověřit, že smazané příkazy zmizely.
+   Volitelně přidat obrázek `jesusbot/assets/vitej.jpg` (`vitej-zima.jpg`), viz `jesusbot/assets/README.md`.
+6. Pak podle priorit uživatele:
+   - zbytek **fáze 4** – zeď modliteb, karta profilu, liturgické barvy;
+   - **fáze 3** – minihry (otevřená otázka: chce je uživatel po úklidu vůbec? sekce 10);
+   - **fáze 2** – aktualizace a samooprava.
 
    Uživatel řekl, že hudbu teď neřeší („jestli hudba přestane jít, tak bych si na to teď
    vykašlal"), takže fáze 2 nemusí být první.
@@ -87,7 +92,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, běží a ověřeno na Pi |
 | 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | 🟡 přehrávač hotový, zbytek ne |
 | 3 | Obsah víry: verše, modlitby, požehnání, katalog her, kvíz v2, nové minihry | 🟡 obsah hotový, minihry ne |
-| 4 | Vzhled: uvítací karta, karta profilu, zeď modliteb, liturgické barvy | 🟡 pravidla proti otravování a panel hotové, zbytek ne |
+| 4 | Vzhled: uvítací karta, karta profilu, zeď modliteb, liturgické barvy | 🟡 pravidla proti otravování, panel a uvítací karta hotové, zbytek ne |
 | 5 | Dokončení: hry zdarma v2, statistiky, dokumentace, `/mojedata`, CI, vydání v3.0.0 | ⏳ |
 
 ---
@@ -113,6 +118,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 21. 12. | Hudba má teď nízkou prioritu | uživatel: „jestli hudba přestane jít, tak bych si na to teď vykašlal" |
 | 21. 12. | **Nasazování přes `git push` do bare repa na Pi** (větev `live`, `scripts/deploy.sh`) místo post-commit hooku. Starý hook vypnutý. | uživatel: „jak chceš, co bude lepší“. Commit ≠ nasazení, kontrola nad kopií dat před nasazením, na Pi historie nasazení a návrat jedním příkazem. Pi nepotřebuje přístup na GitHub. |
 | 21. 12. | **Zrušené příkazy:** `/verse` (i se sérií veršů), `/bless`, menu 🙏 Požehnat, `/rollblessing`, `/versfight`. Z dvojice `/help` × `/commands` zůstává **`/help`**. | uživatel: „smazat zbytečné commandy/funkce“. `/help` je název, který lidi zkusí první. Požehnání ke hrám (automatické) zůstává. Série z v2 zůstává v DB (`users.streak_*`) kvůli exportu do v2, bot ji nezobrazuje. Test `test_removed_v2_commands_stay_removed` hlídá, že se nevrátí. |
+| 22. 12. | **Uvítací karta** přijde ve stejnou chvíli jako role pro nováčky (při ověření pravidel až po odsouhlasení), max. 10 uvítání a 10 rozloučení za 10 min na server | kdo pravidla neodsouhlasí, toho bot nevítá ani se s ním neloučí; limit proti nájezdům |
+| 22. 12. | Obrázky ze Šafáře (`vitej.jpg`) se nepoužijí – jsou s motivem Nebákova. Karta jde bez obrázku, vlastní se dá přidat do `jesusbot/assets/` | Claude rozhodl; uživatel může dodat vlastní obrázek |
 
 ---
 
@@ -254,13 +261,14 @@ jesusbot/
   cogs/
     admin.py               /help /version /diag, denní záloha, XP za příkazy
     setup_panel.py         /nastaveni (panel správce), /soukromi (panel člena)
-    welcome.py             role pro nováčky (on_member_join / po odsouhlasení pravidel)
+    welcome.py             role pro nováčky, uvítací karta, rozloučení (po připojení / po odsouhlasení pravidel)
     music.py               přehrávač, fronta, panel s tlačítky, obnova po restartu
     faith.py               /modlitba, ranní a večerní zprávy s veršem
     presence.py            požehnání při spuštění hry, měření hodin, XP za voice, rotace statusu
     games.py               /biblicquiz
     stats.py               /profile /leaderboard /serverstats /weeklysummary, nedělní souhrn, oznámení levelu
     freegames.py           /freegames, denní přehled
+  assets/                  vitej.jpg / vitej-zima.jpg pro uvítací kartu (nepovinné, README.md)
   services/
     ytdlp.py               yt-dlp: hledání JS runtime, volby, třídění chyb, české hlášky
     freegames.py           Epic API, GamerPower, PS blog RSS – čisté parsery + aiohttp služba
@@ -374,14 +382,15 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
 | Klíč | Výchozí | Mění se v |
 |---|---|---|
 | `channel.blessing` / `channel.freegames` / `channel.log` | None | `/nastaveni` → Kanály |
-| `channel.welcome` / `channel.rules` / `channel.prayer` | None | zatím nikde (fáze 4) |
+| `channel.welcome` / `channel.rules` | None | → Nováčci |
+| `channel.prayer` | None | zatím nikde (zeď modliteb, fáze 4) |
 | `morning.enabled` / `evening.enabled` / `weekly.enabled` / `freegames.enabled` / `seasonal.enabled` | True | → Zprávy |
 | `blessings.mode` | `daily` (`off`/`daily`/`every`/`digest`) | → Požehnání ke hrám |
 | `blessings.daily_cap` | 15 (0 = bez limitu) | → Požehnání ke hrám |
 | `blessings.quiet_hours` | True (22–8) | → Požehnání ke hrám |
 | `tone` | `drsny` | → Požehnání ke hrám |
 | `roles.join` | None (ID role) | → Nováčci |
-| `welcome.enabled` / `welcome.message` / `welcome.goodbye` | False / text / False | zatím nikde (fáze 4) |
+| `welcome.enabled` / `welcome.message` / `welcome.goodbye` | False / text (None = výchozí) / False | → Nováčci (text přes ✏️ Upravit text) |
 | `legacy` | False | nastaví převod z v2 (server existoval ve v2) |
 
 **Uživatel (`USER_DEFAULTS`, platí na všech serverech):**
@@ -469,6 +478,8 @@ Užitečné soubory:
 - když je role výš než role bota nebo bot nemá Spravovat role, panel to ukáže v Kontrole
   a do logu jde varování max. 1× denně;
 - stávajícím členům se role nepřidává, jen novým.
+
+**Uvítací karta a rozloučení** – popis v sekci 11.1.
 
 **`/soukromi`** – stejný styl, tři přepínače:
 
@@ -779,29 +790,46 @@ a `/versfight` byly hotové, ale uživatel je 21. 12. zrušil, sekce 3.)
 
 ## 11. Fáze 4 – Vzhled 🟡
 
-**Hotové:** pravidla proti otravování, panel `/nastaveni`, `/soukromi`, role pro nováčky.
+**Hotové:** pravidla proti otravování, panel `/nastaveni`, `/soukromi`, role pro nováčky,
+uvítací karta a rozloučení (11.1).
+
+### 11.1 Uvítací karta a rozloučení ✅ (22. 12., zatím nevyzkoušené v Discordu)
+
+Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `cogs/welcome.py`
+(karty jsou čisté funkce `welcome_view`, `goodbye_view`, testy v `tests/test_welcome.py`).
+
+- **Karta** (Components V2), proužek v liturgické barvě (`calendar.season_for().color`):
+  - nahoře obrázek přes celou šířku z `jesusbot/assets/vitej.*`, od 1. 12. do 6. 1. `vitej-zima.*`
+    (když chybí, obyčejný; bez obou karta bez obrázku). Bez oprávnění Přikládat soubory jde karta
+    bez obrázku a Kontrola na to upozorní;
+  - `## 👋 Vítej na serveru X!` + text z `welcome.message` (`{user}` = označení, `{server}` =
+    název; jen prosté nahrazení, žádné `str.format`), avatar nováčka jako miniatura;
+  - „22. prosince 2026 · je nás už N" (lidi bez botů);
+  - tlačítko **📜 Pravidla** (odkaz na `channel.rules`, jen když kanál existuje);
+  - označí **jen nováčka** (`AllowedMentions(users=[member])`), `@everyone` v textu nic neudělá.
+- **Kdy:** stejně jako role – hned po připojení, při ověření pravidel až po odsouhlasení.
+  Max. 10 uvítání za 10 min na server (`Burst`, v paměti); při nájezdu se další nevítají a do
+  logu jde 1 varování denně.
+- **Rozloučení** (`welcome.goodbye`, stejný kanál): jméno a @uživatel jen textem, bez označení,
+  šedý proužek, „na serveru od …". Ne pro boty a pro ty, kdo neodsouhlasili pravidla. Taky max. 10 za 10 min.
+- **Panel → 👋 Nováčci:** role pro nováčky · přepínač **Uvítací karta** · kanál **🚪 Uvítání** ·
+  kanál **📜 Pravidla** (nepovinné) · přepínač **Rozloučení** · ukázka textu (vlastní / výchozí) ·
+  tlačítka **✏️ Upravit text** (modal, max. 600 znaků, prázdné = výchozí) a **👀 Náhled uvítání**
+  (ephemeral, nováčkem je ten, kdo klikl, bez označení).
+- **Kontrola:** zapnuté uvítání nebo rozloučení bez kanálu, smazaný kanál, chybějící oprávnění,
+  nepřiložitelný obrázek; nepovinná pravidla jen jako poznámka.
+
+**Ověřit v Discordu po nasazení:**
+
+- [ ] 👋 Nováčci: všechno se uloží, Kontrola dává smysl;
+- [ ] ✏️ Upravit text: modal se otevře s aktuálním textem, uložení překreslí panel;
+- [ ] 👀 Náhled: karta vypadá dobře (avatar, datum, počet lidí, tlačítko Pravidla vede do kanálu);
+- [ ] testovací účet se připojí → karta přijde 1×, označí jen jeho, dostane roli;
+- [ ] odejde → rozloučení bez označení (když je zapnuté);
+- [ ] s obrázkem v `jesusbot/assets/` (volitelné).
 
 **Úkoly:**
 
-- **Uvítací karta** (`cogs/welcome.py`). Vzor je Šafář (`src/ui/welcome.ts`), karta
-  v Components V2:
-  - nahoře obrázek přes celou šířku z `jesusbot/assets/` (zimní varianta 1. 12.–6. 1., jako
-    `welcomeBanner.ts`);
-  - `Section` s textem a avatarem nováčka jako miniatura;
-  - text z `welcome.message` (`{user}`);
-  - podtext „datum · je nás už N" (počet lidí bez botů);
-  - tlačítko **📜 Pravidla** (odkaz na `channel.rules`);
-  - ping jen na nováčka;
-  - volitelně rozloučení při odchodu (`welcome.goodbye`): jen jméno textem, bez zmínky, tlumená barva.
-
-  Obrázek generovaný přes Pillow (avatar + jméno + verš) jen volitelně. Statický banner je pro Pi
-  lehčí a uživatel ho má u Šafáře.
-- **Panel → stránka Nováčci**, doplnit:
-  - kanál **🚪 Uvítání**;
-  - kanál **📜 Pravidla**;
-  - přepínač rozloučení;
-  - tlačítko **✏️ Upravit text** (modal);
-  - tlačítko **👋 Náhled uvítání** – ephemeral náhled jako u Šafáře.
 - **Zeď modliteb:**
   - `/prosba` otevře modal s textem a volbou anonymně;
   - karta v `channel.prayer` s tlačítkem **🙏 Modlím se** (počet v `prayer_supporters`);
@@ -847,7 +875,7 @@ a `/versfight` byly hotové, ale uživatel je 21. 12. zrušil, sekce 3.)
 ## 13. Rizika a neověřené věci
 
 - **v3 běží na Pi od 21. 12. a klikání v Discordu uživatel ověřil.** Neověřené zůstávají ranní
-  a večerní zprávy (8.5).
+  a večerní zprávy (8.5) a nová uvítací karta (11.1).
 - **Živá API her zdarma** ověřená na Pi 21. 12. (všechny 4 zdroje). Když zdroj formát změní,
   vrátí méně her, ale nespadne.
 - **Node 22 na armhf** má u Node.js status „experimental". Když nepůjde, zbývá QuickJS, nebo

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import logging
 from typing import Optional
 
@@ -22,6 +23,7 @@ class Colors:
     NIGHT = 0x2C3E70
     PRAYER = 0x8E7CC3
     FREE = 0x1ABC9C
+    MUTED = 0x747F8D  # rozloučení a jiné tiché zprávy
 
 
 FOOTER = "✝️ Ježíš Bot"
@@ -102,6 +104,17 @@ def fmt_hours(hours: float) -> str:
     if hours < 1:
         return f"{round(hours * 60)} min"
     return f"{hours:.1f} h".replace(".", ",")
+
+
+_MONTHS_GENITIVE = (
+    "ledna", "února", "března", "dubna", "května", "června",
+    "července", "srpna", "září", "října", "listopadu", "prosince",
+)
+
+
+def fmt_date(d: datetime.date) -> str:
+    """„21. prosince 2026“."""
+    return f"{d.day}. {_MONTHS_GENITIVE[d.month - 1]} {d.year}"
 
 
 def truncate(text: str, limit: int) -> str:

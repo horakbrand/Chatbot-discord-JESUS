@@ -41,7 +41,7 @@ HELP_SECTIONS = [
     ]),
     ("⚙️ Nastavení", [
         ("/soukromi", "tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu"),
-        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, role pro nováčky"),
+        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, nováčci (role, uvítání)"),
         ("/diag", "pro adminy: kontrola, jestli vše funguje"),
     ]),
 ]

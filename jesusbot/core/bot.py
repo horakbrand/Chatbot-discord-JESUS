@@ -31,7 +31,7 @@ EXTENSIONS = [
     "jesusbot.cogs.presence",
     "jesusbot.cogs.games",
     "jesusbot.cogs.stats",
-    "jesusbot.cogs.welcome",  # role pro nováčky; uvítací karta přibude ve fázi 4
+    "jesusbot.cogs.welcome",  # role pro nováčky, uvítací karta, rozloučení
     "jesusbot.cogs.setup_panel",
     "jesusbot.cogs.freegames",
 ]

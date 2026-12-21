@@ -54,7 +54,7 @@ USER_DEFAULTS: Dict[str, Any] = {
 CHANNEL_KINDS = {
     "blessing": "🙏 Požehnání a zprávy",
     "freegames": "🎁 Hry zdarma",
-    "welcome": "👋 Uvítání",
+    "welcome": "🚪 Uvítání",
     "prayer": "📿 Modlitební zeď",
     "log": "🛠️ Log pro adminy",
     "rules": "📜 Pravidla",
