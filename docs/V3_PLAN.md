@@ -10,11 +10,15 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
   (sekce 8.5). Data z v2 převedená.
 - **Úklid příkazů** (21. 12., commit `ca30d96`, zatím nenasazený): pryč jsou `/verse`, `/bless`,
   `/rollblessing`, `/versfight`, `/commands` a menu 🙏 Požehnat. Zbývá 25 příkazů + menu 👤 Profil (sekce 7).
-- **Fáze 4 – uvítací karta a rozloučení** (22. 12., necommitnuté, v Discordu nevyzkoušené):
+- **Fáze 4 – uvítací karta a rozloučení** (22. 12., commit `fdda26e`, v Discordu nevyzkoušené):
   stránka 👋 Nováčci v `/nastaveni`, sekce 11.1.
+- **Statistiky serveru a novinky** (22. 12., necommitnuté, nevyzkoušené): čísla z v2 se připíšou
+  jedinému serveru z v2, nový `/serverstats`, hry týdne v souhrnu (12.1); novinky o botovi do
+  kanálu 📣 Novinky jako u Šafáře, bez označení (12.2).
+- **Zeď modliteb je zrušená** (uživatel: „to nikdo nepoužije“).
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
 - Části fází 2–4 už jsou napsané (viz u jednotlivých fází).
-- Testy: **190 prošlo** (`pytest`), lint čistý (`ruff`).
+- Testy: **208 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
 
@@ -37,7 +41,7 @@ python -m venv .venv
 .venv/Scripts/activate            # Windows (Git Bash: source .venv/Scripts/activate)
 source .venv/bin/activate         # Linux/macOS
 pip install -r config/requirements-dev.txt
-pytest -q                         # musí projít všech 190 testů
+pytest -q                         # musí projít všech 208 testů
 ruff check jesusbot tests tools/export_v2.py bot.py
 ```
 
@@ -51,11 +55,12 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 2. ~~Zkontrolovat post-commit hook~~ ✅ – nahrazený nasazováním přes `git push` (sekce 4.1).
 3. ~~Nasazení na Pi~~ ✅ 21. 12., ~~ověření v Discordu~~ ✅ (uživatel: „fáze 1 otestováno“).
 4. ~~Úklid zbytečných příkazů~~ ✅ (sekce 7, commit `ca30d96`).
-5. ~~Uvítací karta + stránka Nováčci~~ ✅ napsané (11.1). **Commit + `scripts/deploy.sh`**, pak
-   v Discordu projít kontrolní seznam 11.1 a ověřit, že smazané příkazy zmizely.
+5. ~~Uvítací karta + stránka Nováčci~~ ✅ (11.1, commit `fdda26e`).
+6. ~~Statistiky serveru~~ ✅ a ~~novinky~~ ✅ napsané (12.1, 12.2). **Commit + `scripts/deploy.sh`**, pak
+   v Discordu projít seznamy 11.1, 12.1 a 12.2 a ověřit, že smazané příkazy zmizely.
    Volitelně přidat obrázek `jesusbot/assets/vitej.jpg` (`vitej-zima.jpg`), viz `jesusbot/assets/README.md`.
-6. Pak podle priorit uživatele:
-   - zbytek **fáze 4** – zeď modliteb, karta profilu, liturgické barvy;
+7. Pak podle priorit uživatele:
+   - zbytek **fáze 4** – karta profilu, liturgické barvy;
    - **fáze 3** – minihry (otevřená otázka: chce je uživatel po úklidu vůbec? sekce 10);
    - **fáze 2** – aktualizace a samooprava.
 
@@ -81,6 +86,9 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 - **Role:** bot **nesmí rozdávat žádné role** kromě volitelné role pro nováčky z `/nastaveni`
   (rozhodnutí uživatele 21. 12. 2026). Role nevytváří.
 - **Nastavení** se dělá v panelu jako u bota Šafáře (sekce 6.8). Žádné příkazy s desítkou parametrů.
+- **Novinky:** s každou změnou, kterou členové uvidí, přidá Claude záznam **na začátek**
+  `NEWS` v `jesusbot/news.py` (nadpis + pár odrážek, bez technických slov, `id` se už nemění).
+  Bot ho po nasazení pošle sám (12.2).
 - Testy nesmí sahat na síť. Parsery se testují na vzorcích (`tests/test_services.py`).
 
 ---
@@ -92,8 +100,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, běží a ověřeno na Pi |
 | 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | 🟡 přehrávač hotový, zbytek ne |
 | 3 | Obsah víry: verše, modlitby, požehnání, katalog her, kvíz v2, nové minihry | 🟡 obsah hotový, minihry ne |
-| 4 | Vzhled: uvítací karta, karta profilu, zeď modliteb, liturgické barvy | 🟡 pravidla proti otravování, panel a uvítací karta hotové, zbytek ne |
-| 5 | Dokončení: hry zdarma v2, statistiky, dokumentace, `/mojedata`, CI, vydání v3.0.0 | ⏳ |
+| 4 | Vzhled: uvítací karta, karta profilu, liturgické barvy (zeď modliteb zrušená) | 🟡 pravidla proti otravování, panel a uvítací karta hotové, zbytek ne |
+| 5 | Dokončení: hry zdarma v2, statistiky, novinky, dokumentace, `/mojedata`, CI, vydání v3.0.0 | 🟡 statistiky a novinky hotové |
 
 ---
 
@@ -120,6 +128,9 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 21. 12. | **Zrušené příkazy:** `/verse` (i se sérií veršů), `/bless`, menu 🙏 Požehnat, `/rollblessing`, `/versfight`. Z dvojice `/help` × `/commands` zůstává **`/help`**. | uživatel: „smazat zbytečné commandy/funkce“. `/help` je název, který lidi zkusí první. Požehnání ke hrám (automatické) zůstává. Série z v2 zůstává v DB (`users.streak_*`) kvůli exportu do v2, bot ji nezobrazuje. Test `test_removed_v2_commands_stay_removed` hlídá, že se nevrátí. |
 | 22. 12. | **Uvítací karta** přijde ve stejnou chvíli jako role pro nováčky (při ověření pravidel až po odsouhlasení), max. 10 uvítání a 10 rozloučení za 10 min na server | kdo pravidla neodsouhlasí, toho bot nevítá ani se s ním neloučí; limit proti nájezdům |
 | 22. 12. | Obrázky ze Šafáře (`vitej.jpg`) se nepoužijí – jsou s motivem Nebákova. Karta jde bez obrázku, vlastní se dá přidat do `jesusbot/assets/` | Claude rozhodl; uživatel může dodat vlastní obrázek |
+| 22. 12. | **Zeď modliteb (`/prosba`) se nedělá.** Kód zahozený před commitem, tabulky `prayer_*` zůstávají prázdné ve schématu v1, klíč `channel.prayer` smazaný | uživatel: „to je blbost, na to se vykašli… to nikdo nepoužije, udělej jen server stats“ |
+| 22. 12. | Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou **jedinému** serveru z v2; s víc servery nebo změněným `bot_data.json` ne | v2 měla čísla jen společná; na Pi byl ve v2 1 server. Globální čísla i export do v2 beze změny |
+| 22. 12. | **Novinky** jako u Šafáře (`jesusbot/news.py`), ale **nikoho neoznačí** a v nočním klidu počkají do rána | uživatel: „novinky… stejně jako šafář, klidně bez označení“ |
 
 ---
 
@@ -268,6 +279,8 @@ jesusbot/
     games.py               /biblicquiz
     stats.py               /profile /leaderboard /serverstats /weeklysummary, nedělní souhrn, oznámení levelu
     freegames.py           /freegames, denní přehled
+    news.py                novinky o botovi do kanálu 📣 Novinky (obsah v jesusbot/news.py)
+  news.py                  NEWS – novinky pro členy, nejnovější nahoře (rozesílá cogs/news.py)
   assets/                  vitej.jpg / vitej-zima.jpg pro uvítací kartu (nepovinné, README.md)
   services/
     ytdlp.py               yt-dlp: hledání JS runtime, volby, třídění chyb, české hlášky
@@ -341,7 +354,7 @@ Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
 - Plánované úlohy (`tasks.loop(time=…)`) mají časy s časovou zónou z `calendar.local_time()`,
   takže přechod na letní čas sedí. Startují v `cog_load` a ruší se v `cog_unload`.
 - Každá automatická zpráva má pojistku proti dvojímu odeslání v `meta`
-  (`morning_last`, `evening_last`, `freegames_last`, `weekly_last_reset`).
+  (`morning_last`, `evening_last`, `freegames_last`, `weekly_last_reset`, `news_last:<server>`).
 
 ### 6.4 Plánované úlohy
 
@@ -349,6 +362,7 @@ Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
 |---|---|---|
 | každých 5 min | odehrané hodiny (game_hours, weekly_hours, counters) | presence.track |
 | každých 10 min | rotace statusu bota (o svátcích sváteční) | presence.rotate_status |
+| každých 30 min (ne 22–8) | neoznámené novinky do 📣 Novinky | news.check |
 | 4:30 | záloha databáze | admin.backup_task |
 | 9:00 | ranní zpráva: svátek nebo pozdrav + verš dne | faith.morning |
 | 20:10 (+ 20:40, 21:30 při selhání) | hry zdarma | freegames.daily |
@@ -359,7 +373,7 @@ Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
 
 | Tabulka | Obsah |
 |---|---|
-| `meta(key, value)` | `legacy_import`, `command_hash`, `*_last`, `weekly_last_reset`, `weekly_last_reset_at`, `weekly_archive:<týden>`, `weekly_last_reset_legacy` |
+| `meta(key, value)` | `legacy_import`, `legacy_guild_stats`, `command_hash`, `*_last`, `news_last:<server>`, `weekly_last_reset`, `weekly_last_reset_at`, `weekly_archive:<týden>`, `weekly_last_reset_legacy` |
 | `guild_settings(guild_id, key, value)` | nastavení serveru (JSON hodnoty), klíče v 6.6 |
 | `user_settings(user_id, key, value)` | soukromí člena |
 | `users(user_id, xp, streak_count, streak_last, streak_best, created_at)` | XP (globální); série veršů jen z v2 – `/verse` je zrušený, série se nezobrazuje, zůstává kvůli exportu do v2 |
@@ -369,7 +383,7 @@ Systemd unit z nového `install.sh` má `RestartPreventExitStatus=2 3 4`.
 | `cooldowns(key, until)` | cooldowny (požehnání ke hrám `gb:…`), `until` je unix čas REAL |
 | `posted_items(guild_id, kind, item_key, posted_at)` | co už bylo posláno (hry zdarma), čistí se po 120 dnech |
 | `daily_games(guild_id, user_id, game, day)` | kdo dnes co hrál (večerní souhrn), drží se 14 dní |
-| `prayer_requests`, `prayer_supporters` | připraveno pro zeď modliteb (fáze 4), zatím nepoužito |
+| `prayer_requests`, `prayer_supporters` | nepoužité a prázdné – zeď modliteb je zrušená (3); smazat by chtělo migraci, nevadí |
 | `music_resume(guild_id, voice_channel_id, text_channel_id, queue, saved_at)` | fronta uložená při restartu |
 
 Nová tabulka nebo sloupec = nový klíč v `MIGRATIONS` (2, 3, …), nikdy nepřepisovat starou
@@ -381,9 +395,8 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
 
 | Klíč | Výchozí | Mění se v |
 |---|---|---|
-| `channel.blessing` / `channel.freegames` / `channel.log` | None | `/nastaveni` → Kanály |
+| `channel.blessing` / `channel.freegames` / `channel.news` / `channel.log` | None | `/nastaveni` → Kanály |
 | `channel.welcome` / `channel.rules` | None | → Nováčci |
-| `channel.prayer` | None | zatím nikde (zeď modliteb, fáze 4) |
 | `morning.enabled` / `evening.enabled` / `weekly.enabled` / `freegames.enabled` / `seasonal.enabled` | True | → Zprávy |
 | `blessings.mode` | `daily` (`off`/`daily`/`every`/`digest`) | → Požehnání ke hrám |
 | `blessings.daily_cap` | 15 (0 = bez limitu) | → Požehnání ke hrám |
@@ -830,12 +843,6 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
 
 **Úkoly:**
 
-- **Zeď modliteb:**
-  - `/prosba` otevře modal s textem a volbou anonymně;
-  - karta v `channel.prayer` s tlačítkem **🙏 Modlím se** (počet v `prayer_supporters`);
-  - autor může označit **Vyslyšeno** (`answered`);
-  - tlačítka persistentní přes `DynamicItem` (`jesus:prayer:<id>:…`), ať fungují i po restartu;
-  - kanál přidat na stránku Kanály, až bude hotovo (teď tam záměrně není).
 - **Karta profilu:** `/profile` jako karta Components V2 s avatarem, levelem, progress barem,
   sérií a top hrami. Pillow netřeba.
 - **Liturgické barvy:** proužek karet a embedů podle `calendar.season_for()` (advent fialová,
@@ -843,18 +850,59 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
 
 ---
 
-## 12. Fáze 5 – Dokončení ⏳
+## 12. Fáze 5 – Dokončení 🟡
+
+### 12.1 Statistiky serveru ✅ (22. 12., zatím nevyzkoušené v Discordu)
+
+Čísla se za server sbírala od fáze 1 (`counters`, scope `guild:<id>`). Nově:
+
+- **Čísla z v2 → server** (`legacy.ensure_guild_stats`, volá `setup_hook` po importu): v2 měla
+  skladby, XP a hodiny jen společné. Když byl ve v2 **jediný** server, připíšou se mu jednou
+  (`songs_total`, `xp_total`, `hours_total`; týdenní ne). Předtím záloha `jesusbot-…-pre-guildstats.db`,
+  pak jedna transakce a značka `meta.legacy_guild_stats`. Nepřipíše se nic, když:
+  - bylo ve v2 víc serverů (nejde rozdělit), nebo
+  - `bot_data.json` má jiný SHA-256 než při importu (třeba po `export_v2.py --replace`), jinak by se
+    čísla započítala dvakrát.
+
+  Globální čísla, export do v2 i `bot_data.json` zůstávají beze změny. Chyba tady start nezastaví.
+- **`/serverstats`:** lidé (bez botů) · hráči · her · odehráno · skladeb · XP · kvízů ·
+  tento týden (hodiny, XP, skladby) · nejhranější hry · **dnes se hraje** (z `daily_games`, podle
+  počtu hráčů). Hodiny a hry jsou za dnešní členy serveru. Patička „od přechodu na v3“ jen u serveru
+  z v2, kterému se čísla připsat nepodařilo.
+- **Týdenní souhrn** má navíc **🕹️ Hry týdne** (podle počtu hráčů na serveru).
+
+**Ověřit po nasazení:** v logu `✅ Statistiky z v2 připsány serveru …`; `/serverstats` ukazuje skladby
+a XP včetně v2; v neděli souhrn s hrami týdne.
+
+### 12.2 Novinky ✅ (22. 12., zatím nevyzkoušené v Discordu)
+
+Vzor: Šafář (`src/changelog.ts`, `src/services/changelog.ts`, `src/ui/changelog.ts`).
+
+- Seznam `NEWS` v `jesusbot/news.py`, nejnovější nahoře: `id` (nikdy se nemění), nadpis, odrážky.
+  Píše ho Claude s každou změnou pro členy (pravidlo v sekci 1).
+- `cogs/news.py` každých 30 min (ne v nočním klidu 22–8) pošle na každý server s kanálem
+  **📣 Novinky** to, co tam ještě nebylo (`meta.news_last:<server>`). Poprvé jen nejnovější, ne celou
+  historii. Restart nic nezopakuje. **Nikoho neoznačí** (`AllowedMentions.none()`).
+- `/nastaveni` → Kanály: kanál 📣 Novinky (nepovinný; po prvním výběru novinka vyjde hned) a tlačítko
+  **📣 Poslat nejnovější novinky** (pošle znovu poslední a označí ji jako oznámenou).
+- Karta: zlatý proužek, `### 📣 nadpis`, odrážky, „Novinky v Ježíš Botovi · datum“.
+- První novinka `2026-12-22-v3` shrnuje v3 pro členy.
+
+**Ověřit po nasazení:** vybrat kanál 📣 Novinky → přijde novinka v3; restart → nic nového;
+tlačítko pošle znovu.
+
+### 12.3 Další úkoly
 
 - **Hry zdarma v2:**
   - stránka v panelu s výběrem platforem pro server;
   - ping role jen když ji správce vybere;
   - itch.io přes GamerPower;
   - lepší zobrazení „brzy zdarma" z Epicu.
-- **Statistiky za server:** `/serverstats` a týdenní souhrn z counterů `guild:<id>` (už se plní).
+- ~~**Statistiky za server**~~ ✅ (12.1) · ~~**Novinky**~~ ✅ (12.2).
 - **`/mojedata`:**
   - export vlastních dat jako JSON (ephemeral soubor);
   - smazání po potvrzení tlačítkem: `users`, `game_hours`, `weekly_hours`, `user_settings`,
-    `daily_games`, `prayer_*`.
+    `daily_games`.
 - **Dokumentace:**
   - README a `docs/FREE_GAMES.md` ještě zmiňují `/setchannel`, `/config` a role za hraní, opravit;
     README navíc zrušené `/verse`, `/bless`, `/rollblessing`, `/versfight` a `/commands`;

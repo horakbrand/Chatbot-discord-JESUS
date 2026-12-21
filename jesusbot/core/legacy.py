@@ -356,6 +356,70 @@ def ensure_imported(conn: sqlite3.Connection, legacy_path: pathlib.Path, backup_
     return report
 
 
+# ── statistiky z v2 → statistiky serveru ─────────────────────────────────────
+GUILD_STATS_KEY = "legacy_guild_stats"
+GUILD_TOTALS = ("songs_total", "xp_total", "hours_total")  # týdenní čísla z v2 jsou dávno pryč
+
+
+def guild_stats_pending(conn: sqlite3.Connection) -> bool:
+    """Proběhl import z v2, ale jeho statistiky se ještě nepřipsaly serveru?"""
+    if conn.execute("SELECT 1 FROM meta WHERE key = ?", (GUILD_STATS_KEY,)).fetchone():
+        return False
+    row = conn.execute("SELECT value FROM meta WHERE key = ?", (META_KEY,)).fetchone()
+    if not row:
+        return False
+    try:
+        return bool(json.loads(row[0]).get("source"))
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def ensure_guild_stats(conn: sqlite3.Connection, legacy_path: pathlib.Path) -> Optional[Dict[str, Any]]:
+    """v2 měla statistiky (skladby, XP, hodiny) jen společné. Když v ní byl jediný server, patří
+    celé jemu – připíšou se k jeho číslům (``guild:<id>``), jednou, v jedné transakci.
+
+    S víc servery je rozdělit nejde, s jiným souborem než při importu (třeba po
+    ``export_v2.py --replace``) by se čísla započítala dvakrát – pak se nepřipíše nic.
+    Globální čísla (a tím export zpět do v2) zůstávají beze změny. Vrátí zapsanou značku.
+    """
+    if not guild_stats_pending(conn):
+        return None
+    report = json.loads(conn.execute("SELECT value FROM meta WHERE key = ?", (META_KEY,)).fetchone()[0])
+    data, used = read_legacy(legacy_path)
+    result: Dict[str, Any] = {"guild": None, "values": {}}
+    if data is None or used is None:
+        log.warning("Statistiky z v2 nejde připsat serveru: %s chybí (zkusím při dalším startu)", legacy_path.name)
+        return None
+    if _sha256(used) != report.get("sha256"):
+        result["note"] = f"{used.name} se od importu změnil – statistiky zůstávají jen společné"
+    else:
+        parsed = parse_legacy(data)
+        if len(parsed.guild_ids) != 1:
+            result["note"] = f"ve v2 bylo {len(parsed.guild_ids)} serverů – statistiky nejde rozdělit"
+        else:
+            result["guild"] = parsed.guild_ids[0]
+            result["values"] = {k: parsed.counters[k] for k in GUILD_TOTALS if parsed.counters.get(k)}
+
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        for key, value in result["values"].items():
+            conn.execute(
+                "INSERT INTO counters(scope, key, value) VALUES(?, ?, ?) "
+                "ON CONFLICT(scope, key) DO UPDATE SET value = value + excluded.value",
+                (f"guild:{result['guild']}", key, value),
+            )
+        conn.execute("INSERT INTO meta(key, value) VALUES(?, ?)", (GUILD_STATS_KEY, json.dumps(result, ensure_ascii=False)))
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+    if result["guild"]:
+        log.info("✅ Statistiky z v2 připsány serveru %s: %s", result["guild"], result["values"])
+    else:
+        log.info("Statistiky z v2 zůstávají jen společné: %s", result.get("note"))
+    return result
+
+
 # ── export zpět do v2 ────────────────────────────────────────────────────────
 def _v2_level(xp: int) -> str:
     # Stejné prahy jako get_user_level() ve v2.8.3, aby v2 po návratu ukazovala to samé.

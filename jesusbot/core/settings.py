@@ -20,9 +20,9 @@ GUILD_DEFAULTS: Dict[str, Any] = {
     "channel.blessing": None,  # ranní/večerní zprávy, požehnání ke hrám, týdenní souhrn
     "channel.freegames": None,
     "channel.welcome": None,
-    "channel.prayer": None,  # modlitební zeď (jinak kanál, kde se příkaz použil)
     "channel.log": None,  # hlášení o aktualizacích a problémech pro adminy
     "channel.rules": None,  # tlačítko „Pravidla“ na uvítací kartě
+    "channel.news": None,  # novinky o botovi po aktualizaci (jesusbot/news.py)
     # automatické zprávy
     "morning.enabled": True,
     "evening.enabled": True,
@@ -55,9 +55,9 @@ CHANNEL_KINDS = {
     "blessing": "🙏 Požehnání a zprávy",
     "freegames": "🎁 Hry zdarma",
     "welcome": "🚪 Uvítání",
-    "prayer": "📿 Modlitební zeď",
     "log": "🛠️ Log pro adminy",
     "rules": "📜 Pravidla",
+    "news": "📣 Novinky",
 }
 
 # v2 hledala kanály podle jména, když nebyly nastavené – zachováno kvůli kompatibilitě.

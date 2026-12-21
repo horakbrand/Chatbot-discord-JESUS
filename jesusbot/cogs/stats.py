@@ -18,7 +18,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
-from ..core import calendar
+from ..core import calendar, legacy
 from ..core.ui import Colors, embed, error_embed, fmt_hours, medal, plural, progress_bar, respond, truncate
 from ..core.xp import LevelInfo, level_info
 
@@ -30,13 +30,23 @@ log = logging.getLogger(__name__)
 WEEKLY_KEYS = ("weekly_songs", "weekly_xp", "weekly_hours")
 
 
+def fmt_int(n: float) -> str:
+    """12345 → „12 345“."""
+    return f"{int(n):,}".replace(",", " ")
+
+
 class Stats(commands.Cog):
     def __init__(self, bot: JesusBot) -> None:
         self.bot = bot
         self.ctx_menu = app_commands.ContextMenu(name="👤 Profil", callback=self.profile_context)
+        self._v2_guild: Optional[int] = None  # server, kterému patří statistiky z v2 (legacy.ensure_guild_stats)
 
     async def cog_load(self) -> None:
         self.bot.tree.add_command(self.ctx_menu)
+        try:
+            self._v2_guild = json.loads(await self.bot.db.meta_get(legacy.GUILD_STATS_KEY) or "{}").get("guild")
+        except (TypeError, ValueError, AttributeError):
+            self._v2_guild = None
         self.weekly.start()
 
     async def cog_unload(self) -> None:
@@ -146,52 +156,93 @@ class Stats(commands.Cog):
         await respond(interaction, embed=e)
 
     # ── /serverstats ──
-    @app_commands.command(name="serverstats", description="Statistiky serveru – hudba, hraní, kvízy")
+    @app_commands.command(name="serverstats", description="Statistiky serveru – lidé, hraní, hudba, tento týden")
     @app_commands.guild_only()
     async def serverstats(self, interaction: discord.Interaction) -> None:
-        guild = interaction.guild
-        assert guild is not None
-        scope = f"guild:{guild.id}"
-        db = self.bot.db
-        rows = await db.fetchall("SELECT key, value FROM counters WHERE scope = ?", (scope,))
-        c: Dict[str, float] = {r["key"]: float(r["value"]) for r in rows}
+        assert interaction.guild is not None
+        await respond(interaction, embed=await self.serverstats_embed(interaction.guild))
+
+    async def _counters(self, guild_id: int) -> Dict[str, float]:
+        rows = await self.bot.db.fetchall("SELECT key, value FROM counters WHERE scope = ?", (f"guild:{guild_id}",))
+        return {r["key"]: float(r["value"]) for r in rows}
+
+    async def _game_totals(self, guild: discord.Guild) -> Tuple[Dict[str, float], int]:
+        """Odehrané hodiny podle her (jen dnešní členové serveru) a kolik z nich hraje."""
         ids = self._member_ids(guild)
-        game_rows = await db.fetchall("SELECT user_id, game, hours FROM game_hours")
         per_game: Dict[str, float] = {}
-        for r in game_rows:
-            if int(r["user_id"]) in ids:
+        players = set()
+        for r in await self.bot.db.fetchall("SELECT user_id, game, hours FROM game_hours"):
+            uid = int(r["user_id"])
+            if uid in ids:
                 per_game[r["game"]] = per_game.get(r["game"], 0.0) + float(r["hours"])
+                players.add(uid)
+        return per_game, len(players)
+
+    async def _games_since(self, guild_id: int, since: dt.date, limit: int = 5) -> List[Tuple[str, int]]:
+        """Co se na serveru od daného dne hrálo, podle počtu hráčů (daily_games drží 14 dní)."""
+        rows = await self.bot.db.fetchall(
+            "SELECT game, COUNT(DISTINCT user_id) AS n FROM daily_games WHERE guild_id = ? AND day >= ? "
+            "GROUP BY game ORDER BY n DESC, game LIMIT ?",
+            (guild_id, since.isoformat(), limit),
+        )
+        return [(str(r["game"]), int(r["n"])) for r in rows]
+
+    @staticmethod
+    def _games_by_players(games: List[Tuple[str, int]]) -> str:
+        return "\n".join(
+            f"{medal(i)} {truncate(g, 40)} – {plural(n, 'hráč', 'hráči', 'hráčů')}" for i, (g, n) in enumerate(games, 1)
+        )
+
+    def counts_since_v3(self, guild_id: int) -> bool:
+        """Server z v2, kterému se jeho statistiky z v2 připsat nepodařilo (v2 jich měla víc)."""
+        return bool(self.bot.settings.guild(guild_id, "legacy")) and self._v2_guild != guild_id
+
+    async def serverstats_embed(self, guild: discord.Guild) -> discord.Embed:
+        c = await self._counters(guild.id)
+        per_game, players = await self._game_totals(guild)
         top = sorted(per_game.items(), key=lambda kv: kv[1], reverse=True)[:5]
+        today = await self._games_since(guild.id, calendar.today())
+        people = len(self._member_ids(guild)) or int(guild.member_count or 0)
 
         e = embed(f"📊 {guild.name}", None, Colors.INFO)
         if guild.icon:
             e.set_thumbnail(url=guild.icon.url)
-        e.add_field(name="👥 Členové", value=str(guild.member_count or len(guild.members)))
-        e.add_field(name="🎵 Přehráno skladeb", value=f"{int(c.get('songs_total', 0)):,}".replace(",", " "))
-        e.add_field(name="⭐ Získáno XP", value=f"{int(c.get('xp_total', 0)):,}".replace(",", " "))
-        e.add_field(name="🎮 Odehráno", value=fmt_hours(sum(per_game.values())))
-        e.add_field(name="🧠 Kvízů", value=str(int(c.get("quizzes", 0))))
+        e.add_field(name="👥 Lidé", value=fmt_int(people))
+        e.add_field(name="🎮 Hráči", value=fmt_int(players))
+        e.add_field(name="🕹️ Her", value=fmt_int(len(per_game)))
+        e.add_field(name="⏱️ Odehráno", value=fmt_hours(sum(per_game.values())))
+        e.add_field(name="🎵 Skladeb", value=fmt_int(c.get("songs_total", 0)))
+        e.add_field(name="⭐ XP", value=fmt_int(c.get("xp_total", 0)))
+        e.add_field(name="🧠 Kvízů", value=fmt_int(c.get("quizzes", 0)))
+        e.add_field(
+            name="📅 Tento týden",
+            value=f"⏱️ {fmt_hours(c.get('weekly_hours', 0.0))} · ⭐ {fmt_int(c.get('weekly_xp', 0))} XP · "
+                  f"🎵 {plural(int(c.get('weekly_songs', 0)), 'skladba', 'skladby', 'skladeb')}",
+            inline=False,
+        )
         if top:
             e.add_field(
                 name="🔥 Nejhranější hry",
                 value="\n".join(f"{medal(i)} {truncate(g, 40)} – {fmt_hours(h)}" for i, (g, h) in enumerate(top, 1)),
                 inline=False,
             )
-        if self.bot.settings.guild(guild.id, "legacy"):
-            e.set_footer(text="Počty skladeb/XP se po serverech sčítají od přechodu na v3 · ✝️ Ježíš Bot")
-        await respond(interaction, embed=e)
+        if today:
+            e.add_field(name="🕹️ Dnes se hraje", value=self._games_by_players(today), inline=False)
+        footer = "Hodiny a hry: členové serveru · ✝️ Ježíš Bot"
+        if self.counts_since_v3(guild.id):
+            footer = "Skladby a XP se tu počítají od přechodu na v3 · " + footer
+        e.set_footer(text=footer)
+        return e
 
     # ── týdenní souhrn ──
     async def _weekly_embed(self, guild: discord.Guild) -> discord.Embed:
-        scope = f"guild:{guild.id}"
-        db = self.bot.db
-        c = {r["key"]: float(r["value"]) for r in await db.fetchall("SELECT key, value FROM counters WHERE scope = ?", (scope,))}
+        c = await self._counters(guild.id)
         top = await self._ranked(guild, "SELECT user_id, hours FROM weekly_hours ORDER BY hours DESC", limit=5)
         end = calendar.today()
         start = end - dt.timedelta(days=6)
         e = embed("📅 Týdenní shrnutí", f"{start:%d.%m.} – {end:%d.%m.%Y}", Colors.MORNING)
         e.add_field(name="🎮 Odehráno", value=fmt_hours(c.get("weekly_hours", 0.0)))
-        e.add_field(name="⭐ XP", value=f"{int(c.get('weekly_xp', 0)):,}".replace(",", " "))
+        e.add_field(name="⭐ XP", value=fmt_int(c.get("weekly_xp", 0)))
         e.add_field(name="🎵 Skladeb", value=str(int(c.get("weekly_songs", 0))))
         if top:
             e.add_field(
@@ -201,6 +252,9 @@ class Stats(commands.Cog):
             )
         else:
             e.add_field(name="🏆 Hráči týdne", value="Tento týden je klid. Užijte si odpočinek! 🕊️", inline=False)
+        games = await self._games_since(guild.id, start)
+        if games:
+            e.add_field(name="🕹️ Hry týdne", value=self._games_by_players(games), inline=False)
         return e
 
     @app_commands.command(name="weeklysummary", description="Souhrn tohoto týdne na serveru")

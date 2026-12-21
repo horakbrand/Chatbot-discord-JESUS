@@ -34,6 +34,7 @@ EXTENSIONS = [
     "jesusbot.cogs.welcome",  # role pro nováčky, uvítací karta, rozloučení
     "jesusbot.cogs.setup_panel",
     "jesusbot.cogs.freegames",
+    "jesusbot.cogs.news",
 ]
 
 
@@ -71,6 +72,12 @@ class JesusBot(commands.Bot):
         self.legacy_report = await self.db.run(
             lambda conn: legacy.ensure_imported(conn, cfg.legacy_data_file, cfg.backup_dir)
         )
+        try:  # statistiky z v2 → jedinému serveru z v2 (jednou); chyba tady start nezastaví
+            if await self.db.run(legacy.guild_stats_pending):
+                await self.db.backup("pre-guildstats")
+                await self.db.run(lambda conn: legacy.ensure_guild_stats(conn, cfg.legacy_data_file))
+        except Exception:
+            log.exception("Připsání statistik z v2 serveru selhalo – zůstávají jen společné")
         await self.settings.load()
 
         for ext in EXTENSIONS:

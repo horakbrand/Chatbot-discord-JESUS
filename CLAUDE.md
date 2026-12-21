@@ -20,6 +20,9 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
 - Bot nesmí rozdávat role kromě volitelné role pro nováčky z `/nastaveni`. Nesmí být otravný:
   limity, noční klid, ephemeral odpovědi, žádné zbytečné zmínky.
 - Nastavení jen v panelech `/nastaveni` (správci) a `/soukromi` (členové), styl podle bota Šafáře.
+- **Novinky:** s každou změnou, kterou uvidí členové, přidej záznam na začátek `NEWS` v
+  `jesusbot/news.py` (nadpis + pár odrážek, krátce a bez technických slov, `id` se už nemění).
+  Bot ho po nasazení pošle sám do kanálu 📣 Novinky, nikoho neoznačí.
 - Nejdřív dodělat rozdělané, teprve pak další věci.
 
 ## Příkazy

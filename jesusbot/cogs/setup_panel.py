@@ -56,6 +56,10 @@ CHANNEL_FIELDS = [
         "přehled her zdarma se neposílá (příkaz /freegames funguje dál)",
     ),
     ChannelField(
+        "news", "📣 Novinky", "nepovinné · co je v botovi nového, po každé aktualizaci · nikoho neoznačí",
+        "novinky o botovi se neposílají", optional=True,
+    ),
+    ChannelField(
         "log", "🛠️ Log pro správce", "nepovinné · hlášení o problémech a aktualizacích",
         "hlášení chodí vlastníkovi bota do soukromé zprávy", optional=True,
     ),
@@ -243,6 +247,9 @@ class SettingsPanel(discord.ui.LayoutView):
     def _page_kanaly(self) -> Iterator[discord.ui.Item]:
         for f in CHANNEL_FIELDS:
             yield from self._channel_picker(f)
+        send = discord.ui.Button(label="Poslat nejnovější novinky", emoji="📣", style=discord.ButtonStyle.secondary)
+        send.callback = self._on_send_news
+        yield discord.ui.ActionRow(send)
         yield discord.ui.TextDisplay("-# Kanály pro uvítání a pravidla jsou na stránce 👋 Nováčci.")
 
     def _page_zpravy(self) -> Iterator[discord.ui.Item]:
@@ -359,6 +366,9 @@ class SettingsPanel(discord.ui.LayoutView):
             log.info("Nastavení %s: channel.%s = %s (%s)", self.guild.id, f.kind, value, interaction.user.id)
             notice = f"-# ✅ {f.label}: <#{value}>" if value else f"-# ✅ {f.label}: zrušeno"
             await self._rerender(interaction, notice=notice)
+            news = self.bot.get_cog("News")
+            if f.kind == "news" and value and news is not None:
+                await news.announce(self.guild)  # novinky čekaly na kanál – vyjdou hned
 
         return callback
 
@@ -382,6 +392,19 @@ class SettingsPanel(discord.ui.LayoutView):
             await self._rerender(interaction, notice=f"-# ✅ Uloženo: {describe(str(raw))}")
 
         return callback
+
+    async def _on_send_news(self, interaction: discord.Interaction) -> None:
+        news = self.bot.get_cog("News")
+        try:
+            channel = await news.send_latest(self.guild) if news is not None else None
+        except discord.HTTPException as e:
+            log.warning("Ruční odeslání novinek na %s selhalo: %s", self.guild.id, e)
+            channel = None
+        notice = (
+            f"-# ✅ 📣 Nejnovější novinky poslány do {channel.mention}." if channel is not None
+            else "❌ Novinky nejde poslat – vyber kanál 📣 Novinky a zkontroluj, že do něj bot smí psát."
+        )
+        await self._rerender(interaction, notice=notice)
 
     async def _on_edit_welcome(self, interaction: discord.Interaction) -> None:
         current = str(self.bot.settings.guild(self.guild.id, "welcome.message") or default_welcome_text())
