@@ -1,0 +1,33 @@
+[project]
+name = "jesusbot"
+description = "Ježíš Discord Bot – hudba, verše, požehnání a minihry pro české servery"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dynamic = ["version"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning:discord.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["bot.py.v2", "storage"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = [
+  "E501",   # dlouhé řádky s českými texty
+  "B008",   # discord.py používá volání v defaultech
+  "UP006",  # držíme List/Dict kvůli Pythonu 3.9 v anotacích, které discord.py vyhodnocuje
+  "UP007",
+  "UP035",
+  "UP045",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["jesusbot"]

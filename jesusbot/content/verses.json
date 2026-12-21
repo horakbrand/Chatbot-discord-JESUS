@@ -1,0 +1,2083 @@
+{
+ "translation": "Bible kralická (1613)",
+ "license": "Public Domain",
+ "source": "https://api.getbible.net/v2/bkr.json",
+ "topics": {
+  "laska": "❤️ Láska",
+  "utecha": "🤍 Útěcha",
+  "odvaha": "🦁 Odvaha",
+  "nadeje": "🌅 Naděje",
+  "vira": "✝️ Víra",
+  "pokoj": "🕊️ Pokoj",
+  "vdecnost": "🙌 Vděčnost",
+  "odpusteni": "🤝 Odpuštění",
+  "moudrost": "📜 Moudrost",
+  "sila": "💪 Síla",
+  "rano": "🌄 Ráno",
+  "vecer": "🌙 Večer",
+  "radost": "😊 Radost",
+  "spolecenstvi": "👥 Přátelství a společenství",
+  "jezis": "👑 Ježíš",
+  "vanoce": "🎄 Vánoce",
+  "velikonoce": "🌅 Velikonoce"
+ },
+ "verses": [
+  {
+   "ref": "1. Janův 4,8",
+   "text": "Kdož nemiluje, nezná Boha; nebo Bůh láska jest.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Janův 4,16",
+   "text": "A myť jsme poznali, a uvěřili o lásce, kterouž Bůh má k nám. Bůh láska jest, a kdož v lásce přebývá, v Bohu přebývá, a Bůh v něm.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Janův 4,19",
+   "text": "My milujeme jej, nebo on prvé miloval nás.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Janův 3,18",
+   "text": "Synáčkové moji, nemilujmež slovem, ani jazykem, ale skutkem a pravdou.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Jan 3,16",
+   "text": "Nebo tak Bůh miloval svět, že Syna svého jednorozeného dal, aby každý, kdož věří v něho, nezahynul, ale měl život věčný.",
+   "topics": [
+    "laska",
+    "jezis",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Jan 13,34",
+   "text": "Přikázaní nové dávám vám, abyste se milovali vespolek; jakož já miloval jsem vás, abyste i vy milovali jeden druhého.",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Jan 15,12",
+   "text": "Totoť jest přikázaní mé, abyste se milovali vespolek, jako já miloval jsem vás.",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Jan 15,13",
+   "text": "Většího milování nad to žádný nemá, než aby duši svou položil za přátely své.",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "1. Korintským 13,4",
+   "text": "Láska trpělivá jest, dobrotivá jest, láska nezávidí, láska není všetečná, nenadýmá se.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Korintským 13,7",
+   "text": "Všecko snáší, všemu věří, všeho se naděje, všeho trpělivě čeká.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Korintským 13,13",
+   "text": "Nyní pak zůstává víra, naděje, láska, to tré, ale největší z nich jestiť láska.",
+   "topics": [
+    "laska",
+    "vira",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "1. Korintským 16,14",
+   "text": "Všecky věci vaše ať se dějí v lásce.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Římanům 5,8",
+   "text": "Dokazujeť pak Bůh lásky své k nám; nebo když jsme ještě hříšníci byli, Kristus umřel za nás.",
+   "topics": [
+    "laska",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Římanům 8,38–39",
+   "text": "Jist jsem zajisté, že ani smrt, ani život, ani andělé, ani knížatstvo, ani mocnosti, ani nastávající věci, ani budoucí, ani vysokost, ani hlubokost, ani kterékoli jiné stvoření, nebude moci nás odloučiti od lásky Boží, kteráž jest v Kristu Ježíši, Pánu našem.",
+   "topics": [
+    "laska",
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Římanům 12,10",
+   "text": "Láskou bratrskou jedni k druhým nakloněni jsouce, poctivostí se vespolek předcházejte…",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Římanům 13,10",
+   "text": "Láska bližnímu zle neučiní, a protož plnost zákona jest láska.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Efezským 4,2",
+   "text": "Se vší pokorou, tichostí, i s snášelivostí, snášejíce se vespolek v lásce…",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Efezským 5,2",
+   "text": "A choďte v lásce, jako i Kristus miloval nás, a vydal sebe samého za nás, dar a obět Bohu u vůni rozkošnou.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Koloským 3,14",
+   "text": "Nadto pak nade všecko v lásku, kteráž jest svazek dokonalosti.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "1. Petrův 4,8",
+   "text": "A protož buďte středmí a bedliví k modlitbám. Přede vším pak lásku jedni k druhým opravdovou mějte; nebo láska přikryje množství hříchů.",
+   "topics": [
+    "laska",
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Matouš 22,37",
+   "text": "I řekl mu Ježíš: Milovati budeš Pána Boha svého z celého srdce svého, a ze vší duše své, a ze vší mysli své.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Matouš 22,39",
+   "text": "Druhé pak jest podobné tomu: Milovati budeš bližního svého jako sebe samého.",
+   "topics": [
+    "laska",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Píseň písní 8,7",
+   "text": "Vody mnohé nemohly by uhasiti tohoto milování, aniž ho řeky zatopí. Kdyby někdo dáti chtěl všecken statek domu svého za takovou milost, se vším tím pohrdnut by byl.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Jeremjáš 31,3",
+   "text": "Za starodávnať se mi ukazoval Hospodin. I však milováním věčným miluji tě, pročež ustavičně činím tobě milosrdenství.",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Sofonjáš 3,17",
+   "text": "Hospodin Bůh tvůj u prostřed tebe mocný zachová tě, radovati se bude z tebe velice, přestane na milování svém tebe, plésati bude nad tebou s prozpěvováním.",
+   "topics": [
+    "laska",
+    "radost"
+   ]
+  },
+  {
+   "ref": "Přísloví 10,12",
+   "text": "Nenávist vzbuzuje sváry, ale láska přikrývá všecka přestoupení.",
+   "topics": [
+    "laska",
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Římanům 13,8",
+   "text": "Žádnému nebývejte nic dlužni, než to, abyste se vespolek milovali. Nebo kdož miluje bližního, zákon naplnil…",
+   "topics": [
+    "laska"
+   ]
+  },
+  {
+   "ref": "Žalm 23,1",
+   "text": "Hospodin jest můj pastýř, nebudu míti nedostatku.",
+   "topics": [
+    "utecha",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Žalm 23,4",
+   "text": "Byť mi se dostalo jíti přes údolí stínu smrti, nebuduť se báti zlého, nebo ty se mnou jsi; prut tvůj a hůl tvá, toť mne potěšuje.",
+   "topics": [
+    "utecha",
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Žalm 34,18",
+   "text": "Nebo blízko jest Hospodin těm, kteříž jsou srdce skroušeného, a potřeným v duchu spomáhá.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Žalm 147,3",
+   "text": "Kterýž uzdravuje skroušené srdcem, a uvazuje bolesti jejich…",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Matouš 5,4",
+   "text": "Blahoslavení lkající, nebo oni potěšeni budou.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Matouš 11,28",
+   "text": "Poďtež ke mně všickni, kteříž pracujete a obtíženi jste, a já vám odpočinutí dám.",
+   "topics": [
+    "utecha",
+    "pokoj",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Matouš 11,29–30",
+   "text": "Vezměte jho mé na se, a učte se ode mne, neboť jsem tichý a pokorný srdcem, a naleznete odpočinutí dušem svým. Jho mé zajisté jestiť rozkošné, a břímě mé lehké.",
+   "topics": [
+    "utecha",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Jan 14,1",
+   "text": "Nermutiž se srdce vaše. Věříte v Boha, i ve mne věřte.",
+   "topics": [
+    "utecha",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Jan 14,18",
+   "text": "Neopustímť vás sirotků, přijduť k vám.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Jan 14,27",
+   "text": "Pokoj zůstavuji vám, pokoj svůj dávám vám; ne jako svět dává, já dávám vám. Nermutiž se srdce vaše, ani strachuj.",
+   "topics": [
+    "utecha",
+    "pokoj",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Jan 16,33",
+   "text": "Tyto věci mluvil jsem vám, abyste ve mně pokoj měli. Na světě ssoužení míti budete, ale doufejtež, jáť jsem přemohl svět.",
+   "topics": [
+    "utecha",
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "2. Korintským 1,3–4",
+   "text": "Požehnaný Bůh a Otec Pána našeho Jezukrista, Otec milosrdenství, a Bůh všelikého potěšení, kterýž těší nás ve všelikém ssoužení našem, abychom i my mohli potěšovati těch, kteříž by byli v jakémkoli ssoužení, tím potěšením, kterýmž i my potěšeni jsme od Boha.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Izajáš 41,10",
+   "text": "Nebojž se, nebo jsem já s tebou; nestrachujž se, nebo já jsem Bůh tvůj. Posilním tě, a pomáhati budu tobě, a podpírati tě budu pravicí spravedlnosti své.",
+   "topics": [
+    "utecha",
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Izajáš 43,2",
+   "text": "Když půjdeš přes vody, s tebou budu, pakli přes řeky, nepřikvačí tě; půjdeš-li přes oheň, nespálíš se, aniž plamen chytí se tebe.",
+   "topics": [
+    "utecha",
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Izajáš 40,29",
+   "text": "On dává ustalému sílu, a tomu, ješto žádné síly nemá, moci hojně udílí.",
+   "topics": [
+    "utecha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Izajáš 49,15",
+   "text": "I zdaliž se může zapomenouti žena nad nemluvňátkem svým, aby se neslitovala nad plodem života svého? A byť se pak ony zapomněly, já však nezapomenu se na tě.",
+   "topics": [
+    "utecha",
+    "laska"
+   ]
+  },
+  {
+   "ref": "Izajáš 66,13",
+   "text": "Jako ten, kteréhož matka jeho těší, tak já vás těšiti budu, a tak v Jeruzalémě potěšováni budete.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Zjevení 21,4",
+   "text": "A setřeť Bůh všelikou slzu s očí jejich, a smrti již více nebude, ani kvílení, ani křiku, ani bolesti nebude více; nebo první věci pominuly.",
+   "topics": [
+    "utecha",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 55,22",
+   "text": "Uvrz na Hospodina břímě své, a onť opatrovati tě bude, aniž dopustí, aby na věky pohnut byl spravedlivý.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "1. Petrův 5,7",
+   "text": "Všelikou péči svou uvrhouce na něj. Nebo on má péči o vás.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Žalm 30,5",
+   "text": "Nebo na kratičko trvá v hněvě svém, všecken pak život v dobré líbeznosti své; z večera potrvá pláč, ale z jitra navrátí se prozpěvování.",
+   "topics": [
+    "utecha",
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 73,26",
+   "text": "Ač tělo i srdce mé hyne, skála srdce mého, a díl můj Bůh jest na věky.",
+   "topics": [
+    "utecha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Pláč 3,22–23",
+   "text": "Že veliké jest milosrdenství Hospodinovo, když jsme do konce nevyhynuli. Nepřestávajíť zajisté slitování jeho, ale nová jsou každého jitra; převeliká jest pravda tvá.",
+   "topics": [
+    "utecha",
+    "rano",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 121,1–2",
+   "text": "Pozdvihuji očí svých k horám, odkudž by mi přišla pomoc. Pomoc má jest od Hospodina, kterýž učinil nebe i zemi.",
+   "topics": [
+    "utecha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 121,7–8",
+   "text": "Hospodin tě ostříhati bude ode všeho zlého, ostříhati bude duše tvé. Hospodin ostříhati tě bude, když vycházeti i vcházeti budeš, od tohoto času až na věky.",
+   "topics": [
+    "utecha",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Římanům 8,28",
+   "text": "Vímeť pak, že milujícím Boha všecky věci napomáhají k dobrému, totiž těm, kteříž podlé uložení jeho povoláni jsou.",
+   "topics": [
+    "utecha",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Žalm 27,10",
+   "text": "Ačkoli otec můj a matka má mne opustili, Hospodin však mne k sobě přivine.",
+   "topics": [
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Jozue 1,9",
+   "text": "Zdaliž jsem nepřikázal tobě, řka: Posilni se a zmužile se měj, neboj se, ani lekej, nebo s tebou jest Hospodin Bůh tvůj, kamž se koli obrátíš.",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Deuteronomium 31,6",
+   "text": "Buďte silní a zmužile se mějte, nebojte se, ani se lekejte tváři jejich, nebo Hospodin Bůh tvůj, on jde s tebou, neopustíť a nezanechá tebe.",
+   "topics": [
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Izajáš 41,13",
+   "text": "Nebo já, Hospodin Bůh tvůj, ujal jsem tě za tvou pravici, a pravímť: Neboj se, já tobě pomáhati budu.",
+   "topics": [
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Žalm 27,1",
+   "text": "Hospodin světlo mé a spasení mé, kohož se budu báti? Hospodin síla života mého, kohož se budu strašiti?",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 27,14",
+   "text": "Očekávejž na Hospodina, posilň se, a onť posilní srdce tvého; protož očekávej na Hospodina.",
+   "topics": [
+    "odvaha",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 31,24",
+   "text": "Zmužile sobě čiňte, (a posilní Bůh srdce vašeho), všickni, kteříž naději máte v Hospodinu.",
+   "topics": [
+    "odvaha",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "2. Timoteovi 1,7",
+   "text": "Nebo nedal nám Bůh ducha bázně, ale moci, a milování, a mysli způsobné.",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "1. Korintským 16,13",
+   "text": "Bděte, stůjte u víře, zmužile sobě počínejte, buďtež silní.",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Efezským 6,10",
+   "text": "Dále pak, bratří moji, posilňte se v Pánu a v moci síly jeho.",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 118,6",
+   "text": "Hospodin se mnou, nebudu se báti. Co mi může učiniti člověk?",
+   "topics": [
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Římanům 8,31",
+   "text": "Což tedy díme k tomu? Kdyžť jest Bůh s námi, i kdo proti nám?",
+   "topics": [
+    "odvaha",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Filipským 4,13",
+   "text": "Všecko mohu v Kristu, kterýž mne posiluje.",
+   "topics": [
+    "odvaha",
+    "sila"
+   ]
+  },
+  {
+   "ref": "1. Korintským 15,58",
+   "text": "Protož, bratří moji milí, stálí buďte a nepohnutelní, rozhojňujíce se v díle Páně vždycky, vědouce, že práce vaše není daremná v Pánu.",
+   "topics": [
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Izajáš 40,31",
+   "text": "Ale ti, jenž očekávají na Hospodina, nabývají nové síly. Vznášejí se peřím jako orlice; běží, a však neumdlévají, chodí, a neustávají.",
+   "topics": [
+    "odvaha",
+    "sila",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Přísloví 28,1",
+   "text": "Utíkají bezbožní, ač jich žádný nehoní, ale spravedliví jako mladý lev smělí jsou.",
+   "topics": [
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Marek 5,36",
+   "text": "Ježíš pak, hned jakž uslyšel to, což oni mluvili, řekl knížeti školy: Neboj se, toliko věř.",
+   "topics": [
+    "odvaha",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Matouš 14,27",
+   "text": "Ale i hned Ježíš promluvil k nim, řka: Doufejtež, jáť jsem, nebojte se.",
+   "topics": [
+    "odvaha",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Žalm 46,1–2",
+   "text": "Bůh jest naše útočiště i síla, ve všelikém ssoužení pomoc vždycky hotová. A protož nebudeme se báti, byť se pak i země podvrátila, a zpřevracely se hory do prostřed moře.",
+   "topics": [
+    "odvaha",
+    "sila",
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Římanům 15,13",
+   "text": "Bůh pak naděje naplňujž vás všelikou radostí a pokojem u víře, abyste se rozhojnili v naději skrze moc Ducha svatého.",
+   "topics": [
+    "nadeje",
+    "radost",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Jeremjáš 29,11",
+   "text": "Nebo já nejlépe znám myšlení, kteráž myslím o vás, dí Hospodin, myšlení o pokoji, a ne o trápení, abych učinil vašemu očekávání konec přežádostivý.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Římanům 5,3–4",
+   "text": "A ne jen nadějí, ale také chlubíme se ssouženími, vědouce, že ssoužení trpělivost působí, a trpělivost zkušení, zkušení pak naději.",
+   "topics": [
+    "nadeje",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Římanům 12,12",
+   "text": "Nadějí se veselíce, v ssouženích trpěliví, na modlitbě ustaviční…",
+   "topics": [
+    "nadeje",
+    "radost"
+   ]
+  },
+  {
+   "ref": "Židům 11,1",
+   "text": "Víra pak jest nadějných věcí podstata, a důvod neviditelných.",
+   "topics": [
+    "nadeje",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Žalm 42,5",
+   "text": "Proč jsi smutná, duše má, a proč se kormoutíš? Posečkej na Boha, neboť ještě vyznávati jej budu, i hojné spasení tváři jeho.",
+   "topics": [
+    "nadeje",
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Žalm 62,5",
+   "text": "Vždy předce měj se k Bohu mlčelivě, duše má, nebo od něho jest očekávání mé.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 130,5",
+   "text": "Očekávám na Hospodina, očekává duše má, a ještě očekává na slovo jeho.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Pláč 3,24",
+   "text": "Díl můj jest Hospodin, říká duše má; protož naději mám v něm.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "1. Petrův 1,3",
+   "text": "Požehnaný Bůh a Otec Pána našeho Ježíše Krista, kterýž podlé mnohého milosrdenství svého znovu zplodil nás v naději živou skrze vzkříšení Ježíše Krista z mrtvých…",
+   "topics": [
+    "nadeje",
+    "velikonoce"
+   ]
+  },
+  {
+   "ref": "Přísloví 23,18",
+   "text": "Nebo poněvadž jest odplata, naděje tvá nebude podťata.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Římanům 8,24–25",
+   "text": "Nebo nadějí spaseni jsme. Naděje pak, kteráž se vidí, není naděje. Nebo což kdo vidí, proč by se toho nadál? Pakli čehož nevidíme, toho se nadějeme, tedy toho skrze trpělivost očekáváme.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Micheáš 7,7",
+   "text": "Protož já na Hospodina vyhlédati budu, očekávati budu na Boha spasení svého, vyslyšíť mne Bůh můj.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 33,22",
+   "text": "Budiž milosrdenství tvé nad námi, Hospodine, jakož naději máme v tobě.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 39,7",
+   "text": "Načež bych tedy nyní očekával, Pane? Očekávání mé jest na tebe.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 71,5",
+   "text": "Nebo ty jsi má naděje, Pane; Hospodine, v tebeť doufám od své mladosti.",
+   "topics": [
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Titovi 2,13",
+   "text": "Očekávajíce té blahoslavené naděje, a příští slávy velikého Boha a spasitele našeho Jezukrista…",
+   "topics": [
+    "nadeje",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Židům 11,6",
+   "text": "Bez víry pak nemožné jest líbiti se jemu; nebo přistupující k Bohu věřiti musí, že jest Bůh, a těm, kteříž ho hledají, že odplatu dává.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Marek 9,23",
+   "text": "A Ježíš řekl jemu: Můžeš-li tomu věřiti; všeckoť jest možné věřícímu.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Marek 11,24",
+   "text": "Protož pravím vám: Zač byste koli, modléce se, prosili, věřte, že vezmete, a staneť se vám.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Matouš 17,20",
+   "text": "Ježíš pak řekl jim: Pro nevěru svou. Amen zajisté pravím vám: Budete-li míti víru jako zrno horčičné, díte hoře této: Přejdi odsud tam, i přejde, a nebudeť vám nic nemožného.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Římanům 10,17",
+   "text": "Tedy víra z slyšení, slyšení pak skrze slovo Boží.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Efezským 2,8",
+   "text": "Nebo milostí spaseni jste skrze víru, (a to ne sami z sebe, darť jest to Boží,)",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Galatským 2,20",
+   "text": "S Kristem ukřižován jsem. Živť jsem pak již ne já, ale živ jest ve mně Kristus. Že pak nyní živ jsem v těle, u víře Syna Božího živ jsem, kterýž zamiloval mne, a vydal sebe samého za mne.",
+   "topics": [
+    "vira",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jan 11,25–26",
+   "text": "Řekl jí Ježíš: já jsem vzkříšení i život. Kdo věří ve mne, byť pak i umřel, živ bude. A každý, kdož jest živ, a věří ve mne, neumřeť na věky. Věříš-li tomu?",
+   "topics": [
+    "vira",
+    "jezis",
+    "velikonoce"
+   ]
+  },
+  {
+   "ref": "Jan 20,29",
+   "text": "Dí jemu Ježíš: Žes mne viděl, Tomáši, uvěřil jsi. Blahoslavení, kteříž neviděli, a uvěřili.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Jakubův 2,17",
+   "text": "Takž i víra, nemá-li skutků, mrtváť jest sama v sobě.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "2. Korintským 5,7",
+   "text": "(Nebo skrze víru chodíme, ne skrze vidění,)",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Římanům 1,17",
+   "text": "Nebo spravedlnost Boží zjevuje se skrze ně z víry u víru, jakož psáno jest: Spravedlivý pak z víry živ bude.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Lukáš 1,37",
+   "text": "Neboť nebude nemožné u Boha žádné slovo.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Marek 11,22",
+   "text": "I odpověděv Ježíš, řekl jim: Mějte víru Boží.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Jan 14,6",
+   "text": "Dí jemu Ježíš: Já jsem ta cesta, i pravda, i život. Žádný nepřichází k Otci než skrze mne.",
+   "topics": [
+    "vira",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Přísloví 3,5–6",
+   "text": "Doufej v Hospodina celým srdcem svým, na rozumnost pak svou nezpoléhej. Na všech cestách svých snažuj se jej poznávati, a onť spravovati bude stezky tvé.",
+   "topics": [
+    "vira",
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Žalm 37,5",
+   "text": "Uval na Hospodina cestu svou, a slož v něm naději, onť zajisté všecko spraví.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "1. Janův 5,4",
+   "text": "Všecko zajisté, což se narodilo z Boha, přemáhá svět; a toť jest to vítězství, kteréž přemáhá svět, víra naše.",
+   "topics": [
+    "vira"
+   ]
+  },
+  {
+   "ref": "Izajáš 26,3",
+   "text": "Člověka spoléhajícího na tě ostříháš v pokoji; v pokoji, nebo v tebe doufá.",
+   "topics": [
+    "pokoj",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Filipským 4,6–7",
+   "text": "O nic nebuďte pečliví, ale ve všech věcech skrze modlitbu a poníženou žádost s díků činěním prosby vaše známy buďte Bohu. A pokoj Boží, kterýž převyšuje všeliký rozum, hájiti bude srdcí vašich i smyslů vašich v Kristu Ježíši.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Žalm 4,8",
+   "text": "Jáť u pokoji i lehnu i spáti budu; nebo ty, Hospodine, sám způsobíš mi bydlení bezpečné.",
+   "topics": [
+    "pokoj",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Matouš 5,9",
+   "text": "Blahoslavení pokojní, nebo oni synové Boží slouti budou.",
+   "topics": [
+    "pokoj",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Římanům 5,1",
+   "text": "Ospravedlněni tedy jsouce z víry, pokoj máme s Bohem skrze Pána našeho Jezukrista…",
+   "topics": [
+    "pokoj",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Římanům 12,18",
+   "text": "Jestliže jest možné, pokudž na vás jest, se všemi lidmi pokoj majíce…",
+   "topics": [
+    "pokoj",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Koloským 3,15",
+   "text": "A pokoj Boží vítěziž v srdcích vašich, k němuž i povoláni jste v jedno tělo; a buďtež vděčni.",
+   "topics": [
+    "pokoj",
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "2. Tesalonickým 3,16",
+   "text": "Sám pak ten Pán pokoje dejž vám vždycky pokoj všelijakým způsobem. Pán budiž se všemi vámi.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Numeri 6,24–26",
+   "text": "Požehnejž tobě Hospodin, a ostříhejž tebe. Osvěť Hospodin tvář svou nad tebou, a buď milostiv tobě. Obratiž Hospodin tvář svou k tobě, a dejž tobě pokoj.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Žalm 29,11",
+   "text": "Hospodin silou lid svůj daří, Hospodin požehná lidu svému v pokoji.",
+   "topics": [
+    "pokoj",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Izajáš 9,6",
+   "text": "Nebo dítě narodilo se nám, syn dán jest nám, i bude knížetství na rameni jeho, a nazváno bude jméno jeho: Předivný, Rádce, Bůh silný, Rek udatný, Otec věčnosti, Kníže pokoje.",
+   "topics": [
+    "pokoj",
+    "vanoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Žalm 46,10",
+   "text": "Upokojtež se, a vězte, žeť jsem já Bůh, kterýž vyvýšen budu mezi národy, vyvýšen budu na zemi.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Žalm 119,165",
+   "text": "Pokoj mnohý těm, kteříž milují zákon tvůj, a nemají žádné urážky.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Izajáš 32,17",
+   "text": "A zjeví se skutek spravedlnosti, pokoj, ovoce, pravím, spravedlnosti, pokoj a bezpečnost až na věky.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Galatským 5,22–23",
+   "text": "Ovoce pak Ducha jestiť: Láska, radost, pokoj, tichost, dobrotivost, dobrota, věrnost, krotkost, středmost. Proti takovýmť není zákon.",
+   "topics": [
+    "pokoj",
+    "radost",
+    "laska"
+   ]
+  },
+  {
+   "ref": "Jakubův 3,18",
+   "text": "Ovoce pak spravedlnosti v pokoji rozsívá se těm, kteříž pokoj působí.",
+   "topics": [
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "1. Tesalonickým 5,18",
+   "text": "Ze všeho díky čiňte; nebo ta jest vůle Boží v Kristu Ježíši při vás.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 100,4",
+   "text": "Vcházejte do bran jeho s díkčiněním, a do síní jeho s chvalami; oslavujte jej, a dobrořečte jménu jeho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 107,1",
+   "text": "Oslavujte Hospodina, nebo jest dobrý, nebo na věky milosrdenství jeho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 118,24",
+   "text": "Tentoť jest den, kterýž učinil Hospodin, a protož radujme se a veselme se v něm.",
+   "topics": [
+    "vdecnost",
+    "radost",
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 136,1",
+   "text": "Oslavujte Hospodina, nebo jest dobrý, nebo věčné jest milosrdenství jeho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Koloským 3,17",
+   "text": "A všecko, cožkoli činíte v slovu neb v skutku, všecko čiňte ve jménu Pána Ježíše, díky činíce Bohu a Otci skrze něho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Efezským 5,20",
+   "text": "Díky činíce vždycky ze všeho ve jménu Pána našeho Jezukrista Bohu a Otci…",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 103,1–2",
+   "text": "Dobrořeč duše má Hospodinu, a všecky vnitřnosti mé jménu svatému jeho. Dobrořeč duše má Hospodinu, a nezapomínej se na všecka dobrodiní jeho…",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 9,1",
+   "text": "Oslavovati tě budu, Hospodine, celým srdcem svým, vypravovati budu všecky divné skutky tvé.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 95,2",
+   "text": "Předejděme oblíčej jeho s díkčiněním, žalmy prozpěvujme jemu.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Filipským 4,4",
+   "text": "Radujte se v Pánu vždycky; opět pravím, radujte se.",
+   "topics": [
+    "vdecnost",
+    "radost"
+   ]
+  },
+  {
+   "ref": "1. Tesalonickým 5,16–18",
+   "text": "Vždycky se radujte, bez přestání se modlte, ze všeho díky čiňte; nebo ta jest vůle Boží v Kristu Ježíši při vás.",
+   "topics": [
+    "vdecnost",
+    "radost"
+   ]
+  },
+  {
+   "ref": "Jakubův 1,17",
+   "text": "Všeliké dání dobré a každý dar dokonalý shůry jest sstupující od Otce světel, u něhož není proměnění, ani pro obrácení se jinam zastínění.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "2. Korintským 9,15",
+   "text": "Díka pak Bohu z nevymluvného daru jeho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 92,1–2",
+   "text": "Dobré jest oslavovati Hospodina, a žalmy zpívati jménu tvému, ó Nejvyšší, zvěstovati každé jitro milosrdenství tvé, a pravdu tvou každé noci…",
+   "topics": [
+    "vdecnost",
+    "rano",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 34,1",
+   "text": "Dobrořečiti budu Hospodinu každého času, vždycky chvála jeho v ústech mých.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Žalm 28,7",
+   "text": "Hospodin jest síla má a štít můj, v němť jest složilo naději srdce mé, a dána mi pomoc; protož se veselí srdce mé, a písničkou svou oslavovati jej budu.",
+   "topics": [
+    "vdecnost",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 30,12",
+   "text": "Protož tobě žalmy zpívati bude jazyk můj, a nebude mlčeti. Hospodine Bože můj, na věky tě oslavovati budu.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "Židům 13,15",
+   "text": "Protož skrze něho obětujme Bohu obět chvály vždycky, to jest ovoce rtů, oslavujících jméno jeho.",
+   "topics": [
+    "vdecnost"
+   ]
+  },
+  {
+   "ref": "1. Janův 1,9",
+   "text": "Jestliže pak budeme vyznávati hříchy své, věrnýť jest Bůh a spravedlivý, aby nám odpustil hříchy, a očistil nás od všeliké nepravosti.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Efezským 4,32",
+   "text": "Ale buďte k sobě vespolek dobrotiví, milosrdní, odpouštějíce sobě vespolek, jakož i Bůh v Kristu odpustil vám.",
+   "topics": [
+    "odpusteni",
+    "laska"
+   ]
+  },
+  {
+   "ref": "Koloským 3,13",
+   "text": "Snášejíce jeden druhého, a odpouštějíce sobě vespolek, měl-li by kdo proti komu žalobu. Jako i Kristus odpustil vám, tak i vy.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Matouš 6,14",
+   "text": "Nebo jestliže odpustíte lidem poklésky jejich, odpustíť i vám nebeský Otec váš.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Matouš 18,21–22",
+   "text": "Tedy přistoupiv k němu Petr, řekl: Pane, kolikrát zhřeší proti mně bratr můj, a odpustím jemu? Do sedmi-likrát? I dí mu Ježíš: Nepravím tobě až do sedmikrát, ale až do sedmdesátikrát sedmkrát.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Lukáš 6,37",
+   "text": "Nesuďte, a nebudete souzeni. Nepotupujte, a nebudete potupeni. Odpouštějte, a budeť vám odpuštěno.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Marek 11,25",
+   "text": "A když se postavíte k modlení, odpouštějte, máte-li co proti komu, aby i Otec váš nebeský odpustil vám hříchy vaše.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Žalm 103,12",
+   "text": "A jak daleko jest východ od západu, tak daleko vzdálil od nás přestoupení naše.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Izajáš 1,18",
+   "text": "Poďtež nu, a poukažme sobě, praví Hospodin: Budou-li hříchové vaši jako červec dvakrát barvený, jako sníh zbělejí; budou-li červení jako šarlat, jako vlna budou.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Izajáš 43,25",
+   "text": "Já, já sám shlazuji přestoupení tvá pro sebe, a na hříchy tvé nezpomínám.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Micheáš 7,18",
+   "text": "Kdo jest Bůh silný podobný tobě, kterýž by snímal nepravost a promíjel přestoupení ostatkům dědictví svého, kterýž by nedržel na věky hněvu svého, proto že líbost má v slitování se?",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Žalm 32,1",
+   "text": "Blahoslavený jest ten, jemuž odpuštěno přestoupení, a jehož hřích přikryt jest.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Žalm 51,10",
+   "text": "Srdce čisté stvoř mi, ó Bože, a ducha přímého obnov u vnitřnostech mých.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Žalm 86,5",
+   "text": "Nebo ty jsi, Pane, dobrotivý a lítostivý, a hojný v milosrdenství ke všechněm, kteříž tě vzývají.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Lukáš 23,34",
+   "text": "Tedy Ježíš řekl: Otče, odpusť jim, neboť nevědí, co činí. A rozdělivše roucho jeho, metali los.",
+   "topics": [
+    "odpusteni",
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Římanům 8,1",
+   "text": "A protož neníť již žádného potupení těm, kteříž jsou v Kristu Ježíši, nechodícím podlé těla, ale podlé Ducha.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "2. Korintským 5,17",
+   "text": "Protož jestli kdo v Kristu, nové stvoření jest. Staré věci pominuly, aj, nové všecko učiněno jest.",
+   "topics": [
+    "odpusteni",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Žalm 130,4",
+   "text": "Ale u tebe jest odpuštění, tak aby uctivost k tobě zachována byla.",
+   "topics": [
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Jakubův 1,5",
+   "text": "Jestliže pak komu z vás nedostává se moudrosti, žádejž jí od Boha, kterýž všechněm dává ochotně a neomlouvá, i budeť dána jemu.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 1,7",
+   "text": "Bázeň Hospodinova jest počátek umění, moudrostí a cvičením pohrdají blázni.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 4,23",
+   "text": "Přede vším, čehož se stříci sluší, ostříhej srdce svého, nebo z něho pochází život.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 9,10",
+   "text": "Počátek moudrosti jest bázeň Hospodinova, a umění svatých rozumnost.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 16,3",
+   "text": "Uval na Hospodina činy své, a budou upevněna předsevzetí tvá.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 16,9",
+   "text": "Srdce člověka přemýšlí o cestě své, ale Hospodin spravuje kroky jeho.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 15,1",
+   "text": "Odpověd měkká odvracuje hněv, ale řeč zpurná vzbuzuje prchlivost.",
+   "topics": [
+    "moudrost",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Přísloví 17,17",
+   "text": "Všelikého času miluje, kdož jest přítelem, a bratr v ssoužení ukáže se.",
+   "topics": [
+    "moudrost",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Přísloví 18,10",
+   "text": "Věže pevná jest jméno Hospodinovo; k němu se uteče spravedlivý, a bude povýšen.",
+   "topics": [
+    "moudrost",
+    "sila"
+   ]
+  },
+  {
+   "ref": "Přísloví 27,17",
+   "text": "Železo železem se ostří; tak muž zostřuje tvář přítele svého.",
+   "topics": [
+    "moudrost",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Přísloví 19,21",
+   "text": "Mnozí úmyslové jsou v srdci člověka, ale uložení Hospodinovo toť ostojí.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Žalm 90,12",
+   "text": "Naučiž nás počítati dnů našich, abychom uvodili moudrost v srdce.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Žalm 119,105",
+   "text": "Svíce nohám mým jest slovo tvé, a světlo stezce mé.",
+   "topics": [
+    "moudrost",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Kazatel 3,1",
+   "text": "Všeliká věc má jistý čas, a každé předsevzetí pod nebem svou chvíli.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Kazatel 4,9–10",
+   "text": "Lépeť jest dvěma než jednomu; mají zajisté dobrý užitek z práce své. Nebo padne-li který z nich, druhý pozdvihne tovaryše svého. Běda tedy samotnému, když by padl; nebo nemá druhého, aby ho pozdvihl.",
+   "topics": [
+    "moudrost",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Jakubův 1,19",
+   "text": "A tak, bratří moji milí, budiž každý člověk rychlý k slyšení, ale zpozdilý k mluvení, zpozdilý k hněvu.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Matouš 7,12",
+   "text": "A protož všecko, jakž byste chtěli, aby vám lidé činili, tak i vy čiňte jim; toť zajisté jest zákon i proroci.",
+   "topics": [
+    "moudrost",
+    "laska"
+   ]
+  },
+  {
+   "ref": "Matouš 7,7",
+   "text": "Proste, a dánoť bude vám; hledejte, a naleznete; tlucte, a bude vám otevříno.",
+   "topics": [
+    "moudrost",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Koloským 3,23",
+   "text": "A všecko, což byste koli činili, z té duše čiňte, jako Pánu, a ne lidem…",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Římanům 12,2",
+   "text": "A nepřipodobňujte se světu tomuto, ale proměňtež se obnovením mysli své, tak abyste zkusili, jaká by byla vůle Boží dobrá, libá a dokonalá.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Filipským 4,8",
+   "text": "Dále pak, bratří, kterékoli věci jsou pravé, kterékoli poctivé, kterékoli spravedlivé, kterékoli čisté, kterékoli milé, kterékoli dobropověstné, jestli která ctnost, a jestli která chvála, o těch věcech přemyšlujte.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Micheáš 6,8",
+   "text": "Oznámiltě tobě, ó člověče, co jest dobrého, i čehož Hospodin vyhledává od tebe, jediné, abys činil soud, a miloval milosrdenství, a pokorně chodil s Bohem svým.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Žalm 32,8",
+   "text": "Já tobě k srozumění posloužím, a vyučím tě cestě, po níž bys choditi měl; dámť radu, oči své na tě obrátě.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Přísloví 2,6",
+   "text": "Nebo Hospodin dává moudrost, z úst jeho umění a opatrnost.",
+   "topics": [
+    "moudrost"
+   ]
+  },
+  {
+   "ref": "Filipským 4,19",
+   "text": "Bůh pak můj naplníť všelikou potřebu vaši podlé bohatství svého slavně v Kristu Ježíši.",
+   "topics": [
+    "sila",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Žalm 18,2",
+   "text": "Hospodin skála má a hrad můj, i vysvoboditel můj, Bůh silný můj, skála má, v němž naději skládám, štít můj a roh spasení mého, mé útočiště.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "2. Korintským 12,9",
+   "text": "Ale řekl mi: Dosti máš na mé milosti, neboť moc má v nemoci dokonává se. Nejraději tedy chlubiti se budu nemocmi svými, aby ve mně přebývala moc Kristova.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Nehemjáš 8,10",
+   "text": "Ale jděte, řekl jim, a jezte tučné věci, a píte sladké, sdílejíce se s těmi, kteříž nemají nic připraveno. Den zajisté tento svatý jest Pánu našemu, protož nermuťtež se, nýbrž radost Hospodinova budiž síla vaše.",
+   "topics": [
+    "sila",
+    "radost"
+   ]
+  },
+  {
+   "ref": "Izajáš 12,2",
+   "text": "Aj, Bůh silný spasení mé, doufati budu, a nebudu se strašiti; nebo síla má a píseň a spasení mé jest Bůh Hospodin.",
+   "topics": [
+    "sila",
+    "odvaha"
+   ]
+  },
+  {
+   "ref": "Exodus 15,2",
+   "text": "Síla má a píseň jest Hospodin, nebo vysvobodil mne. Onť jest Bůh můj silný, protož stánek vzdělám jemu; onť jest Bůh otce mého, protož vyvyšovati ho budu.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 118,14",
+   "text": "Síla má a písnička má jest Hospodin, on byl můj vysvoboditel.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Abakuk 3,19",
+   "text": "Hospodin Panovník jest síla má, kterýž činí nohy mé jako laní, a na vysokých místech mých cestu mi způsobuje.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Zacharjáš 4,6",
+   "text": "Tedy odpovídaje, mluvil ke mně, řka: Toto jest slovo Hospodinovo k Zorobábelovi, řkoucí: Ne silou, ani mocí, ale Duchem mým, praví Hospodin zástupů.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "2. Timoteovi 4,7",
+   "text": "Boj výborný bojoval jsem, běh jsem dokonal, víru jsem zachoval.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "1. Korintským 10,13",
+   "text": "Pokušení vás nezachvátilo, než lidské. Ale věrnýť jest Bůh, kterýž nedopustí vás pokoušeti nad vaši možnost, ale způsobíť s pokušením také i vysvobození, abyste mohli snésti.",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Žalm 84,5",
+   "text": "Blahoslavený člověk, jehož síla jest Hospodin, a v jejichž srdci jsou stezky kroků jejich…",
+   "topics": [
+    "sila"
+   ]
+  },
+  {
+   "ref": "Římanům 8,37",
+   "text": "Ale v tom ve všem udatně vítězíme, skrze toho, kterýž nás zamiloval.",
+   "topics": [
+    "sila",
+    "laska"
+   ]
+  },
+  {
+   "ref": "Žalm 5,3",
+   "text": "Hospodine, v jitře vyslyšíš hlas můj, v jitře předložím tobě žádost, a šetřiti budu.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 59,16",
+   "text": "Já pak zpívati budu o síle tvé, hned z jitra hlasitě slaviti budu milosrdenství tvé, nebo jsi byl hrad můj vysoký, a útočiště v den ssoužení mého.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 90,14",
+   "text": "Nasyť nás hned v jitře svým milosrdenstvím, tak abychom prozpěvovati, a veseliti se mohli po všecky dny naše.",
+   "topics": [
+    "rano",
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 143,8",
+   "text": "Učiň to, ať v jitře slyším milosrdenství tvé, neboť v tobě naději mám; oznam mi cestu, po kteréž bych choditi měl, neboť k tobě pozdvihuji duše své.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Izajáš 33,2",
+   "text": "Hospodine, učiň nám milost, na tebeť očekáváme; budiž ramenem svých každého jitra, a vysvobozením naším v čas ssoužení.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Marek 1,35",
+   "text": "A přede dnem velmi ráno vstav, vyšel a odšel na pusté místo, a tam se modlil.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Izajáš 50,4",
+   "text": "Panovník Hospodin dal mi jazyk umělý, abych uměl příhodně ustalému mluviti slova. Probuzuje každého jitra, probuzuje mi uši, abych slyšel, tak jako pilně se učící.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Matouš 6,34",
+   "text": "Protož nepečujte o zítřejší den, nebo zítřejší den pečovati bude o své věci. Dostiť má den na svém trápení.",
+   "topics": [
+    "rano",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Žalm 19,1",
+   "text": "Nebesa vypravují slávu Boha silného, a dílo rukou jeho obloha zvěstuje.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 113,3",
+   "text": "Od východu slunce až do západu jeho chváleno buď jméno Hospodinovo.",
+   "topics": [
+    "rano",
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 139,9–10",
+   "text": "Vzal-li bych křídla záře jitřní, abych bydlil při nejdalším moři: i tamť by mne ruka tvá provedla, a pravice tvá by mne popadla.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Přísloví 4,18",
+   "text": "Ale stezka spravedlivých jako světlo jasné, kteréž rozmáhá se, a svítí až do pravého dne.",
+   "topics": [
+    "rano"
+   ]
+  },
+  {
+   "ref": "Žalm 3,5",
+   "text": "Já jsem lehl, a spal jsem, i zas procítil; nebo mne zdržoval Hospodin.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 121,3–4",
+   "text": "Nedopustíť, aby se pohnouti měla noha tvá, nedřímeť strážný tvůj. Aj, nedřímeť, ovšem nespí ten, kterýž ostříhá Izraele.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 91,1–2",
+   "text": "Ten, kdož v skrýši Nejvyššího přebývá, v stínu Všemohoucího odpočívati bude. Dím Hospodinu: Útočiště mé a hrad můj, Bůh můj, v němž naději skládati budu.",
+   "topics": [
+    "vecer",
+    "utecha"
+   ]
+  },
+  {
+   "ref": "Žalm 91,5",
+   "text": "Nebudeš se báti přístrachu nočního, ani střely létající ve dne.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 63,6",
+   "text": "Jistě žeť na tě pamětliv jsem i na ložci svém, každého bdění nočního přemýšlím o tobě.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 16,7",
+   "text": "Dobrořečiti budu Hospodinu, kterýž mi radí; nebo i v noci vyučují mne ledví má.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 141,2",
+   "text": "Budiž příjemná modlitba má, jako kadění před oblíčejem tvým, pozdvižení rukou mých, jako obět večerní.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Přísloví 3,24",
+   "text": "Když lehneš, nebudeš se strašiti, ale odpočívati budeš, a bude libý sen tvůj.",
+   "topics": [
+    "vecer",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Efezským 4,26",
+   "text": "Hněvejte se, a nehřešte; slunce nezapadej na hněvivost vaši.",
+   "topics": [
+    "vecer",
+    "odpusteni"
+   ]
+  },
+  {
+   "ref": "Žalm 139,11–12",
+   "text": "Dím-li pak: Aspoň tmy, jako v soumrak, přikryjí mne, ale i noc jest světlem vůkol mne. Aniž ty tmy před tebou ukryti mohou, anobrž noc jako den tobě svítí, rovně tma jako světlo.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Lukáš 24,29",
+   "text": "Ale přinutili ho, řkouce: Zůstaň s námi, nebo se již připozdívá, a den se nachýlil. I všel, aby s nimi zůstal.",
+   "topics": [
+    "vecer",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Žalm 127,2",
+   "text": "Daremnéť jest vám ráno vstávati, dlouho sedati, a jísti chléb bolesti, poněvadž Bůh dává milému svému i sen.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 119,148",
+   "text": "Předstihají oči mé bdění proto, abych přemýšlel o výmluvnostech tvých.",
+   "topics": [
+    "vecer"
+   ]
+  },
+  {
+   "ref": "Žalm 16,11",
+   "text": "Známou učiníš mi cestu života; sytost hojného veselí jest před oblíčejem tvým, a dokonalé utěšení po pravici tvé až na věky.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Jan 15,11",
+   "text": "Toto mluvil jsem vám, aby radost má zůstávala v vás, a radost vaše byla plná.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Jan 16,22",
+   "text": "Protož i vy zámutek máte nyní, ale opět uzřím vás, a radovati se bude srdce vaše, a radosti vaší žádný neodejme od vás.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 126,3",
+   "text": "Učinilť jest s námi veliké věci Hospodin, a protož veselili jsme se.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 30,11",
+   "text": "I obrátil jsi mi pláč můj v plésání, odvázal jsi pytel můj, a přepásals mne veselím.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Izajáš 12,3",
+   "text": "I budete vážiti vody s radostí z studnic toho spasení…",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Izajáš 61,10",
+   "text": "Velice se budu radovati v Hospodinu, a plésati bude duše má v Bohu mém; nebo mne oblékl v roucho spasení, a pláštěm spravedlnosti přioděl mne jako ženicha, kterýž se strojí ozdobně, a jako nevěstu okrašlující se ozdobami svými.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 100,1–2",
+   "text": "Prokřikuj Hospodinu všecka země. Služte Hospodinu s veselím, předstupte před oblíčej jeho s prozpěvováním.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 37,4",
+   "text": "Těš se v Hospodinu, a dá tobě žádosti srdce tvého.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Lukáš 2,10–11",
+   "text": "Tedy řekl jim anděl: Nebojtež se; nebo aj, zvěstuji vám radost velikou, kteráž bude všemu lidu. Nebo narodil se vám dnes spasitel, kterýž jest Kristus Pán, v městě Davidově.",
+   "topics": [
+    "radost",
+    "vanoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jakubův 1,2–3",
+   "text": "Za největší radost mějte, bratří moji, kdyžkoli v rozličná pokušení upadáte, vědouce, že zkušení víry vaší působí trpělivost.",
+   "topics": [
+    "radost",
+    "sila"
+   ]
+  },
+  {
+   "ref": "1. Petrův 1,8",
+   "text": "Kteréhož neviděvše, milujete; kteréhož nyní nevidouce, a však v něho věříce, veselíte se radostí nevymluvnou a oslavenou…",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Přísloví 17,22",
+   "text": "Srdce veselé očerstvuje jako lékařství, ale duch zkormoucený vysušuje kosti.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Žalm 32,11",
+   "text": "Radujte se v Hospodinu, a plésejte spravedliví, a prozpěvujte všickni srdce upřímého.",
+   "topics": [
+    "radost"
+   ]
+  },
+  {
+   "ref": "Abakuk 3,17–18",
+   "text": "Byť pak fík nekvetl, a nebylo úrody na vinicích; byť i ovoce olivy pochybilo, a rolí nepřinesla užitky; a od ovčince odřezován byl brav, a nebylo žádného skotu v chlévích: já však v Hospodinu veseliti se budu, plésati budu v Bohu spasení svého.",
+   "topics": [
+    "radost",
+    "vira"
+   ]
+  },
+  {
+   "ref": "Přísloví 18,24",
+   "text": "Ten, kdož má přátely, má se míti přátelsky, poněvadž přítel bývá vlastnější než bratr.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Přísloví 27,9",
+   "text": "Mast a kadění obveseluje srdce; tak sladkost přítele víc než rada vlastní.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Kazatel 4,12",
+   "text": "Ovšem, jestliže by se kdo jednoho zmocniti chtěl, dva postaví se proti němu; ano trojnásobní provázek nesnadně se přetrhne.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Římanům 12,15",
+   "text": "Radujte s radujícími, a plačte s plačícími.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Galatským 6,2",
+   "text": "Jedni druhých břemena neste, a tak plňte zákon Kristův.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Židům 10,24–25",
+   "text": "A šetřme jedni druhých, k rozněcování se v lásce a dobrých skutcích, neopouštějíce společného shromáždění svého, jako někteří obyčej mají, ale napomínajíce se, a to tím více, čímž více vidíte, že se ten den přibližuje.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "1. Tesalonickým 5,11",
+   "text": "Protož napomínejte se vespolek, a vzdělávejte jeden druhého, jakož i činíte.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Žalm 133,1",
+   "text": "Aj, jak dobré a jak utěšené, když bratří v jednomyslnosti přebývají!",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Matouš 18,20",
+   "text": "Nebo kdežkoli shromáždí se dva neb tři ve jménu mém, tuť jsem já u prostřed nich.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Filipským 2,3–4",
+   "text": "Nic nečiníce skrze svár aneb marnou chválu, ale v pokoře jedni druhé za důstojnější nežli sebe majíce. Nehledejte jeden každý jen svých věcí, ale každý také toho, což jest jiných.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "1. Petrův 4,10",
+   "text": "Jeden každý jakž vzal dar, tak vespolek tím sobě přisluhujte, jako dobří šafáři rozličné milosti Boží.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Efezským 4,3",
+   "text": "Usilujíce zachovávati jednotu Ducha v svazku pokoje.",
+   "topics": [
+    "spolecenstvi",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Koloským 3,16",
+   "text": "Slovo Kristovo přebývejž v vás bohatě se vší moudrostí, učíce a napomínajíce sebe vespolek žalmy, a zpěvy, a písničkami duchovními, s milostí zpívajíce v srdci svém Pánu.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "1. Korintským 12,26–27",
+   "text": "A protož jestliže co trpí jeden oud, spolu s ním trpí všickni oudové; pakli jest v slávě jeden oud, radují se spolu s ním všickni oudové. Vy pak jste tělo Kristovo, a oudové z částky.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Římanům 15,7",
+   "text": "Protož přijímejte se vespolek, jakož i Kristus přijal nás v slávu Boží.",
+   "topics": [
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Izajáš 7,14",
+   "text": "Protož sám Pán dá vám znamení: Aj, panna počne, a porodí syna, a nazůve jméno jeho Immanuel.",
+   "topics": [
+    "vanoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Matouš 1,21",
+   "text": "Porodíť pak syna, a nazůveš jméno jeho Ježíš; onť zajisté vysvobodí lid svůj od hříchů jejich.",
+   "topics": [
+    "vanoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Matouš 1,23",
+   "text": "Aj, panna těhotná bude, a porodí syna, a nazůveš jméno jeho Emmanuel, kteréž se vykládá: S námi Bůh.",
+   "topics": [
+    "vanoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Lukáš 2,7",
+   "text": "I porodila Syna svého prvorozeného, a plénkami ho obvinula, a položila jej v jeslech, proto že neměli místa v hospodě.",
+   "topics": [
+    "vanoce"
+   ]
+  },
+  {
+   "ref": "Lukáš 2,14",
+   "text": "Sláva na výsostech Bohu, a na zemi pokoj, lidem dobrá vůle.",
+   "topics": [
+    "vanoce",
+    "pokoj"
+   ]
+  },
+  {
+   "ref": "Jan 1,1",
+   "text": "Na počátku bylo Slovo, a to Slovo bylo u Boha, a to Slovo byl Bůh.",
+   "topics": [
+    "jezis",
+    "vanoce"
+   ]
+  },
+  {
+   "ref": "Jan 1,5",
+   "text": "A to světlo v temnostech svítí, ale tmy ho neobsáhly.",
+   "topics": [
+    "jezis",
+    "nadeje"
+   ]
+  },
+  {
+   "ref": "Jan 1,14",
+   "text": "A Slovo to tělo učiněno jest, a přebývalo mezi námi, (a viděli jsme slávu jeho, slávu jakožto jednorozeného od Otce,) plné milosti a pravdy.",
+   "topics": [
+    "jezis",
+    "vanoce"
+   ]
+  },
+  {
+   "ref": "Jan 8,12",
+   "text": "Tedy Ježíš opět jim mluvil, řka: Já jsem světlo světa. Kdož mne následuje, nebude choditi v temnostech, ale bude míti světlo života.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jan 10,11",
+   "text": "Já jsem ten pastýř dobrý. Dobrý pastýř duši svou pokládá za ovce.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jan 6,35",
+   "text": "Ježíš pak řekl jim: Jáť jsem ten chléb života. Kdož přichází ke mně, nebude nikoli lačněti, a kdož věří ve mne, nebude žízniti nikdy.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jan 15,5",
+   "text": "Já jsem vinný kmen a vy ratolesti. Kdo zůstává ve mně, a já v něm, ten nese ovoce mnohé; nebo beze mne nic nemůžete učiniti.",
+   "topics": [
+    "jezis",
+    "spolecenstvi"
+   ]
+  },
+  {
+   "ref": "Matouš 28,6",
+   "text": "Neníť ho tuto; nebo vstalť jest, jakož předpověděl. Poďte, vizte místo, kdež ležel Pán.",
+   "topics": [
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Matouš 28,20",
+   "text": "Učíce je zachovávati všecko, což jsem koli přikázal vám. A aj, já s vámi jsem po všecky dny, až do skonání světa. Amen.",
+   "topics": [
+    "jezis",
+    "utecha"
+   ]
+  },
+  {
+   "ref": "1. Korintským 15,3–4",
+   "text": "Vydal jsem zajisté vám nejpředněji, což jsem i vzal, že Kristus umřel za hříchy naše podlé písem, a že jest pohřben, a že vstal z mrtvých třetího dne podlé písem…",
+   "topics": [
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "1. Korintským 15,55",
+   "text": "Kde jest, ó smrti, osten tvůj? Kde jest, ó peklo, vítězství tvé?",
+   "topics": [
+    "velikonoce"
+   ]
+  },
+  {
+   "ref": "Římanům 6,23",
+   "text": "Nebo odplata za hřích jest smrt, ale milost Boží život věčný v Kristu Ježíši, Pánu našem.",
+   "topics": [
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Izajáš 53,5",
+   "text": "On pak raněn jest pro přestoupení naše, potřín pro nepravosti naše; kázeň pokoje našeho na něj vzložena, a zsinalostí jeho lékařství nám způsobeno.",
+   "topics": [
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Filipským 2,10–11",
+   "text": "Aby ve jménu Ježíše každé koleno klekalo, těch, kteříž jsou na nebesích, a těch, kteříž jsou na zemi, i těch, kteříž jsou pod zemí, a každý jazyk aby vyznával, že Ježíš Kristus jest Pánem v slávě Boha Otce.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Zjevení 22,13",
+   "text": "Jáť jsem Alfa i Oméga, počátek i konec, první i poslední.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Židům 13,8",
+   "text": "Ježíš Kristus včera i dnes tentýž jest, i na věky.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Marek 10,45",
+   "text": "Nebo i Syn člověka nepřišel, aby mu sloužili, ale aby sloužil, a aby dal duši svou na vykoupení za mnohé.",
+   "topics": [
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Jan 11,25",
+   "text": "Řekl jí Ježíš: já jsem vzkříšení i život. Kdo věří ve mne, byť pak i umřel, živ bude.",
+   "topics": [
+    "velikonoce",
+    "jezis"
+   ]
+  },
+  {
+   "ref": "Matouš 2,10–11",
+   "text": "A uzřevše hvězdu, zradovali se radostí velmi velikou. I všedše do domu, nalezli děťátko s Marií matkou jeho, a padše, klaněli se jemu; a otevřevše poklady své, obětovali jemu dary, zlato a kadidlo a mirru.",
+   "topics": [
+    "vanoce"
+   ]
+  }
+ ]
+}
