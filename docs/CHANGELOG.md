@@ -4,6 +4,16 @@ Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
 
 ---
 
+## [v3.0.2] – 2026-12-22 – „Genesis“
+
+- **Medal:** „Left 4 Dead 2 with Medal“ je pro bota pořád Left 4 Dead 2. Žádné druhé požehnání,
+  hodiny se přičtou ke stejné hře. Vlastní detekce hry od Discordu má přednost, „ROBLOX“ a „Roblox“
+  jsou stejná hra a samotný „Medal“ se jako hra nepočítá.
+- Už zapsané „… with Medal“ se při startu jednou sloučí do správné hry (předtím záloha
+  `jesusbot-…-pre-medal.db`). Verze schématu databáze se nemění, takže jde vrátit 3.0.1.
+
+---
+
 ## [v3.0.1] – 2026-12-22 – „Genesis“
 
 - **Odehrané hodiny a požehnání ke hrám platí pro všechny.** V `/soukromi` už nejde vypnout

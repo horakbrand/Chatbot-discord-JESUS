@@ -10,7 +10,7 @@
 požehnání ke hrám, minihry, statistiky serveru a hry zdarma. Nikoho zbytečně neoznačuje,
 v noci mlčí a všechno se nastavuje v jednom panelu.
 
-Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze **3.0.1 „Genesis“**.
+Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze **3.0.2 „Genesis“**.
 
 ---
 

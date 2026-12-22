@@ -4,12 +4,14 @@ Tenhle dokument je **jediný zdroj pravdy** o přepracování z v2.8.3 na v3.0.0
 aby šlo navázat na jiném počítači (nebo v nové konverzaci s Claudem) bez jakéhokoli dalšího
 kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
-**Stav k 22. 12. 2026 (večer): v3 je v `main` (PR #1, tag `v3.0.0`) a běží na Pi. Rozdělané: verze `3.0.1` (hodiny všem), necommitnutá.**
+**Stav k 22. 12. 2026 (noc): v3 je v `main` (PR #1, tag `v3.0.0`), na Pi běží 3.0.1 (`3d03ef2`). Rozdělané: verze `3.0.2` (oprava Medalu), necommitnutá.**
 
 - **Fáze 1 běží na Raspberry Pi** od 21. 12. a uživatel ji otestoval (sekce 8.5).
 - Commity uživatele: úklid příkazů `ca30d96`, uvítací karta `fdda26e`, statistiky a novinky `96e1f1e`.
 - **Od 22. 12. večer se pracuje v `main`** (uživatel: „už do main“), `v3-redesign` je hotová.
-- **3.0.1 (necommitnuté):** odehrané hodiny a požehnání ke hrám platí pro **všechny**, přepínače
+- **3.0.2 (necommitnuté):** stav z Medalu („Left 4 Dead 2 with Medal“) je pořád stejná hra: žádné
+  druhé požehnání, hodiny ke stejné hře, staré záznamy se při startu jednou sloučí (rozhodnutí 22. 12.).
+- **3.0.1 (`eaaf700`, `3d03ef2`, nasazené na Pi):** odehrané hodiny a požehnání ke hrám platí pro **všechny**, přepínače
   🎮 Sledování her a 🙏 Požehnání z `/soukromi` zmizely, zůstalo oznámení levelu
   (uživatel: „na to soukromí ser… chci, aby to počítalo všechny“, „myslel jsem i požehnání“).
 - **Nasazené na Pi (5ccc92c), v Discordu zatím nevyzkoušené:**
@@ -25,7 +27,7 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 - **Bot běží jen na Raspberry Pi**, na počítači se jen pouštějí testy (uživatel: „je to hlavně
   nutný, aby to bylo na raspberry pi, nejede to na kompu“).
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
-- Testy: **239 prošlo** (`pytest`), lint čistý (`ruff`).
+- Testy: **250 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
 
@@ -48,7 +50,7 @@ python -m venv .venv
 .venv/Scripts/activate            # Windows (Git Bash: source .venv/Scripts/activate)
 source .venv/bin/activate         # Linux/macOS
 pip install -r config/requirements-dev.txt
-pytest -q                         # musí projít všech 241 testů
+pytest -q                         # musí projít všech 250 testů
 ruff check jesusbot tests tools/export_v2.py bot.py
 ```
 
@@ -61,9 +63,11 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 1. ~~Fáze 1 – commit, nasazení, ověření v Discordu~~ ✅ 21. 12.
 2. ~~Úklid příkazů~~ ✅ `ca30d96` · ~~uvítací karta~~ ✅ `fdda26e` · ~~statistiky a novinky~~ ✅ `96e1f1e`.
 3. ~~Zbytek fází 2–5~~ ✅ napsané 22. 12. večer (stav nahoře).
-4. **Teď:** uživatel commitne (návrh zprávy v konverzaci) a nasadí `scripts/deploy.sh`.
-   - Na Pi jednorázově **Node.js 22**: `sudo bash scripts/install-node.sh` pod uživatelem se sudo
-     (`discordbot` sudo nemá), pak `sudo systemctl restart discordbot`. Bez toho YouTube časem nepůjde.
+4. **Teď:** uživatel commitne 3.0.2 (návrh zprávy v konverzaci) a nasadí `scripts/deploy.sh`.
+   - Po startu v logu: „Medal: sloučeno N záznamů“ (jen když v DB „… with Medal“ bylo), záloha
+     `jesusbot-…-pre-medal.db`. V 📣 Novinky přijde záznam `2026-12-22-medal`.
+   - ✅ **Node.js 22** na Pi je v `/opt/discordbot/nodejs` (bez sudo, `NODE_PREFIX`), bot ho bere
+     z `YTDLP_JS_RUNTIME` v `.env` (9.3).
    - Volitelně do unit souboru na Pi `RestartPreventExitStatus=2 3 4` (8.4).
 5. **Ověřit v Discordu** podle seznamů 11.1, 11.2, 10.3, 12.1, 12.2, 12.4 a 9.6.
 6. ✅ **Vydání:** v3 je v `main` (PR #1), tag `v3.0.0`. Zbývá v Developer Portalu doplnit URL
@@ -151,6 +155,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | Samooprava yt-dlp: stable → nightly, restart až nikdo neposlouchá (max. 2 h), po restartu zkušební video; jen balíček yt-dlp, nikdy kód bota | plán 9.1 |
 | 22. 12. | CI na Pythonu **3.11 a 3.13** (ne 3.9): nové yt-dlp na 3.9/3.10 nejde nainstalovat | `requires-python` zůstává 3.9 (kód je kompatibilní), závislosti chtějí 3.11 |
 | 22. 12. | `__version__ = "3.0.0"`, `RELEASE_DATE = "2026-12-22"` ještě před testem na Pi | uživatel: „dodělej vše“. Opravy po testu půjdou jako 3.0.1 |
+| 22. 12. | **Medal (3.0.2):** „X with Medal“ = hra X. Vlastní detekce Discordu má přednost, samotný „Medal“ není hra, „Medal of Honor“ zůstává. Staré „… with Medal“ v `game_hours` a `daily_games` se při startu jednou sloučí (záloha `pre-medal`), bez nové migrace, schéma v1 → jde vrátit 3.0.1 | Medal přepisuje stav hry, bot pak dával druhé požehnání a hodiny zvlášť |
 
 ---
 
@@ -160,6 +165,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
   - Raspbian GNU/Linux 12 (**Bookworm**), jádro `aarch64`, ale **32bit userland (armhf)**
     (`getconf LONG_BIT` = 32), 3,7 GB RAM, SD karta 29 GB (45 % plná);
   - **Python 3.11.2**, Node.js **18.20.4** (`/usr/bin/node`), FFmpeg 5.1.9, git 2.39.5;
+  - od 22. 12. i **Node.js 22** v `/opt/discordbot/nodejs`, bot ho bere z `YTDLP_JS_RUNTIME` v `.env`;
   - uživatel `discordbot` (domov `/opt/discordbot`), sudo bez hesla **jen** na
     `systemctl restart discordbot` a `journalctl -u discordbot*`. Cokoli dalšího se sudo chce heslo.
 - **Služba na Pi** (jiná než z `scripts/install.sh`!):
@@ -780,8 +786,11 @@ Kód se nasazuje `git push` z počítače (sekce 4.1). Bot si ho **nestahuje**.
   zkusí `node --version` a teprve pak vymění `/opt/nodejs`. Znovu spuštění = aktualizace.
 - Bot `/opt/nodejs/bin/node` najde sám (`find_js_runtime`). Potřebuje sudo → na Pi pod
   uživatelem se sudo, ne `discordbot`.
-- Ověřeno jen proti živému `SHASUMS256.txt` (názvy souborů pro armv7l/arm64/x64 sedí), na Pi
-  zatím nespuštěné. Záloha, kdyby Node 22 na armhf nešel: `sudo apt install quickjs`.
+- **Na Pi (22. 12.):** `uname -m` hlásí `aarch64`, ale systém je 32bit → skript rozhoduje podle
+  `getconf LONG_BIT` a bere `armv7l`. Sudo je potřeba jen tam, kam nejde zapisovat; na Pi běží
+  bez sudo jako `discordbot`: `NODE_PREFIX=/opt/discordbot/nodejs bash scripts/install-node.sh`
+  a do `.env` `YTDLP_JS_RUNTIME=/opt/discordbot/nodejs/bin/node` (tuhle složku bot sám nehledá).
+- Záloha, kdyby Node 22 na armhf přestal jít: `sudo apt install quickjs`.
 
 ### 9.4 `install.sh` ✅
 
@@ -984,7 +993,7 @@ s řádkem 🔜, `/freegames` jen s vybranými obchody.
 ## 13. Rizika a neověřené věci
 
 - **Na Pi nevyzkoušené** (napsané 22. 12. večer): minihry, `/squadup`, karta profilu, hry zdarma v2,
-  samooprava yt-dlp, boot guard, SIGTERM, `install-node.sh`. Ověřeno testy (241) a simulací
+  samooprava yt-dlp, boot guard, SIGTERM. Ověřeno testy (250) a simulací
   s falešným Discordem (klikání v minihrách, šibenici, partě, `/diag`), ne v opravdovém Discordu.
 - **Neověřené z dřívějška:** ranní a večerní zprávy (8.5), uvítací karta (11.1).
 - **Živá API her zdarma** ověřená na Pi 21. 12.; itch.io přes GamerPower ověřené 22. 12. z počítače.

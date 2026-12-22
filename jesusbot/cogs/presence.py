@@ -13,6 +13,8 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import random
+import re
+import sqlite3
 import time
 from typing import TYPE_CHECKING, Dict, Optional, Set, Tuple
 
@@ -41,11 +43,81 @@ STATUSES = [
 ]
 
 
+# Medal (nahrávání klipů) přepisuje stav na „Left 4 Dead 2 with Medal“ – bez úpravy by to byla
+# nová hra: druhé požehnání a hodiny zvlášť.
+MEDAL_SUFFIX = re.compile(r"\s+with\s+medal(?:\.tv)?\s*$", re.IGNORECASE)
+NOT_GAMES = {"medal", "medal.tv"}  # samotný nahrávač není hra
+
+
+def clean_game_name(name: str) -> Optional[str]:
+    """„Left 4 Dead 2 with Medal“ → „Left 4 Dead 2“. Samotný Medal → None."""
+    base = MEDAL_SUFFIX.sub("", name.strip()).strip()
+    if not base or base.casefold() in NOT_GAMES:
+        return None
+    return base[:200]
+
+
 def playing_activity(member: discord.Member) -> Optional[str]:
+    """Hra, kterou člen hraje. Vlastní detekce Discordu má přednost před stavem z Medalu."""
+    fallback: Optional[str] = None
     for a in member.activities:
-        if a.type == discord.ActivityType.playing and getattr(a, "name", None):
-            return str(a.name)[:200]
-    return None
+        if a.type != discord.ActivityType.playing or not getattr(a, "name", None):
+            continue
+        raw = str(a.name)
+        game = clean_game_name(raw)
+        if game is None:
+            continue
+        if not MEDAL_SUFFIX.search(raw):
+            return game
+        fallback = fallback or game
+    return fallback
+
+
+def same_game(a: Optional[str], b: Optional[str]) -> bool:
+    """„ROBLOX“ od Discordu a „Roblox“ od Medalu je stejná hra."""
+    return bool(a) and bool(b) and normalize(a) == normalize(b)
+
+
+def merge_medal_names(conn: sqlite3.Connection) -> int:
+    """Sloučí už zapsané „X with Medal“ do „X“ (hodiny i dnešní hraní). Vrátí počet sloučených řádků.
+
+    Když člen už má „X“ s jinou velikostí písmen (ROBLOX × Roblox), přičte se k tomu.
+    Volá se v transakci (Database.transaction).
+    """
+    rows = conn.execute("SELECT user_id, game, hours, last_played FROM game_hours").fetchall()
+    existing: Dict[Tuple[int, str], str] = {}
+    for r in rows:
+        if not MEDAL_SUFFIX.search(r["game"]):
+            existing.setdefault((r["user_id"], r["game"].casefold()), r["game"])
+    merged = 0
+    for r in rows:
+        target = clean_game_name(r["game"]) if MEDAL_SUFFIX.search(r["game"]) else None
+        if target is None:
+            continue
+        target = existing.setdefault((r["user_id"], target.casefold()), target)
+        conn.execute(
+            "INSERT INTO game_hours(user_id, game, hours, last_played) VALUES(?,?,?,?) "
+            "ON CONFLICT(user_id, game) DO UPDATE SET hours = hours + excluded.hours, "
+            "last_played = CASE WHEN excluded.last_played > COALESCE(last_played, '') "
+            "THEN excluded.last_played ELSE last_played END",
+            (r["user_id"], target, r["hours"], r["last_played"]),
+        )
+        conn.execute("DELETE FROM game_hours WHERE user_id = ? AND game = ?", (r["user_id"], r["game"]))
+        merged += 1
+    for r in conn.execute("SELECT guild_id, user_id, game, day FROM daily_games").fetchall():
+        target = clean_game_name(r["game"]) if MEDAL_SUFFIX.search(r["game"]) else None
+        if target is None:
+            continue
+        conn.execute(
+            "INSERT OR IGNORE INTO daily_games(guild_id, user_id, game, day) VALUES(?,?,?,?)",
+            (r["guild_id"], r["user_id"], target, r["day"]),
+        )
+        conn.execute(
+            "DELETE FROM daily_games WHERE guild_id = ? AND user_id = ? AND game = ? AND day = ?",
+            (r["guild_id"], r["user_id"], r["game"], r["day"]),
+        )
+        merged += 1
+    return merged
 
 
 def end_of_day_ts() -> float:
@@ -61,8 +133,26 @@ class Presence(commands.Cog):
         self._status_i = 0
 
     async def cog_load(self) -> None:
+        await self._merge_medal()
         self.track.start()
         self.rotate_status.start()
+
+    async def _merge_medal(self) -> None:
+        """Úklid po Medalu: jen když v databázi „… with Medal“ je, a se zálohou předem."""
+        db = self.bot.db
+        try:
+            found = await db.fetchval(
+                "SELECT 1 FROM game_hours WHERE game LIKE '% with medal%' "
+                "UNION ALL SELECT 1 FROM daily_games WHERE game LIKE '% with medal%' LIMIT 1"
+            )
+            if not found:
+                return
+            if db.backup_dir is not None:
+                await db.backup("pre-medal")
+            merged = await db.transaction(merge_medal_names)
+            log.info("Medal: sloučeno %d záznamů „… with Medal“ do názvů her", merged)
+        except Exception:
+            log.exception("Sloučení názvů her s Medalem selhalo – data zůstala beze změny")
 
     async def cog_unload(self) -> None:
         self.track.cancel()
@@ -74,7 +164,7 @@ class Presence(commands.Cog):
         if after.bot or after.guild is None:
             return
         game = playing_activity(after)
-        if not game or game == playing_activity(before):
+        if not game or same_game(game, playing_activity(before)):
             return
         try:
             await self._on_game_start(after, game)

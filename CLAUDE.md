@@ -13,8 +13,8 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
   repa na Pi (větev `live`). Pi ho nejdřív zkontroluje nad kopií dat, pak nasadí a restartuje bota
   (sekce 4.1 plánu). Commit sám nic nenasazuje, necommitnuté změny na Pi nedojdou. Bot si kód sám
   nestahuje. Nasazení = zásah do produkce, dělej ho jen když o to uživatel požádá.
-- Bot běží **jen** na Raspberry Pi, 24/7 (32bit armhf, nejspíš Bookworm / Python 3.11, Node 22 přes
-  `scripts/install-node.sh`). Na počítači se nespouští, tam jen testy. Kód musí jít na Pythonu 3.9+
+- Bot běží **jen** na Raspberry Pi, 24/7 (Bookworm, 32bit armhf na 64bit jádře, Python 3.11, Node 22
+  v `/opt/discordbot/nodejs` přes `YTDLP_JS_RUNTIME` v `.env`). Na počítači se nespouští, tam jen testy. Kód musí jít na Pythonu 3.9+
   (`from __future__ import annotations`, v příkazech `Optional[...]`, žádné `match`).
 - Data uživatelů se nesmí rozbít: `bot_data.json` z v2 se nikdy nepřepisuje, změny schématu jen
   novou migrací v `jesusbot/core/db.py`, před migrací záloha.

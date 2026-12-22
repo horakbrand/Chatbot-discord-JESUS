@@ -23,6 +23,15 @@ class Release:
 
 NEWS: List[Release] = [
     Release(
+        id="2026-12-22-medal",
+        title="Oprava pro hráče s Medalem 🎬",
+        changes=(
+            "Kdo nahrává klipy přes Medal, už nedostane požehnání ke hře dvakrát.",
+            "Hodiny z Medalu se přičtou ke správné hře, takže v profilu a žebříčcích už nebude "
+            "stejná hra dvakrát.",
+        ),
+    ),
+    Release(
         id="2026-12-22-hodiny",
         title="Odehrané hodiny pro všechny 🎮",
         changes=(

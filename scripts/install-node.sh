@@ -13,7 +13,12 @@ PREFIX="${NODE_PREFIX:-/opt/nodejs}"
 
 die() { echo "❌ $*" >&2; exit 1; }
 
-[ "$(id -u)" -eq 0 ] || die "Spusť přes sudo: sudo bash $0"
+# sudo jen když do cílové složky nejde zapisovat (/opt patří rootovi). Bez sudo jde jinam:
+#   NODE_PREFIX=/opt/discordbot/nodejs bash scripts/install-node.sh
+# a pak do .env: YTDLP_JS_RUNTIME=/opt/discordbot/nodejs/bin/node
+PARENT="$(dirname "$PREFIX")"
+[ -w "$PARENT" ] || [ "$(id -u)" -eq 0 ] \
+    || die "Do $PARENT nejde zapisovat – spusť přes sudo, nebo zvol jinou složku (NODE_PREFIX=…)"
 command -v curl >/dev/null || die "Chybí curl (sudo apt install curl)"
 command -v sha256sum >/dev/null || die "Chybí sha256sum (balíček coreutils)"
 
@@ -25,6 +30,11 @@ case "$(uname -m)" in
     armv6l)        ARCH="armv6l"; BASE="https://unofficial-builds.nodejs.org/download/release" ;;  # Pi Zero / 1
     *)             die "Nepodporovaná architektura $(uname -m) – zkus 'sudo apt install quickjs'" ;;
 esac
+# Raspberry Pi OS 32bit běží na Pi 3/4/5 s 64bit jádrem: uname -m hlásí aarch64, ale systém
+# (armhf) 64bit programy nespustí → rozhoduje bitová šířka systému, ne jádra.
+if [ "$ARCH" = "arm64" ] && [ "$(getconf LONG_BIT)" = "32" ]; then
+    ARCH="armv7l"
+fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -67,4 +77,7 @@ rm -rf "$PREFIX.old"
 chmod -R a+rX "$PREFIX"
 
 echo "✅ Node.js $("$PREFIX/bin/node" --version) v $PREFIX (${CURRENT:-dřív žádný})"
+if [ "$PREFIX" != "/opt/nodejs" ]; then
+    echo "   Bot tuhle složku sám nehledá – do .env přidej: YTDLP_JS_RUNTIME=$PREFIX/bin/node"
+fi
 echo "   Restartuj bota (sudo systemctl restart discordbot) a v /diag zkontroluj „JS runtime: node 22…“."
