@@ -1,0 +1,2217 @@
+{
+ "levels": {
+  "1": "🟢 Lehká",
+  "2": "🟡 Střední",
+  "3": "🔴 Těžká"
+ },
+ "questions": [
+  {
+   "q": "Kdo postavil archu?",
+   "a": "Noe",
+   "wrong": [
+    "Mojžíš",
+    "Abraham",
+    "David"
+   ],
+   "ref": "Gn 6:14",
+   "explain": "Bůh přikázal Noemu postavit archu z goferového dřeva.",
+   "level": 1
+  },
+  {
+   "q": "Kolik apoštolů si Ježíš vyvolil?",
+   "a": "12",
+   "wrong": [
+    "7",
+    "10",
+    "40"
+   ],
+   "ref": "Mk 3:14",
+   "explain": "Ježíš ustanovil Dvanáct, aby byli s ním a aby je posílal kázat.",
+   "level": 1
+  },
+  {
+   "q": "Ve kterém městě se narodil Ježíš?",
+   "a": "V Betlémě",
+   "wrong": [
+    "V Nazaretě",
+    "V Jeruzalémě",
+    "V Kafarnaum"
+   ],
+   "ref": "Mt 2:1",
+   "explain": "Ježíš se narodil v judském Betlémě za dnů krále Heroda.",
+   "level": 1
+  },
+  {
+   "q": "Kdo zradil Ježíše?",
+   "a": "Jidáš Iškariotský",
+   "wrong": [
+    "Petr",
+    "Tomáš",
+    "Jan"
+   ],
+   "ref": "Mt 26:14-16",
+   "explain": "Jidáš šel k velekněžím a domluvil se s nimi, že jim Ježíše vydá.",
+   "level": 1
+  },
+  {
+   "q": "Kolik dní a nocí pršelo při potopě?",
+   "a": "40",
+   "wrong": [
+    "7",
+    "12",
+    "100"
+   ],
+   "ref": "Gn 7:12",
+   "explain": "Na zemi padal liják čtyřicet dní a čtyřicet nocí.",
+   "level": 1
+  },
+  {
+   "q": "Kdo porazil obra Goliáše?",
+   "a": "David",
+   "wrong": [
+    "Saul",
+    "Samson",
+    "Jonatan"
+   ],
+   "ref": "1 S 17:49-50",
+   "explain": "Mladý pastýř David porazil Goliáše prakem a kamenem.",
+   "level": 1
+  },
+  {
+   "q": "Čím David porazil Goliáše?",
+   "a": "Prakem a kamenem",
+   "wrong": [
+    "Mečem",
+    "Kopím",
+    "Lukem a šípem"
+   ],
+   "ref": "1 S 17:49",
+   "explain": "David vložil kámen do praku a zasáhl Goliáše do čela.",
+   "level": 1
+  },
+  {
+   "q": "Koho spolkla velká ryba?",
+   "a": "Jonáše",
+   "wrong": [
+    "Eliáše",
+    "Petra",
+    "Daniela"
+   ],
+   "ref": "Jon 2:1",
+   "explain": "Jonáš byl v břiše ryby tři dny a tři noci.",
+   "level": 1
+  },
+  {
+   "q": "Kdo vyvedl Izraelity z Egypta?",
+   "a": "Mojžíš",
+   "wrong": [
+    "Jozue",
+    "Abraham",
+    "Josef"
+   ],
+   "ref": "Ex 3:10",
+   "explain": "Bůh poslal Mojžíše k faraonovi, aby vyvedl jeho lid z Egypta.",
+   "level": 1
+  },
+  {
+   "q": "Jak se jmenovala první žena?",
+   "a": "Eva",
+   "wrong": [
+    "Sára",
+    "Marie",
+    "Ráchel"
+   ],
+   "ref": "Gn 3:20",
+   "explain": "Adam dal své ženě jméno Eva, protože se stala matkou všech živých.",
+   "level": 1
+  },
+  {
+   "q": "Který učedník třikrát zapřel Ježíše?",
+   "a": "Petr",
+   "wrong": [
+    "Jan",
+    "Jidáš",
+    "Ondřej"
+   ],
+   "ref": "Mt 26:69-75",
+   "explain": "Petr Ježíše zapřel třikrát, než kohout zakokrhal.",
+   "level": 1
+  },
+  {
+   "q": "Na které hoře dostal Mojžíš desatero?",
+   "a": "Na Sinaji",
+   "wrong": [
+    "Na Olivové hoře",
+    "Na Karmelu",
+    "Na Siónu"
+   ],
+   "ref": "Ex 19:20",
+   "explain": "Hospodin sestoupil na horu Sinaj a povolal Mojžíše na její vrchol.",
+   "level": 1
+  },
+  {
+   "q": "Na čem bylo desatero napsáno?",
+   "a": "Na kamenných deskách",
+   "wrong": [
+    "Na svitku",
+    "Na hliněné tabulce",
+    "Na kůži"
+   ],
+   "ref": "Ex 31:18",
+   "explain": "Bůh dal Mojžíšovi dvě kamenné desky popsané Božím prstem.",
+   "level": 1
+  },
+  {
+   "q": "Jaký byl Ježíšův první zázrak podle Janova evangelia?",
+   "a": "Proměnil vodu ve víno",
+   "wrong": [
+    "Nasytil zástupy",
+    "Chodil po vodě",
+    "Uzdravil slepého"
+   ],
+   "ref": "J 2:1-11",
+   "explain": "Na svatbě v Káně Galilejské proměnil vodu ve víno.",
+   "level": 1
+  },
+  {
+   "q": "Kterého dne Bůh odpočinul od stvoření?",
+   "a": "Sedmého",
+   "wrong": [
+    "Šestého",
+    "Prvního",
+    "Osmého"
+   ],
+   "ref": "Gn 2:2",
+   "explain": "Sedmého dne Bůh dokončil své dílo a odpočinul.",
+   "level": 1
+  },
+  {
+   "q": "V které řece byl Ježíš pokřtěn?",
+   "a": "V Jordánu",
+   "wrong": [
+    "V Nilu",
+    "V Eufratu",
+    "V Tigridu"
+   ],
+   "ref": "Mk 1:9",
+   "explain": "Ježíš přišel z Nazareta a dal se od Jana pokřtít v Jordánu.",
+   "level": 1
+  },
+  {
+   "q": "Kdo pokřtil Ježíše?",
+   "a": "Jan Křtitel",
+   "wrong": [
+    "Petr",
+    "Jan Evangelista",
+    "Ondřej"
+   ],
+   "ref": "Mt 3:13",
+   "explain": "Ježíš přišel z Galileje k Janovi k Jordánu, aby se dal pokřtít.",
+   "level": 1
+  },
+  {
+   "q": "Kolik knih má Nový zákon?",
+   "a": "27",
+   "wrong": [
+    "39",
+    "24",
+    "33"
+   ],
+   "ref": "Kánon NZ",
+   "explain": "Nový zákon tvoří 4 evangelia, Skutky, 21 listů a Zjevení.",
+   "level": 1
+  },
+  {
+   "q": "Jak se jmenuje poslední kniha Bible?",
+   "a": "Zjevení Janovo",
+   "wrong": [
+    "Skutky apoštolů",
+    "Malachiáš",
+    "List Židům"
+   ],
+   "ref": "Zj 1:1",
+   "explain": "Bible končí Zjevením, které Jan sepsal na ostrově Patmos.",
+   "level": 1
+  },
+  {
+   "q": "Co Bůh stvořil první den?",
+   "a": "Světlo",
+   "wrong": [
+    "Zvířata",
+    "Člověka",
+    "Rostliny"
+   ],
+   "ref": "Gn 1:3",
+   "explain": "Bůh řekl: „Buď světlo!“ A bylo světlo.",
+   "level": 1
+  },
+  {
+   "q": "Kdo byl hozen do jámy lvové?",
+   "a": "Daniel",
+   "wrong": [
+    "Jonáš",
+    "Josef",
+    "Jeremjáš"
+   ],
+   "ref": "Da 6:17",
+   "explain": "Bůh poslal anděla, který lvům zavřel tlamy.",
+   "level": 1
+  },
+  {
+   "q": "Kolik ran dopadlo na Egypt?",
+   "a": "10",
+   "wrong": [
+    "7",
+    "12",
+    "3"
+   ],
+   "ref": "Ex 7–12",
+   "explain": "Deset ran končí smrtí prvorozených a Hodem beránka.",
+   "level": 1
+  },
+  {
+   "q": "Ze kterého stromu nesměli Adam a Eva jíst?",
+   "a": "Ze stromu poznání dobrého a zlého",
+   "wrong": [
+    "Ze stromu života",
+    "Z fíkovníku",
+    "Z olivovníku"
+   ],
+   "ref": "Gn 2:17",
+   "explain": "Bůh varoval, že v den, kdy z něho pojedí, propadnou smrti.",
+   "level": 1
+  },
+  {
+   "q": "Jak se jmenovala Ježíšova matka?",
+   "a": "Marie",
+   "wrong": [
+    "Alžběta",
+    "Marta",
+    "Anna"
+   ],
+   "ref": "Mt 1:18",
+   "explain": "Marie byla zasnoubena Josefovi.",
+   "level": 1
+  },
+  {
+   "q": "Jaké řemeslo měl Ježíšův pěstoun Josef?",
+   "a": "Tesař",
+   "wrong": [
+    "Rybář",
+    "Kovář",
+    "Pastýř"
+   ],
+   "ref": "Mt 13:55",
+   "explain": "Lidé se divili: „Což to není syn tesařův?“",
+   "level": 1
+  },
+  {
+   "q": "Kdo měl obrovskou sílu ve vlasech?",
+   "a": "Samson",
+   "wrong": [
+    "David",
+    "Goliáš",
+    "Gedeon"
+   ],
+   "ref": "Sd 16:17",
+   "explain": "Samson byl nazírem – břitva nesměla přijít na jeho hlavu.",
+   "level": 1
+  },
+  {
+   "q": "Kdo nechal Samsona ostříhat?",
+   "a": "Delila",
+   "wrong": [
+    "Jezábel",
+    "Rachab",
+    "Debora"
+   ],
+   "ref": "Sd 16:19",
+   "explain": "Delila ho uspala na svých kolenou a zavolala muže, aby mu oholil vlasy.",
+   "level": 1
+  },
+  {
+   "q": "Kterou modlitbu naučil Ježíš své učedníky?",
+   "a": "Otčenáš",
+   "wrong": [
+    "Zdrávas Maria",
+    "Věřím v Boha",
+    "Anděl Páně"
+   ],
+   "ref": "Mt 6:9-13",
+   "explain": "„Otče náš, jenž jsi v nebesích…“",
+   "level": 1
+  },
+  {
+   "q": "Na čem Ježíš vjel do Jeruzaléma?",
+   "a": "Na oslátku",
+   "wrong": [
+    "Na koni",
+    "Na velbloudu",
+    "Na voze"
+   ],
+   "ref": "J 12:14",
+   "explain": "Tak se naplnilo proroctví Zachariáše o králi na oslátku.",
+   "level": 1
+  },
+  {
+   "q": "Kolik mužů Ježíš nasytil pěti chleby a dvěma rybami?",
+   "a": "Asi 5 000",
+   "wrong": [
+    "Asi 500",
+    "Asi 50",
+    "Asi 12 000"
+   ],
+   "ref": "Mt 14:21",
+   "explain": "Jedlo asi pět tisíc mužů, nepočítaje ženy a děti.",
+   "level": 1
+  },
+  {
+   "q": "Kdo zabil svého bratra Ábela?",
+   "a": "Kain",
+   "wrong": [
+    "Set",
+    "Lámech",
+    "Ezau"
+   ],
+   "ref": "Gn 4:8",
+   "explain": "Kain povstal proti svému bratru Ábelovi a zabil ho.",
+   "level": 1
+  },
+  {
+   "q": "Kterého dne Ježíš vstal z mrtvých?",
+   "a": "Třetího dne",
+   "wrong": [
+    "Prvního dne",
+    "Sedmého dne",
+    "Čtyřicátého dne"
+   ],
+   "ref": "1 K 15:4",
+   "explain": "Byl pohřben a třetího dne vzkříšen podle Písem.",
+   "level": 1
+  },
+  {
+   "q": "Který učedník nevěřil, dokud neuviděl Ježíšovy rány?",
+   "a": "Tomáš",
+   "wrong": [
+    "Filip",
+    "Bartoloměj",
+    "Matouš"
+   ],
+   "ref": "J 20:24-29",
+   "explain": "Ježíš mu řekl: „Blahoslavení, kteří neviděli, a uvěřili.“",
+   "level": 1
+  },
+  {
+   "q": "Které je podle Ježíše největší přikázání?",
+   "a": "Milovat Boha celým srdcem",
+   "wrong": [
+    "Nezabiješ",
+    "Svěť den sváteční",
+    "Nepokradeš"
+   ],
+   "ref": "Mt 22:37-38",
+   "explain": "Druhé je mu podobné: milovat bližního jako sebe.",
+   "level": 1
+  },
+  {
+   "q": "Který izraelský král proslul moudrostí?",
+   "a": "Šalomoun",
+   "wrong": [
+    "Saul",
+    "Achab",
+    "Ezechiáš"
+   ],
+   "ref": "1 Kr 3:12",
+   "explain": "Bůh mu dal srdce moudré a rozumné, jaké nikdo před ním neměl.",
+   "level": 1
+  },
+  {
+   "q": "Kterého ptáka vyslal Noe, že se vrátil s olivovou ratolestí?",
+   "a": "Holubici",
+   "wrong": [
+    "Havrana",
+    "Orla",
+    "Vlaštovku"
+   ],
+   "ref": "Gn 8:11",
+   "explain": "Holubice přinesla čerstvý olivový lístek – vody opadly.",
+   "level": 1
+  },
+  {
+   "q": "Co zaslíbil Bůh znamením duhy?",
+   "a": "Že už nezničí zemi potopou",
+   "wrong": [
+    "Že Noe bude žít navěky",
+    "Že bude stále pršet",
+    "Že dá Noemu zemi"
+   ],
+   "ref": "Gn 9:11-13",
+   "explain": "Duha je znamením smlouvy mezi Bohem a zemí.",
+   "level": 1
+  },
+  {
+   "q": "Kolik dní se Ježíš postil na poušti?",
+   "a": "40",
+   "wrong": [
+    "7",
+    "3",
+    "12"
+   ],
+   "ref": "Mt 4:2",
+   "explain": "Po čtyřiceti dnech a nocích půstu přišel pokušitel.",
+   "level": 1
+  },
+  {
+   "q": "Kdo napsal většinu listů Nového zákona?",
+   "a": "Apoštol Pavel",
+   "wrong": [
+    "Petr",
+    "Jan",
+    "Jakub"
+   ],
+   "ref": "Ř 1:1",
+   "explain": "Pavlovi se tradičně připisuje 13 listů.",
+   "level": 1
+  },
+  {
+   "q": "Kde se Saul (Pavel) setkal se vzkříšeným Ježíšem?",
+   "a": "Na cestě do Damašku",
+   "wrong": [
+    "V Jeruzalémě",
+    "V Římě",
+    "V Antiochii"
+   ],
+   "ref": "Sk 9:3",
+   "explain": "Obklopilo ho světlo z nebe a uslyšel Ježíšův hlas.",
+   "level": 1
+  },
+  {
+   "q": "Jaké dary přinesli mudrci Ježíšovi?",
+   "a": "Zlato, kadidlo a myrhu",
+   "wrong": [
+    "Chléb, víno a olej",
+    "Stříbro, perly a hedvábí",
+    "Ovce, kozy a holubice"
+   ],
+   "ref": "Mt 2:11",
+   "explain": "Bible neuvádí, kolik mudrců bylo – jen to, že dary byly tři.",
+   "level": 1
+  },
+  {
+   "q": "Kdo pomohl zbitému muži v Ježíšově podobenství?",
+   "a": "Samařan",
+   "wrong": [
+    "Kněz",
+    "Levita",
+    "Farizeus"
+   ],
+   "ref": "L 10:33",
+   "explain": "Kněz i levita šli kolem, ale Samařan se nad ním slitoval.",
+   "level": 1
+  },
+  {
+   "q": "Koho Ježíš vzkřísil čtyři dny po smrti?",
+   "a": "Lazara",
+   "wrong": [
+    "Jairovu dceru",
+    "Zachea",
+    "Nikodéma"
+   ],
+   "ref": "J 11:39-44",
+   "explain": "„Lazare, pojď ven!“ A mrtvý vyšel.",
+   "level": 1
+  },
+  {
+   "q": "Kde byl Ježíš ukřižován?",
+   "a": "Na Golgotě",
+   "wrong": [
+    "Na Olivové hoře",
+    "Na hoře Tábor",
+    "V Getsemanech"
+   ],
+   "ref": "J 19:17",
+   "explain": "Golgota znamená Místo lebky.",
+   "level": 1
+  },
+  {
+   "q": "Kdo byl římský místodržitel, který vydal Ježíše na smrt?",
+   "a": "Pontský Pilát",
+   "wrong": [
+    "Herodes",
+    "Kaifáš",
+    "Augustus"
+   ],
+   "ref": "Mt 27:26",
+   "explain": "Pilát propustil Barabáše a Ježíše vydal k ukřižování.",
+   "level": 1
+  },
+  {
+   "q": "Koho dal Pilát propustit místo Ježíše?",
+   "a": "Barabáše",
+   "wrong": [
+    "Šimona",
+    "Jidáše",
+    "Lazara"
+   ],
+   "ref": "Mt 27:26",
+   "explain": "Zástup si vyžádal Barabáše.",
+   "level": 1
+  },
+  {
+   "q": "Jakým řemeslem se živil Petr, než šel za Ježíšem?",
+   "a": "Byl rybář",
+   "wrong": [
+    "Byl celník",
+    "Byl tesař",
+    "Byl voják"
+   ],
+   "ref": "Mt 4:18",
+   "explain": "Ježíš uviděl Šimona a Ondřeje, jak hází síť do moře.",
+   "level": 1
+  },
+  {
+   "q": "Čím byl Matouš, než ho Ježíš povolal?",
+   "a": "Celníkem",
+   "wrong": [
+    "Rybářem",
+    "Lékařem",
+    "Knězem"
+   ],
+   "ref": "Mt 9:9",
+   "explain": "Ježíš ho uviděl sedět v celnici a řekl mu: „Následuj mne!“",
+   "level": 1
+  },
+  {
+   "q": "Kdo vylezl na strom, aby viděl Ježíše?",
+   "a": "Zacheus",
+   "wrong": [
+    "Nikodém",
+    "Bartimaios",
+    "Lazar"
+   ],
+   "ref": "L 19:2-4",
+   "explain": "Zacheus byl malé postavy, a tak vylezl na moruši.",
+   "level": 1
+  },
+  {
+   "q": "O kterém svátku sestoupil Duch svatý na apoštoly?",
+   "a": "O Letnicích",
+   "wrong": [
+    "O Velikonocích",
+    "O Vánocích",
+    "O svátku stánků"
+   ],
+   "ref": "Sk 2:1-4",
+   "explain": "Padesátý den po Velikonocích – proto Letnice.",
+   "level": 1
+  },
+  {
+   "q": "Kde se Ježíš modlil v noci před zatčením?",
+   "a": "V Getsemanech",
+   "wrong": [
+    "V chrámu",
+    "Na Golgotě",
+    "V Betanii"
+   ],
+   "ref": "Mt 26:36",
+   "explain": "„Otče, je-li možné, ať mne mine tento kalich.“",
+   "level": 1
+  },
+  {
+   "q": "Za kolik stříbrných Jidáš zradil Ježíše?",
+   "a": "Za 30",
+   "wrong": [
+    "Za 10",
+    "Za 40",
+    "Za 100"
+   ],
+   "ref": "Mt 26:15",
+   "explain": "Velekněží mu vyplatili třicet stříbrných.",
+   "level": 1
+  },
+  {
+   "q": "Který učedník šel s Ježíšem po vodě?",
+   "a": "Petr",
+   "wrong": [
+    "Jan",
+    "Jakub",
+    "Ondřej"
+   ],
+   "ref": "Mt 14:29",
+   "explain": "Když se ulekl větru, začal tonout a Ježíš ho zachytil.",
+   "level": 1
+  },
+  {
+   "q": "Co udělal Ježíš, když učedníci v bouři na lodi panikařili?",
+   "a": "Utišil vítr a moře",
+   "wrong": [
+    "Poslal je na břeh",
+    "Spal dál",
+    "Přivolal jinou loď"
+   ],
+   "ref": "Mk 4:39",
+   "explain": "„Zmlkni, utiš se!“ A nastalo veliké ticho.",
+   "level": 1
+  },
+  {
+   "q": "Kde je verš „Tak Bůh miloval svět, že dal svého jediného Syna“?",
+   "a": "Jan 3:16",
+   "wrong": [
+    "Matouš 5:3",
+    "Římanům 8:28",
+    "Žalm 23:1"
+   ],
+   "ref": "J 3:16",
+   "explain": "Jeden z nejznámějších veršů Bible.",
+   "level": 1
+  },
+  {
+   "q": "Jak začíná Žalm 23?",
+   "a": "Hospodin je můj pastýř",
+   "wrong": [
+    "Na počátku bylo Slovo",
+    "Blahoslavení chudí duchem",
+    "Otče náš"
+   ],
+   "ref": "Ž 23:1",
+   "explain": "„…nebudu mít nedostatek.“",
+   "level": 1
+  },
+  {
+   "q": "Co je podle 1. listu Korintským největší z víry, naděje a lásky?",
+   "a": "Láska",
+   "wrong": [
+    "Víra",
+    "Naděje",
+    "Všechny tři stejně"
+   ],
+   "ref": "1 K 13:13",
+   "explain": "„Největší z nich je láska.“",
+   "level": 1
+  },
+  {
+   "q": "Kdo o sobě řekl: „Já jsem cesta, pravda i život“?",
+   "a": "Ježíš",
+   "wrong": [
+    "Mojžíš",
+    "Pavel",
+    "Jan Křtitel"
+   ],
+   "ref": "J 14:6",
+   "explain": "„Nikdo nepřichází k Otci než skrze mne.“",
+   "level": 1
+  },
+  {
+   "q": "Kdo přinesl křesťanství na Velkou Moravu roku 863?",
+   "a": "Cyril a Metoděj",
+   "wrong": [
+    "Svatý Václav",
+    "Svatý Vojtěch",
+    "Jan Hus"
+   ],
+   "ref": "Dějiny",
+   "explain": "Soluňští bratři přišli na pozvání knížete Rostislava.",
+   "level": 1
+  },
+  {
+   "q": "Kdy slavíme svátek svatého Václava?",
+   "a": "28. září",
+   "wrong": [
+    "6. července",
+    "5. července",
+    "28. října"
+   ],
+   "ref": "Kalendář",
+   "explain": "Den české státnosti – výročí Václavovy smrti.",
+   "level": 1
+  },
+  {
+   "q": "Kolik evangelií je v Novém zákoně?",
+   "a": "4",
+   "wrong": [
+    "3",
+    "5",
+    "12"
+   ],
+   "ref": "Kánon NZ",
+   "explain": "Matouš, Marek, Lukáš a Jan.",
+   "level": 1
+  },
+  {
+   "q": "Kdo byl prvním člověkem?",
+   "a": "Adam",
+   "wrong": [
+    "Noe",
+    "Abraham",
+    "Set"
+   ],
+   "ref": "Gn 2:7",
+   "explain": "Bůh vytvořil člověka z prachu země a vdechl mu dech života.",
+   "level": 1
+  },
+  {
+   "q": "Kdo prodal své prvorozenství za misku čočovice?",
+   "a": "Ezau",
+   "wrong": [
+    "Jákob",
+    "Izmael",
+    "Rúben"
+   ],
+   "ref": "Gn 25:33-34",
+   "explain": "Ezau tak pohrdl svým prvorozenstvím.",
+   "level": 2
+  },
+  {
+   "q": "Jaké nové jméno dostal Jákob?",
+   "a": "Izrael",
+   "wrong": [
+    "Abraham",
+    "Juda",
+    "Benjamín"
+   ],
+   "ref": "Gn 32:29",
+   "explain": "Po zápasu u potoka Jabok: „Zápasil jsi s Bohem i s lidmi a obstál jsi.“",
+   "level": 2
+  },
+  {
+   "q": "Kolik synů měl Jákob?",
+   "a": "12",
+   "wrong": [
+    "7",
+    "10",
+    "13"
+   ],
+   "ref": "Gn 35:22-26",
+   "explain": "Z nich vzešlo dvanáct kmenů Izraele.",
+   "level": 2
+  },
+  {
+   "q": "Kolik bratrů měl Josef, syn Jákobův?",
+   "a": "11",
+   "wrong": [
+    "12",
+    "10",
+    "7"
+   ],
+   "ref": "Gn 35:22-26",
+   "explain": "Jákob měl dvanáct synů – Josef a jedenáct dalších.",
+   "level": 2
+  },
+  {
+   "q": "Co dostal Josef od otce a bratři mu to záviděli?",
+   "a": "Pestře zdobenou suknici",
+   "wrong": [
+    "Zlatý prsten",
+    "Meč",
+    "Stádo ovcí"
+   ],
+   "ref": "Gn 37:3",
+   "explain": "Izrael miloval Josefa nade všechny syny.",
+   "level": 2
+  },
+  {
+   "q": "Kdo vyložil faraonovy sny o krávách a klasech?",
+   "a": "Josef",
+   "wrong": [
+    "Daniel",
+    "Mojžíš",
+    "Jákob"
+   ],
+   "ref": "Gn 41:25",
+   "explain": "Sny ohlašovaly sedm let hojnosti a sedm let hladu.",
+   "level": 2
+  },
+  {
+   "q": "Kolik let hladu předpověděl faraonův sen?",
+   "a": "7",
+   "wrong": [
+    "3",
+    "10",
+    "40"
+   ],
+   "ref": "Gn 41:27",
+   "explain": "Sedm hubených krav znamenalo sedm let hladu.",
+   "level": 2
+  },
+  {
+   "q": "Kdo našel malého Mojžíše v koši na Nilu?",
+   "a": "Faraonova dcera",
+   "wrong": [
+    "Mojžíšova sestra",
+    "Faraonova žena",
+    "Egyptská kněžka"
+   ],
+   "ref": "Ex 2:5",
+   "explain": "Vzala si ho za syna a dala mu jméno Mojžíš.",
+   "level": 2
+  },
+  {
+   "q": "Jak se jmenoval Mojžíšův bratr?",
+   "a": "Áron",
+   "wrong": [
+    "Jozue",
+    "Kálef",
+    "Chur"
+   ],
+   "ref": "Ex 4:14",
+   "explain": "Áron měl mluvit k lidu místo Mojžíše.",
+   "level": 2
+  },
+  {
+   "q": "Kdo udělal zlaté tele?",
+   "a": "Áron",
+   "wrong": [
+    "Mojžíš",
+    "Jozue",
+    "Faraon"
+   ],
+   "ref": "Ex 32:4",
+   "explain": "Lid čekal na Mojžíše příliš dlouho a chtěl boha, kterého uvidí.",
+   "level": 2
+  },
+  {
+   "q": "Jak se jmenoval chléb, který Izraelité jedli na poušti?",
+   "a": "Mana",
+   "wrong": [
+    "Maces",
+    "Křepelky",
+    "Šabat"
+   ],
+   "ref": "Ex 16:31",
+   "explain": "Byla jako koriandrové semeno a chutnala jako medový koláč.",
+   "level": 2
+  },
+  {
+   "q": "Jak se Bůh představil Mojžíšovi u hořícího keře?",
+   "a": "„Jsem, který jsem“",
+   "wrong": [
+    "„Jsem Pán zástupů“",
+    "„Jsem tvůj otec“",
+    "„Jsem Alfa i Omega“"
+   ],
+   "ref": "Ex 3:14",
+   "explain": "Toto jméno vyjadřuje Boží věrnou přítomnost.",
+   "level": 2
+  },
+  {
+   "q": "Kolik let putovali Izraelité pouští?",
+   "a": "40",
+   "wrong": [
+    "7",
+    "12",
+    "70"
+   ],
+   "ref": "Nu 14:33",
+   "explain": "Za trest za nedůvěru po návratu zvědů.",
+   "level": 2
+  },
+  {
+   "q": "Které zvíře promluvilo k Bileámovi?",
+   "a": "Oslice",
+   "wrong": [
+    "Had",
+    "Kůň",
+    "Velbloud"
+   ],
+   "ref": "Nu 22:28",
+   "explain": "Hospodin otevřel oslici ústa, když ji Bileám bil.",
+   "level": 2
+  },
+  {
+   "q": "Kdo vedl Izraelity do zaslíbené země po Mojžíšově smrti?",
+   "a": "Jozue",
+   "wrong": [
+    "Áron",
+    "Kálef",
+    "Gedeon"
+   ],
+   "ref": "Joz 1:2",
+   "explain": "„Vstaň, přejdi tento Jordán.“",
+   "level": 2
+  },
+  {
+   "q": "Hradby kterého města padly po troubení Izraelitů?",
+   "a": "Jericha",
+   "wrong": [
+    "Jeruzaléma",
+    "Babylonu",
+    "Ninive"
+   ],
+   "ref": "Joz 6:20",
+   "explain": "Sedmého dne obcházeli město sedmkrát a hradby se zřítily.",
+   "level": 2
+  },
+  {
+   "q": "Ve kterém městě ukryla Rachab izraelské zvědy?",
+   "a": "V Jerichu",
+   "wrong": [
+    "V Ai",
+    "V Hebronu",
+    "V Gibeónu"
+   ],
+   "ref": "Joz 2:1-6",
+   "explain": "Schovala je na střeše pod lněnými stvoly.",
+   "level": 2
+  },
+  {
+   "q": "Kolik mužů si nakonec vybral Gedeon do boje proti Midjánským?",
+   "a": "300",
+   "wrong": [
+    "3 000",
+    "30",
+    "12 000"
+   ],
+   "ref": "Sd 7:7",
+   "explain": "Bůh chtěl ukázat, že vítězství nepochází z lidské síly.",
+   "level": 2
+  },
+  {
+   "q": "Které zvíře zabil Samson holýma rukama?",
+   "a": "Lva",
+   "wrong": [
+    "Medvěda",
+    "Vlka",
+    "Býka"
+   ],
+   "ref": "Sd 14:6",
+   "explain": "Sestoupil na něho Duch Hospodinův a roztrhl lva jako kůzle.",
+   "level": 2
+  },
+  {
+   "q": "Čím Samson pobil tisíc Pelištejců?",
+   "a": "Oslí čelistí",
+   "wrong": [
+    "Mečem",
+    "Kyjem",
+    "Kamenem"
+   ],
+   "ref": "Sd 15:15",
+   "explain": "Našel čerstvou oslí čelist a pobil jí tisíc mužů.",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl prvním izraelským králem?",
+   "a": "Saul",
+   "wrong": [
+    "David",
+    "Šalomoun",
+    "Samuel"
+   ],
+   "ref": "1 S 10:1",
+   "explain": "Samuel pomazal Saula olejem za vévodu nad Izraelem.",
+   "level": 2
+  },
+  {
+   "q": "Který prorok pomazal Davida za krále?",
+   "a": "Samuel",
+   "wrong": [
+    "Nátan",
+    "Eliáš",
+    "Izajáš"
+   ],
+   "ref": "1 S 16:13",
+   "explain": "Od toho dne na Davida sestupoval Duch Hospodinův.",
+   "level": 2
+  },
+  {
+   "q": "Jak se jmenoval Davidův otec?",
+   "a": "Jišaj",
+   "wrong": [
+    "Bóaz",
+    "Obéd",
+    "Saul"
+   ],
+   "ref": "1 S 16:1",
+   "explain": "Bůh poslal Samuela k Jišajovi do Betléma.",
+   "level": 2
+  },
+  {
+   "q": "Který prorok pokáral Davida kvůli Batšebě?",
+   "a": "Nátan",
+   "wrong": [
+    "Samuel",
+    "Gád",
+    "Eliáš"
+   ],
+   "ref": "2 S 12:1-7",
+   "explain": "Nátan mu vyprávěl podobenství o ovečce a řekl: „Ty jsi ten muž!“",
+   "level": 2
+  },
+  {
+   "q": "Na kolik království se rozdělil Izrael po Šalomounově smrti?",
+   "a": "Na dvě",
+   "wrong": [
+    "Na tři",
+    "Na dvanáct",
+    "Nerozdělil se"
+   ],
+   "ref": "1 Kr 12",
+   "explain": "Severní Izrael a jižní Juda.",
+   "level": 2
+  },
+  {
+   "q": "Kdo navštívil Šalomouna, aby vyzkoušela jeho moudrost?",
+   "a": "Královna ze Sáby",
+   "wrong": [
+    "Ester",
+    "Jezábel",
+    "Faraonova dcera"
+   ],
+   "ref": "1 Kr 10:1",
+   "explain": "Uslyšela o Šalomounově pověsti a přišla s hádankami.",
+   "level": 2
+  },
+  {
+   "q": "Kdo porazil Baalovy proroky na hoře Karmel?",
+   "a": "Eliáš",
+   "wrong": [
+    "Elíša",
+    "Mojžíš",
+    "Jonáš"
+   ],
+   "ref": "1 Kr 18:36-39",
+   "explain": "Oheň Hospodinův strávil oběť i vodu v příkopu.",
+   "level": 2
+  },
+  {
+   "q": "Kdo nosil Eliášovi jídlo v době sucha?",
+   "a": "Krkavci",
+   "wrong": [
+    "Andělé",
+    "Holubice",
+    "Vdova ze Sarepty"
+   ],
+   "ref": "1 Kr 17:6",
+   "explain": "Ráno i večer mu nosili chléb a maso.",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl vzat do nebe v ohnivém voze?",
+   "a": "Eliáš",
+   "wrong": [
+    "Henoch",
+    "Mojžíš",
+    "Elíša"
+   ],
+   "ref": "2 Kr 2:11",
+   "explain": "Eliáš vystoupil ve vichru do nebe.",
+   "level": 2
+  },
+  {
+   "q": "Kdo se stal perskou královnou a zachránil svůj lid?",
+   "a": "Ester",
+   "wrong": [
+    "Rút",
+    "Debora",
+    "Abigail"
+   ],
+   "ref": "Est 4:14-16",
+   "explain": "„Kdo ví, zda jsi nepřišla do království právě pro takovou chvíli?“",
+   "level": 2
+  },
+  {
+   "q": "Jak se jmenovala tchyně Rút?",
+   "a": "Noemi",
+   "wrong": [
+    "Orpa",
+    "Sára",
+    "Lea"
+   ],
+   "ref": "Rt 1:3-4",
+   "explain": "Rút zůstala s Noemi i po smrti svého muže.",
+   "level": 2
+  },
+  {
+   "q": "Koho si Rút vzala za druhého manžela?",
+   "a": "Bóaze",
+   "wrong": [
+    "Obéda",
+    "Jišaje",
+    "Elimelecha"
+   ],
+   "ref": "Rt 4:13",
+   "explain": "Bóaz byl příbuzný, který ji vykoupil.",
+   "level": 2
+  },
+  {
+   "q": "Kdo řekl: „Kam ty půjdeš, půjdu i já“?",
+   "a": "Rút",
+   "wrong": [
+    "Ester",
+    "Noemi",
+    "Marie"
+   ],
+   "ref": "Rt 1:16",
+   "explain": "„Tvůj lid je můj lid a tvůj Bůh je můj Bůh.“",
+   "level": 2
+  },
+  {
+   "q": "Kdo se dožil nejvyššího věku v Bibli?",
+   "a": "Metuzalém",
+   "wrong": [
+    "Noe",
+    "Adam",
+    "Abraham"
+   ],
+   "ref": "Gn 5:27",
+   "explain": "Metuzalém se dožil 969 let.",
+   "level": 2
+  },
+  {
+   "q": "Co se stalo při stavbě babylonské věže?",
+   "a": "Bůh zmátl jazyky lidí",
+   "wrong": [
+    "Věž zasáhl blesk",
+    "Přišla potopa",
+    "Věž se zřítila"
+   ],
+   "ref": "Gn 11:7-9",
+   "explain": "Lidé si přestali rozumět a rozptýlili se po zemi.",
+   "level": 2
+  },
+  {
+   "q": "V co se proměnila Lotova žena, když se ohlédla?",
+   "a": "V solný sloup",
+   "wrong": [
+    "V kámen",
+    "V popel",
+    "Ve strom"
+   ],
+   "ref": "Gn 19:26",
+   "explain": "Ohlédla se za Sodomou, ačkoli to měla zakázané.",
+   "level": 2
+  },
+  {
+   "q": "Kolik let bylo Abrahamovi, když se mu narodil Izák?",
+   "a": "100",
+   "wrong": [
+    "75",
+    "90",
+    "120"
+   ],
+   "ref": "Gn 21:5",
+   "explain": "Sáře bylo devadesát – proto se smála.",
+   "level": 2
+  },
+  {
+   "q": "Co obětoval Abraham místo Izáka?",
+   "a": "Berana",
+   "wrong": [
+    "Beránka",
+    "Býčka",
+    "Holubici"
+   ],
+   "ref": "Gn 22:13",
+   "explain": "Beran byl zapletený rohy v houštině.",
+   "level": 2
+  },
+  {
+   "q": "Na jaký svátek byl při odchodu z Egypta obětován beránek?",
+   "a": "Hod beránka (Pesach)",
+   "wrong": [
+    "Svátek stánků",
+    "Den smíření",
+    "Purim"
+   ],
+   "ref": "Ex 12:11",
+   "explain": "Krev beránka na veřejích ochránila izraelské domy.",
+   "level": 2
+  },
+  {
+   "q": "Které moře se rozestoupilo před Izraelity?",
+   "a": "Rákosové (Rudé) moře",
+   "wrong": [
+    "Mrtvé moře",
+    "Galilejské jezero",
+    "Středozemní moře"
+   ],
+   "ref": "Ex 14:21-22",
+   "explain": "Hospodin hnal moře silným východním větrem celou noc.",
+   "level": 2
+  },
+  {
+   "q": "Kterou knihu Bible tvoří 150 kapitol?",
+   "a": "Žalmy",
+   "wrong": [
+    "Izajáš",
+    "Přísloví",
+    "Genesis"
+   ],
+   "ref": "Ž 150",
+   "explain": "Kniha žalmů je nejdelší knihou Bible.",
+   "level": 2
+  },
+  {
+   "q": "Komu se tradičně připisuje většina knihy Přísloví?",
+   "a": "Šalomounovi",
+   "wrong": [
+    "Davidovi",
+    "Mojžíšovi",
+    "Izajášovi"
+   ],
+   "ref": "Př 1:1",
+   "explain": "„Přísloví Šalomouna, syna Davidova, krále izraelského.“",
+   "level": 2
+  },
+  {
+   "q": "Který prorok utekl lodí před Božím úkolem jít do Ninive?",
+   "a": "Jonáš",
+   "wrong": [
+    "Ámos",
+    "Ozeáš",
+    "Jóel"
+   ],
+   "ref": "Jon 1:2-3",
+   "explain": "Místo do Ninive nastoupil na loď do Taršíše.",
+   "level": 2
+  },
+  {
+   "q": "Který prorok předpověděl, že se Mesiáš narodí v Betlémě?",
+   "a": "Micheáš",
+   "wrong": [
+    "Jeremjáš",
+    "Ezechiel",
+    "Malachiáš"
+   ],
+   "ref": "Mi 5:1",
+   "explain": "„A ty, Betléme Efrato, … z tebe mi vzejde vladař.“",
+   "level": 2
+  },
+  {
+   "q": "Který prorok napsal „Hle, panna počne a porodí syna“?",
+   "a": "Izajáš",
+   "wrong": [
+    "Daniel",
+    "Jeremjáš",
+    "Ámos"
+   ],
+   "ref": "Iz 7:14",
+   "explain": "Matouš toto proroctví vztahuje na Ježíšovo narození.",
+   "level": 2
+  },
+  {
+   "q": "Kdo se zjevil s Ježíšem na hoře proměnění?",
+   "a": "Mojžíš a Eliáš",
+   "wrong": [
+    "Abraham a David",
+    "Noe a Henoch",
+    "Izajáš a Jeremjáš"
+   ],
+   "ref": "Mt 17:3",
+   "explain": "Zákon a Proroci – oba svědčí o Kristu.",
+   "level": 2
+  },
+  {
+   "q": "Kdy přišel Nikodém za Ježíšem?",
+   "a": "V noci",
+   "wrong": [
+    "Za úsvitu",
+    "V poledne",
+    "O sabatu v chrámu"
+   ],
+   "ref": "J 3:2",
+   "explain": "Ježíš mu řekl, že je třeba narodit se znovu.",
+   "level": 2
+  },
+  {
+   "q": "Který strom Ježíš proklel, protože na něm nenašel ovoce?",
+   "a": "Fíkovník",
+   "wrong": [
+    "Olivovník",
+    "Vinnou révu",
+    "Cedr"
+   ],
+   "ref": "Mk 11:13-14",
+   "explain": "Druhý den učedníci viděli, že fíkovník uschl od kořenů.",
+   "level": 2
+  },
+  {
+   "q": "Kolik košů zbylo po nasycení pěti tisíc?",
+   "a": "12",
+   "wrong": [
+    "7",
+    "5",
+    "3"
+   ],
+   "ref": "Mt 14:20",
+   "explain": "Všichni se najedli a ještě zbylo dvanáct plných košů.",
+   "level": 2
+  },
+  {
+   "q": "Kdo pohřbil Ježíše do svého nového hrobu?",
+   "a": "Josef z Arimatie",
+   "wrong": [
+    "Petr",
+    "Lazar",
+    "Šimon z Kyrény"
+   ],
+   "ref": "Mt 27:57-60",
+   "explain": "Bohatý muž z Arimatie, který byl také Ježíšovým učedníkem.",
+   "level": 2
+  },
+  {
+   "q": "Kdo nesl Ježíšův kříž?",
+   "a": "Šimon z Kyrény",
+   "wrong": [
+    "Petr",
+    "Jan",
+    "Josef z Arimatie"
+   ],
+   "ref": "Mk 15:21",
+   "explain": "Vojáci ho přinutili, když šel z pole.",
+   "level": 2
+  },
+  {
+   "q": "Co stálo na nápisu nad Ježíšovým křížem?",
+   "a": "Ježíš Nazaretský, král židovský",
+   "wrong": [
+    "Syn Boží",
+    "Mesiáš z Galileje",
+    "Rouhač a buřič"
+   ],
+   "ref": "J 19:19",
+   "explain": "Nápis byl hebrejsky, latinsky a řecky.",
+   "level": 2
+  },
+  {
+   "q": "Komu se vzkříšený Ježíš podle Jana ukázal jako první?",
+   "a": "Marii Magdalské",
+   "wrong": [
+    "Petrovi",
+    "Své matce",
+    "Tomášovi"
+   ],
+   "ref": "J 20:14-16",
+   "explain": "Myslela si, že je to zahradník, dokud ji neoslovil jménem.",
+   "level": 2
+  },
+  {
+   "q": "Kolik dní po vzkříšení Ježíš vystoupil na nebe?",
+   "a": "40",
+   "wrong": [
+    "3",
+    "7",
+    "50"
+   ],
+   "ref": "Sk 1:3",
+   "explain": "Po čtyřicet dní se zjevoval učedníkům.",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl prvním křesťanským mučedníkem?",
+   "a": "Štěpán",
+   "wrong": [
+    "Jakub",
+    "Petr",
+    "Pavel"
+   ],
+   "ref": "Sk 7:59-60",
+   "explain": "Při kamenování se modlil za své vrahy.",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl vybrán na místo Jidáše mezi apoštoly?",
+   "a": "Matěj",
+   "wrong": [
+    "Pavel",
+    "Barnabáš",
+    "Štěpán"
+   ],
+   "ref": "Sk 1:26",
+   "explain": "Los padl na Matěje.",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl Pavlovým společníkem na první misijní cestě?",
+   "a": "Barnabáš",
+   "wrong": [
+    "Silas",
+    "Timotej",
+    "Lukáš"
+   ],
+   "ref": "Sk 13:2",
+   "explain": "„Oddělte mi Barnabáše a Saula k dílu.“",
+   "level": 2
+  },
+  {
+   "q": "Na kterém ostrově napsal Jan Zjevení?",
+   "a": "Na Patmu",
+   "wrong": [
+    "Na Krétě",
+    "Na Kypru",
+    "Na Maltě"
+   ],
+   "ref": "Zj 1:9",
+   "explain": "Jan tam byl pro Boží slovo a svědectví o Ježíši.",
+   "level": 2
+  },
+  {
+   "q": "Co NEPATŘÍ mezi ovoce Ducha?",
+   "a": "Bohatství",
+   "wrong": [
+    "Radost",
+    "Pokoj",
+    "Tichost"
+   ],
+   "ref": "Ga 5:22-23",
+   "explain": "Ovoce Ducha: láska, radost, pokoj, trpělivost, laskavost, dobrota, věrnost, tichost, sebeovládání.",
+   "level": 2
+  },
+  {
+   "q": "Co je v Boží výzbroji „mečem Ducha“?",
+   "a": "Slovo Boží",
+   "wrong": [
+    "Víra",
+    "Modlitba",
+    "Spravedlnost"
+   ],
+   "ref": "Ef 6:17",
+   "explain": "Štítem je víra, přilbou spása a mečem Boží slovo.",
+   "level": 2
+  },
+  {
+   "q": "Kolikrát máme podle Ježíše odpustit bratrovi?",
+   "a": "Sedmdesátkrát sedmkrát",
+   "wrong": [
+    "Sedmkrát",
+    "Třikrát",
+    "Dvanáctkrát"
+   ],
+   "ref": "Mt 18:22",
+   "explain": "Jinými slovy: bez počítání.",
+   "level": 2
+  },
+  {
+   "q": "Kolik ovcí nechal pastýř v podobenství, aby hledal tu ztracenou?",
+   "a": "99",
+   "wrong": [
+    "9",
+    "49",
+    "100"
+   ],
+   "ref": "L 15:4",
+   "explain": "V nebi je větší radost z jednoho hříšníka, který se obrátí.",
+   "level": 2
+  },
+  {
+   "q": "Kolik z deseti uzdravených malomocných se vrátilo poděkovat?",
+   "a": "Jeden",
+   "wrong": [
+    "Žádný",
+    "Pět",
+    "Všichni"
+   ],
+   "ref": "L 17:15-17",
+   "explain": "Vrátil se Samařan. „Kde je těch devět?“",
+   "level": 2
+  },
+  {
+   "q": "Co dělal marnotratný syn, když přišel o všechno?",
+   "a": "Pásl vepře",
+   "wrong": [
+    "Žebral u chrámu",
+    "Pracoval na vinici",
+    "Rybařil"
+   ],
+   "ref": "L 15:15",
+   "explain": "Rád by se nasytil tím, co žrali vepři.",
+   "level": 2
+  },
+  {
+   "q": "Co v podobenství představuje hořčičné zrnko?",
+   "a": "Království nebeské",
+   "wrong": [
+    "Hřích",
+    "Strach",
+    "Bohatství"
+   ],
+   "ref": "Mt 13:31-32",
+   "explain": "Nejmenší ze semen vyroste ve strom.",
+   "level": 2
+  },
+  {
+   "q": "Kde přednesl Ježíš blahoslavenství?",
+   "a": "V kázání na hoře",
+   "wrong": [
+    "V chrámu",
+    "Na lodi",
+    "U studny"
+   ],
+   "ref": "Mt 5:1-3",
+   "explain": "„Blahoslavení chudí v duchu…“",
+   "level": 2
+  },
+  {
+   "q": "Co podle Ježíše dostanou tiší?",
+   "a": "Zemi",
+   "wrong": [
+    "Korunu",
+    "Bohatství",
+    "Moudrost"
+   ],
+   "ref": "Mt 5:5",
+   "explain": "„Blahoslavení tiší, neboť oni dostanou zemi.“",
+   "level": 2
+  },
+  {
+   "q": "Kde se Ježíš ve dvanácti letech „ztratil“ rodičům?",
+   "a": "V chrámu v Jeruzalémě",
+   "wrong": [
+    "V Nazaretě",
+    "V Betlémě",
+    "U Jordánu"
+   ],
+   "ref": "L 2:46",
+   "explain": "Seděl mezi učiteli, poslouchal je a kladl otázky.",
+   "level": 2
+  },
+  {
+   "q": "Jak se jmenoval Petrův bratr?",
+   "a": "Ondřej",
+   "wrong": [
+    "Jakub",
+    "Jan",
+    "Filip"
+   ],
+   "ref": "Mt 4:18",
+   "explain": "Oba byli rybáři a Ježíš je povolal jako první.",
+   "level": 2
+  },
+  {
+   "q": "Kteří dva učedníci byli synové Zebedeovi?",
+   "a": "Jakub a Jan",
+   "wrong": [
+    "Petr a Ondřej",
+    "Filip a Bartoloměj",
+    "Tomáš a Matouš"
+   ],
+   "ref": "Mt 4:21",
+   "explain": "Ježíš je nazval „syny hromu“.",
+   "level": 2
+  },
+  {
+   "q": "Kdo měl sestry Martu a Marii?",
+   "a": "Lazar",
+   "wrong": [
+    "Zacheus",
+    "Nikodém",
+    "Petr"
+   ],
+   "ref": "J 11:1",
+   "explain": "Sourozenci z Betanie byli Ježíšovi přátelé.",
+   "level": 2
+  },
+  {
+   "q": "Kterou knihu napsal Lukáš kromě evangelia?",
+   "a": "Skutky apoštolů",
+   "wrong": [
+    "List Židům",
+    "Zjevení",
+    "List Římanům"
+   ],
+   "ref": "Sk 1:1",
+   "explain": "Skutky navazují na evangelium – obojí je psáno Theofilovi.",
+   "level": 2
+  },
+  {
+   "q": "Jakým povoláním byl evangelista Lukáš?",
+   "a": "Lékař",
+   "wrong": [
+    "Rybář",
+    "Celník",
+    "Tesař"
+   ],
+   "ref": "Ko 4:14",
+   "explain": "Pavel ho nazývá „milý lékař“.",
+   "level": 2
+  },
+  {
+   "q": "Jak se Saul nazýval po obrácení?",
+   "a": "Pavel",
+   "wrong": [
+    "Petr",
+    "Štěpán",
+    "Barnabáš"
+   ],
+   "ref": "Sk 13:9",
+   "explain": "„Saul, zvaný též Pavel…“",
+   "level": 2
+  },
+  {
+   "q": "Kterým jazykem byl původně napsán Nový zákon?",
+   "a": "Řecky",
+   "wrong": [
+    "Hebrejsky",
+    "Latinsky",
+    "Aramejsky"
+   ],
+   "ref": "Dějiny",
+   "explain": "Psán byl v řečtině koiné, společném jazyce tehdejšího světa.",
+   "level": 2
+  },
+  {
+   "q": "Kterým jazykem je převážně napsán Starý zákon?",
+   "a": "Hebrejsky",
+   "wrong": [
+    "Řecky",
+    "Latinsky",
+    "Egyptsky"
+   ],
+   "ref": "Dějiny",
+   "explain": "Několik částí (např. v Danielovi) je aramejsky.",
+   "level": 2
+  },
+  {
+   "q": "Kolik knih má Starý zákon v protestantském kánonu?",
+   "a": "39",
+   "wrong": [
+    "27",
+    "46",
+    "50"
+   ],
+   "ref": "Kánon SZ",
+   "explain": "Katolický kánon počítá navíc deuterokanonické knihy (46).",
+   "level": 2
+  },
+  {
+   "q": "Kdo přeložil Bibli kralickou?",
+   "a": "Jednota bratrská",
+   "wrong": [
+    "Jan Hus",
+    "Jezuité",
+    "Karel IV."
+   ],
+   "ref": "Dějiny",
+   "explain": "Překlad vznikal v Kralicích nad Oslavou.",
+   "level": 2
+  },
+  {
+   "q": "Ve kterém roce byl v Kostnici upálen Jan Hus?",
+   "a": "1415",
+   "wrong": [
+    "1348",
+    "1419",
+    "1620"
+   ],
+   "ref": "Dějiny",
+   "explain": "6. července 1415 – dnes státní svátek.",
+   "level": 2
+  },
+  {
+   "q": "Kdo napsal evangelium, které začíná slovy „Na počátku bylo Slovo“?",
+   "a": "Jan",
+   "wrong": [
+    "Matouš",
+    "Marek",
+    "Lukáš"
+   ],
+   "ref": "J 1:1",
+   "explain": "„…a to Slovo bylo u Boha, a to Slovo byl Bůh.“",
+   "level": 2
+  },
+  {
+   "q": "Kdo byl soudkyní a prorokyní v Izraeli?",
+   "a": "Debora",
+   "wrong": [
+    "Rút",
+    "Jael",
+    "Mirjam"
+   ],
+   "ref": "Sd 4:4",
+   "explain": "Soudila Izrael pod palmou mezi Rámou a Bét-elem.",
+   "level": 2
+  },
+  {
+   "q": "Jaké jméno dostal Petr od Ježíše, které znamená „skála“?",
+   "a": "Kéfas",
+   "wrong": [
+    "Bartimaios",
+    "Boanerges",
+    "Didymos"
+   ],
+   "ref": "J 1:42",
+   "explain": "Kéfas (aramejsky) = Petr (řecky) = skála.",
+   "level": 2
+  },
+  {
+   "q": "Kdo „chodil s Bohem“ a nezemřel, protože ho Bůh vzal?",
+   "a": "Henoch",
+   "wrong": [
+    "Metuzalém",
+    "Set",
+    "Noe"
+   ],
+   "ref": "Gn 5:24",
+   "explain": "Henoch chodil s Bohem, a nebylo ho, neboť ho vzal Bůh.",
+   "level": 3
+  },
+  {
+   "q": "Na které hoře měl Abraham obětovat Izáka?",
+   "a": "Na hoře Mórija",
+   "wrong": [
+    "Na Sinaji",
+    "Na Nebó",
+    "Na Karmelu"
+   ],
+   "ref": "Gn 22:2",
+   "explain": "„Jdi do země Mórija a obětuj ho tam.“",
+   "level": 3
+  },
+  {
+   "q": "Na které hoře viděl Mojžíš hořící keř?",
+   "a": "Na Chorébu",
+   "wrong": [
+    "Na Nebó",
+    "Na Tábor",
+    "Na Hermónu"
+   ],
+   "ref": "Ex 3:1-2",
+   "explain": "Choréb je nazýván „horou Boží“.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenoval Mojžíšův tchán?",
+   "a": "Jitro",
+   "wrong": [
+    "Lában",
+    "Áron",
+    "Kálef"
+   ],
+   "ref": "Ex 18:1",
+   "explain": "Jitro, midjánský kněz, mu poradil, jak rozdělit práci soudců.",
+   "level": 3
+  },
+  {
+   "q": "Kdo zabil vojevůdce Siseru stanovým kolíkem?",
+   "a": "Jael",
+   "wrong": [
+    "Debora",
+    "Delila",
+    "Abigail"
+   ],
+   "ref": "Sd 4:21",
+   "explain": "Sisera usnul v jejím stanu.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenovala matka proroka Samuele?",
+   "a": "Chana",
+   "wrong": [
+    "Penina",
+    "Rút",
+    "Mirjam"
+   ],
+   "ref": "1 S 1:20",
+   "explain": "Chana prosila o syna a zasvětila ho Hospodinu.",
+   "level": 3
+  },
+  {
+   "q": "U kterého kněze vyrůstal malý Samuel?",
+   "a": "U Élího",
+   "wrong": [
+    "U Árona",
+    "U Sádoka",
+    "U Nátana"
+   ],
+   "ref": "1 S 3:1",
+   "explain": "Samuel sloužil Hospodinu pod dohledem Élího v Šílu.",
+   "level": 3
+  },
+  {
+   "q": "Co odpověděl malý Samuel, když ho v noci volal Hospodin?",
+   "a": "„Mluv, tvůj služebník slyší“",
+   "wrong": [
+    "„Zde jsem, pošli mne“",
+    "„Kdo jsi, Pane?“",
+    "„Nejsem hoden“"
+   ],
+   "ref": "1 S 3:10",
+   "explain": "Tak ho naučil kněz Élí.",
+   "level": 3
+  },
+  {
+   "q": "Kolik hladkých kamenů si David vzal na Goliáše?",
+   "a": "Pět",
+   "wrong": [
+    "Jeden",
+    "Tři",
+    "Sedm"
+   ],
+   "ref": "1 S 17:40",
+   "explain": "Vybral si je z potoka a dal do pastýřské mošny.",
+   "level": 3
+  },
+  {
+   "q": "Který Davidův syn se proti němu vzbouřil?",
+   "a": "Abšalóm",
+   "wrong": [
+    "Šalomoun",
+    "Amnón",
+    "Natan"
+   ],
+   "ref": "2 S 15:10-13",
+   "explain": "Abšalóm se dal provolat králem v Hebronu.",
+   "level": 3
+  },
+  {
+   "q": "Čí prababičkou byla Moábka Rút?",
+   "a": "Krále Davida",
+   "wrong": [
+    "Krále Saula",
+    "Proroka Samuele",
+    "Krále Šalomouna"
+   ],
+   "ref": "Rt 4:17",
+   "explain": "Rút → Obéd → Jišaj → David.",
+   "level": 3
+  },
+  {
+   "q": "Kdo dostal „dvojí podíl“ Eliášova ducha?",
+   "a": "Elíša",
+   "wrong": [
+    "Jonáš",
+    "Gechazí",
+    "Izajáš"
+   ],
+   "ref": "2 Kr 2:9-15",
+   "explain": "Elíša zvedl Eliášův plášť a udeřil jím do Jordánu.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenovali tři mládenci v ohnivé peci?",
+   "a": "Šadrak, Méšak a Abed-nego",
+   "wrong": [
+    "Chananjáš, Míšael a Daniel",
+    "Sem, Cham a Jefet",
+    "Kain, Ábel a Set"
+   ],
+   "ref": "Da 3:12",
+   "explain": "Babylonská jména Chananjáše, Míšaela a Azarjáše.",
+   "level": 3
+  },
+  {
+   "q": "Který babylonský král viděl ruku psát na zeď?",
+   "a": "Belšasar",
+   "wrong": [
+    "Nebúkadnesar",
+    "Darjaveš",
+    "Kýros"
+   ],
+   "ref": "Da 5:5",
+   "explain": "„Mene, mene, tekel ú-farsín.“",
+   "level": 3
+  },
+  {
+   "q": "Kdo vedl obnovu jeruzalémských hradeb po návratu z exilu?",
+   "a": "Nehemjáš",
+   "wrong": [
+    "Ezdráš",
+    "Zerubábel",
+    "Daniel"
+   ],
+   "ref": "Neh 2:17",
+   "explain": "Hradby byly dostavěny za 52 dní (Neh 6:15).",
+   "level": 3
+  },
+  {
+   "q": "Který prorok viděl vidění údolí suchých kostí?",
+   "a": "Ezechiel",
+   "wrong": [
+    "Daniel",
+    "Izajáš",
+    "Jóel"
+   ],
+   "ref": "Ez 37:1-10",
+   "explain": "Kosti ožily, když do nich vstoupil duch.",
+   "level": 3
+  },
+  {
+   "q": "Který prorok bývá nazýván „plačící prorok“?",
+   "a": "Jeremjáš",
+   "wrong": [
+    "Ezechiel",
+    "Jonáš",
+    "Ámos"
+   ],
+   "ref": "Pláč",
+   "explain": "Tradičně je mu připisována i kniha Pláč.",
+   "level": 3
+  },
+  {
+   "q": "Ve které knize Bible se nevyskytuje Boží jméno?",
+   "a": "Ester",
+   "wrong": [
+    "Rút",
+    "Jonáš",
+    "Píseň písní"
+   ],
+   "ref": "Est",
+   "explain": "Boží jednání je v Esteře skryté za „náhodami“.",
+   "level": 3
+  },
+  {
+   "q": "U čí studny mluvil Ježíš se Samařankou?",
+   "a": "U Jákobovy",
+   "wrong": [
+    "U Abrahamovy",
+    "U Davidovy",
+    "U Mojžíšovy"
+   ],
+   "ref": "J 4:6",
+   "explain": "Byla v Sycharu, poblíž pole, které dal Jákob Josefovi.",
+   "level": 3
+  },
+  {
+   "q": "Kdo usnul při Pavlově kázání a vypadl z okna?",
+   "a": "Eutychus",
+   "wrong": [
+    "Timotej",
+    "Titus",
+    "Onezimus"
+   ],
+   "ref": "Sk 20:9-12",
+   "explain": "Spadl z třetího patra, ale Pavel ho vzkřísil.",
+   "level": 3
+  },
+  {
+   "q": "Kdo byla obchodnice s purpurem, kterou Pavel pokřtil ve Filipech?",
+   "a": "Lydie",
+   "wrong": [
+    "Priscilla",
+    "Tabita",
+    "Febe"
+   ],
+   "ref": "Sk 16:14-15",
+   "explain": "Pán otevřel její srdce Pavlovým slovům.",
+   "level": 3
+  },
+  {
+   "q": "Co osvobodilo Pavla a Silase z vězení ve Filipech?",
+   "a": "Zemětřesení",
+   "wrong": [
+    "Anděl",
+    "Žalářník",
+    "Římský úředník"
+   ],
+   "ref": "Sk 16:25-26",
+   "explain": "O půlnoci zpívali chvály a otevřely se všechny dveře.",
+   "level": 3
+  },
+  {
+   "q": "Na kterém ostrově Pavel ztroskotal cestou do Říma?",
+   "a": "Na Maltě",
+   "wrong": [
+    "Na Krétě",
+    "Na Kypru",
+    "Na Sicílii"
+   ],
+   "ref": "Sk 28:1",
+   "explain": "Uštkla ho tam zmije, ale nic se mu nestalo.",
+   "level": 3
+  },
+  {
+   "q": "Kterému římskému setníkovi kázal Petr a pokřtil jeho dům?",
+   "a": "Kornéliovi",
+   "wrong": [
+    "Juliovi",
+    "Longinovi",
+    "Lysiášovi"
+   ],
+   "ref": "Sk 10:1-48",
+   "explain": "Duch svatý sestoupil i na pohany.",
+   "level": 3
+  },
+  {
+   "q": "Kteří manželé lhali apoštolům o ceně prodaného pole?",
+   "a": "Ananiáš a Safira",
+   "wrong": [
+    "Akvila a Priscilla",
+    "Zachariáš a Alžběta",
+    "Achab a Jezábel"
+   ],
+   "ref": "Sk 5:1-10",
+   "explain": "Petr řekl: „Nelhal jsi lidem, ale Bohu.“",
+   "level": 3
+  },
+  {
+   "q": "Kde byli Ježíšovi učedníci poprvé nazváni křesťany?",
+   "a": "V Antiochii",
+   "wrong": [
+    "V Jeruzalémě",
+    "V Římě",
+    "V Korintu"
+   ],
+   "ref": "Sk 11:26",
+   "explain": "Barnabáš a Saul tam celý rok učili velký zástup.",
+   "level": 3
+  },
+  {
+   "q": "Komu je věnováno Lukášovo evangelium i Skutky?",
+   "a": "Theofilovi",
+   "wrong": [
+    "Timoteovi",
+    "Titovi",
+    "Filemonovi"
+   ],
+   "ref": "L 1:3",
+   "explain": "Jméno Theofil znamená „milý Bohu“.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenoval slepý žebrák z Jericha, kterého Ježíš uzdravil?",
+   "a": "Bartimaios",
+   "wrong": [
+    "Zacheus",
+    "Malchus",
+    "Jairos"
+   ],
+   "ref": "Mk 10:46-52",
+   "explain": "Volal: „Ježíši, Synu Davidův, smiluj se nade mnou!“",
+   "level": 3
+  },
+  {
+   "q": "Komu Petr v Getsemanech uťal ucho?",
+   "a": "Malchovi",
+   "wrong": [
+    "Kaifášovi",
+    "Barabášovi",
+    "Annášovi"
+   ],
+   "ref": "J 18:10",
+   "explain": "Malchus byl sluha velekněze. Ježíš ho podle Lukáše uzdravil.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenoval velekněz, který vedl výslech Ježíše?",
+   "a": "Kaifáš",
+   "wrong": [
+    "Annáš",
+    "Gamaliel",
+    "Zachariáš"
+   ],
+   "ref": "Mt 26:57",
+   "explain": "Ježíše odvedli ke Kaifášovi, kde se shromáždili zákoníci a starší.",
+   "level": 3
+  },
+  {
+   "q": "Jakou ženu Petr vzkřísil v Joppe?",
+   "a": "Tabitu",
+   "wrong": [
+    "Lydii",
+    "Priscillu",
+    "Febe"
+   ],
+   "ref": "Sk 9:36-41",
+   "explain": "Tabita (řecky Dorkas) byla plná dobrých skutků.",
+   "level": 3
+  },
+  {
+   "q": "Kdo byl Pavlovým učitelem v Jeruzalémě?",
+   "a": "Gamaliel",
+   "wrong": [
+    "Nikodém",
+    "Kaifáš",
+    "Barnabáš"
+   ],
+   "ref": "Sk 22:3",
+   "explain": "Pavel byl vychován „u nohou Gamalielových“.",
+   "level": 3
+  },
+  {
+   "q": "Ve kterém městě žil Ježíš během své služby nejčastěji?",
+   "a": "V Kafarnaum",
+   "wrong": [
+    "V Nazaretě",
+    "V Betlémě",
+    "V Tiberias"
+   ],
+   "ref": "Mt 4:13",
+   "explain": "Opustil Nazaret a usadil se v Kafarnaum u moře.",
+   "level": 3
+  },
+  {
+   "q": "Kolik let stavěl Šalomoun chrám?",
+   "a": "7",
+   "wrong": [
+    "3",
+    "13",
+    "40"
+   ],
+   "ref": "1 Kr 6:38",
+   "explain": "Svůj palác stavěl déle – 13 let (1 Kr 7:1).",
+   "level": 3
+  },
+  {
+   "q": "Kterým písmem psali Cyril a Metoděj?",
+   "a": "Hlaholicí",
+   "wrong": [
+    "Cyrilicí",
+    "Latinkou",
+    "Runami"
+   ],
+   "ref": "Dějiny",
+   "explain": "Cyrilice vznikla až později a je pojmenována po Cyrilovi.",
+   "level": 3
+  },
+  {
+   "q": "Ve kterých letech vycházela šestidílná Bible kralická?",
+   "a": "1579–1594",
+   "wrong": [
+    "1415–1419",
+    "1715–1722",
+    "1860–1866"
+   ],
+   "ref": "Dějiny",
+   "explain": "Šest dílů vycházelo postupně v kralické tiskárně.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenoval potok, u kterého Jákob zápasil s Bohem?",
+   "a": "Jabok",
+   "wrong": [
+    "Kidrón",
+    "Kíšon",
+    "Arnón"
+   ],
+   "ref": "Gn 32:23",
+   "explain": "Jákob zápasil až do svítání a odešel kulhaje.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenovala Jákobova milovaná žena, matka Josefa?",
+   "a": "Ráchel",
+   "wrong": [
+    "Lea",
+    "Rebeka",
+    "Sára"
+   ],
+   "ref": "Gn 30:22-24",
+   "explain": "Jákob za ni sloužil Lábanovi čtrnáct let.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenovala Izákova žena?",
+   "a": "Rebeka",
+   "wrong": [
+    "Ráchel",
+    "Lea",
+    "Hagar"
+   ],
+   "ref": "Gn 24:67",
+   "explain": "Abrahamův služebník ji našel u studny.",
+   "level": 3
+  },
+  {
+   "q": "Jak se jmenoval Abrahamův synovec, který žil v Sodomě?",
+   "a": "Lot",
+   "wrong": [
+    "Lában",
+    "Nachor",
+    "Izmael"
+   ],
+   "ref": "Gn 13:12",
+   "explain": "Andělé ho se dvěma dcerami vyvedli ze Sodomy.",
+   "level": 3
+  }
+ ]
+}

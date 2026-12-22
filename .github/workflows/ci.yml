@@ -1,0 +1,30 @@
+# Kontrola každého pushe a pull requestu: lint (ruff) a testy (pytest, bez sítě a tokenu).
+# Python 3.11 = Raspberry Pi OS Bookworm, kde bot běží; 3.13 = vývoj. Python 3.9/3.10 už
+# nejde – nové verze yt-dlp ho nepodporují.
+name: CI
+
+on:
+  push:
+    branches: [main, v3-redesign]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: config/requirements*.txt
+      - name: Závislosti
+        run: pip install -r config/requirements-dev.txt
+      - name: Lint
+        run: ruff check jesusbot tests tools/export_v2.py bot.py
+      - name: Testy
+        run: pytest -q

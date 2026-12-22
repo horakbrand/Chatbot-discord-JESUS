@@ -179,9 +179,9 @@ echo   .venv\Scripts\activate
 echo   python bot.py
 echo.
 echo 📝 Testuj v Discordu:
-echo   /commands      # Seznam příkazů
+echo   /help          # Seznam příkazů
 echo   /diag          # Diagnostika
-echo   /verse         # Náhodný verš
+echo   /modlitba      # Modlitba
 echo.
 echo 📚 Dokumentace:
 echo   docs\INSTALL.md         – Instalace a nastavení

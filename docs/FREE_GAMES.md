@@ -1,59 +1,48 @@
-# 🎁 Free hry – jak to funguje
+# 🎁 Hry zdarma – jak to funguje
 
-Bot každý den sbírá aktuálně zdarma dostupné hry ze 3 zdrojů a posílá je do Discordu.
-
----
-
-## Obsah
-
-- [Přehled](#přehled)
-- [Zdroje](#zdroje)
-- [Příkazy a nastavení](#příkazy-a-nastavení)
-- [Automatické odesílání](#automatické-odesílání)
-- [Řešení problémů](#řešení-problémů)
-
----
-
-## Přehled
-
-Každá hra se posílá jako samostatný embed s obrázkem, cenou (přeškrtnutá původní + „ZDARMA"),
-datem vydání a hodnocením (pokud je k dispozici). PlayStation Plus články se posílají
-souhrnně v jednom embedu se seznamem odkazů.
+Bot hlídá hry, které jsou na chvíli zdarma, a každý den ve **20:10** pošle do kanálu jen ty
+**nové**. Stejná hra se na server nepošle dvakrát (pamatuje si to 120 dní).
 
 ## Zdroje
 
-| Zdroj | Typ | Poznámka |
+| Obchod | Odkud | Poznámka |
 |---|---|---|
-| 🟣 **Epic Games** | oficiální API | Týdenní rotace zdarma her |
-| 🎮 **Steam** (přes Reddit) | `r/FreeGameFindings` JSON, bez nutné autentizace | Limitované giveaways, filtruje se na `[Steam]` tag, max. 5 na běh |
-| 🎯 **PlayStation Plus** | RSS feed (`blog.playstation.com`) | Měsíční přehled novinek PS+ |
+| 🟣 **Epic Games** | oficiální API obchodu | týdenní hry zdarma + „brzy zdarma“ |
+| 🎮 **Steam** | [GamerPower](https://www.gamerpower.com) | limitované akce |
+| 🟪 **GOG** | GamerPower | |
+| 🧡 **itch.io** | GamerPower | |
+| 🎪 **PlayStation Plus** | RSS blogu PlayStation | jen nejnovější oznámení měsíčních her |
 
-Přímé API zdroje GOG, Amazon Prime Gaming, IsThereAnyDeal a Ubisoft+ byly v minulosti
-zkoušeny a odstraněny (nespolehlivé nebo bez veřejného API) – Steam proto jede oklikou přes
-Reddit. Aktuálně platí jen tyto 3 zdroje. Historie je v [CHANGELOG.md](CHANGELOG.md).
+Všechno se stahuje asynchronně (bot přitom nezamrzne) s 30minutovou mezipamětí. Když jeden zdroj
+nejde, ostatní fungují dál. Když nejdou všechny, bot to zkusí znovu ve 20:40 a 21:30.
 
-Selhání jednoho zdroje neovlivní ostatní – každý má vlastní `try/except` a timeout.
+## Nastavení (`/nastaveni` → 🎁 Hry zdarma)
 
-## Příkazy a nastavení
+- **Denní přehled**: zapnout nebo vypnout.
+- **Kanál**: kam přehled chodí.
+- **Obchody**: ze kterých obchodů posílat. Platí i pro `/freegames` na tom serveru. Výchozí jsou všechny.
+- **Role k označení** (nepovinné): bot ji označí jen u zprávy s novými hrami. Bez výběru nikoho
+  neoznačí. Roli nikomu nedává, lidi si ji berou sami. Aby šla označit, musí mít zapnuté
+  „Povolit všem @zmínit tuto roli“ (nebo bot oprávnění Zmínit @everyone). Kontrola v panelu
+  na to upozorní.
 
-```
-/freegames                        – zobrazí aktuální free hry hned
-/setchannel freegames <kanál>     – nastaví kanál pro automatické denní odesílání
-/config                           – zobrazí aktuální nastavení kanálů
-```
+## Jak zpráva vypadá
 
-## Automatické odesílání
+- Hlavička s počtem her a řádkem **🔜 Brzy zdarma** (Epic oznamuje příští hry dopředu). Hry,
+  které budou zdarma až brzy, samostatně nechodí.
+- Pak jedna karta za hru: obrázek, do kdy je zdarma, běžná cena a odkaz do obchodu. Při 1–3 hrách
+  velký obrázek, při více malý. Nejvýš 9 her na zprávu.
 
-Každý den **ve 20:10 (Europe/Prague)** bot pošle až 12 her do nastaveného kanálu. Pokud
-kanál není nastavený přes `/setchannel freegames`, nic se neposílá.
+## Příkaz
 
-## Řešení problémů
+`/freegames` ukáže, co je zdarma právě teď (i hry, které už se na server poslaly).
+
+## Když to nejde
 
 | Problém | Co zkusit |
 |---|---|
-| Bot v 20:10 nic nepošle | Zkontroluj, že je kanál nastavený (`/config`) a bot v něm smí psát (**Send Messages**) |
-| `/freegames` vrátí prázdný seznam | Momentálně opravdu nejsou žádné free hry, nebo je zdroj dočasně nedostupný – zkus to znovu později |
-| Chybí obrázky u her | Zdroj byl pomalý / obrázek se nepodařilo stáhnout – projeví se při dalším běhu |
-| Chci vidět, který zdroj selhal | `journalctl -u discordbot -f | grep freegames` |
+| Ve 20:10 nic nepřišlo | nic nového není (posílají se jen nové hry), nebo chybí kanál – Kontrola v `/nastaveni` |
+| `/freegames` je prázdné | opravdu nic zdarma není, nebo zdroje zrovna nejdou – zkus později |
+| Chci vidět, co selhalo | `journalctl -u discordbot | grep "Hry zdarma"` |
 
-Viz také [docs/TROUBLESHOOTING.md](TROUBLESHOOTING.md) pro obecné problémy s botem.
+Viz taky [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

@@ -90,11 +90,11 @@ echo "7️⃣  Konfigurace .env..."
 if [ -f ".env" ]; then
     warn ".env již existuje"
 else
-    if [ -f "config/.env.example" ]; then
-        cp config/.env.example .env
+    if [ -f ".env.example" ]; then
+        cp .env.example .env
         info ".env vytvořen"
     else
-        error "config/.env.example nenalezen!"
+        error ".env.example nenalezen!"
     fi
 fi
 
@@ -151,9 +151,9 @@ echo "  source .venv/bin/activate"
 echo "  python3 bot.py"
 echo ""
 echo "📝 Testuj v Discordu:"
-echo "  /commands      # Seznam příkazů"
+echo "  /help          # Seznam příkazů"
 echo "  /diag          # Diagnostika"
-echo "  /verse         # Náhodný verš"
+echo "  /minihra vers  # Biblická minihra"
 echo ""
 echo "📚 Dokumentace:"
 echo "  docs/INSTALL.md         – Instalace a nastavení"

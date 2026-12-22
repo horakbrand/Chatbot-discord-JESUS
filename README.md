@@ -1,161 +1,110 @@
 # ✝️ Ježíš Discord Bot
 
 ![Version](https://img.shields.io/github/v/tag/horakbrand/Chatbot-discord-JESUS?sort=semver&label=version&color=blue)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%20%7C%20Linux%20%7C%20Windows-informational)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi-c51a4a)
+![CI](https://github.com/horakbrand/Chatbot-discord-JESUS/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-Custom%20Non--Commercial-lightgrey)
 
-Discord bot (Python, [discord.py](https://github.com/Rapptz/discord.py)) pro křesťanskou/herní
-komunitu: přehrává hudbu z YouTube, posílá biblické verše, žehná hráčům, hlídá free hry
-a sleduje aktivitu serveru přes XP a žebříčky.
+Český Discord bot pro křesťanskou a herní komunitu: hudba z YouTube, biblické verše,
+požehnání ke hrám, minihry, statistiky serveru a hry zdarma. Nikoho zbytečně neoznačuje,
+v noci mlčí a všechno se nastavuje v jednom panelu.
 
-Navržený na běh 24/7 na Raspberry Pi, ale funguje stejně dobře lokálně na Windows, Linux i macOS.
-
-**➡️ Chceš bota rozjet?** Jdi rovnou na [docs/INSTALL.md](docs/INSTALL.md) – 5 minut na desktopu,
-nebo kompletní návod pro Raspberry Pi.
-
----
-
-## Obsah
-
-- [Co bot umí](#-co-bot-umí)
-- [Příkazy](#-příkazy)
-- [Instalace](#-instalace)
-- [Konfigurace](#-konfigurace)
-- [Automatické zprávy](#-automatické-zprávy)
-- [Řešení problémů](#-řešení-problémů)
-- [Dokumentace](#-dokumentace)
-- [Roadmapa](#-roadmapa)
-- [Licence](#-licence)
+Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze **3.0.0 „Genesis“**.
 
 ---
 
 ## 🎯 Co bot umí
 
-- 🎵 **Hudba z YouTube** – fronta, odhad délky, blokace duplicit, playlisty, shuffle
-- 📖 **Biblické verše** – ranní/večerní zprávy + denní streak za `/verse`
-- 🙏 **Požehnání** – automaticky při spuštění hry, i ručně přes `/bless`
-- 🎁 **Free hry** – denní přehled z Epic Games, Steam (Reddit) a PlayStation Plus
-- 🎮 **Minihry a XP** – biblický kvíz, veršový duel, RNG požehnání, levely a role
-- 📊 **Server analytics** – leaderboardy, osobní profily, týdenní shrnutí
-- ⚙️ **Per-server konfigurace** kanálů bez zásahu do kódu (`/setchannel`)
+- 🎵 **Hudba z YouTube**: `/play` pustí odkaz, playlist i hledání, ovládá se tlačítky a fronta
+  přežije restart. yt-dlp si bot při problémech s YouTube aktualizuje sám.
+- 🙏 **Víra**: ranní verš dne, večerní verš na dobrou noc, sváteční přání. Verše jsou z Bible kralické.
+- 🎮 **Požehnání ke hrám**: když někdo začne hrát, bot mu popřeje (1× denně, s limitem a nočním klidem).
+- 🎲 **Minihry**: `/minihra` (doplň verš, ze které knihy, kdo to řekl, šibenice) a `/biblicquiz`,
+  sám nebo s ostatními.
+- 👥 **`/squadup`**: karta „kdo jde hrát“ s tlačítky Jdu / Nejdu, nikoho neoznačí.
+- 📊 **Statistiky**: `/profile` (karta s levelem a hrami), `/leaderboard`, `/serverstats`,
+  nedělní souhrn týdne.
+- 🎁 **Hry zdarma**: Epic Games, Steam, GOG, itch.io a PlayStation Plus. Každá hra přijde jen
+  jednou, obchody si server vybere.
+- 👋 **Nováčci**: uvítací karta, rozloučení, volitelná role pro nováčky.
+- 📣 **Novinky**: po aktualizaci bot sám napíše, co je nového (bez označení).
+- 🎨 **Liturgické barvy**: proužek zpráv podle církevního roku.
 
-> 🎧 Spotify integrace je hotová v kódu, ale **odložená** na pozdější verzi – viz [Roadmapa](#-roadmapa).
+Bot **nerozdává žádné role**. Jedinou výjimkou je volitelná role pro nováčky, kterou vybere
+správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal.
 
 ---
 
 ## ⌨️ Příkazy
 
-Kompletní přehled s ikonkami najdeš přímo v Discordu přes `/commands`.
-
-### Hudba
-
-| Příkaz | Popis |
+| Příkaz | Co dělá |
 |---|---|
-| `/yt <url>` | Přidá skladbu nebo playlist do fronty (YouTube) |
-| `/skip` | Přeskočí aktuální skladbu |
-| `/pause` / `/resume` | Pozastaví / obnoví přehrávání |
-| `/stop` | Zastaví přehrávání a vyčistí frontu |
-| `/leave` | Odpojí bota z voice kanálu |
-| `/np` | Zobrazí právě hranou skladbu (s ovládacími tlačítky) |
-| `/queue` | Vypíše frontu s odhadem celkového času |
-| `/shuffle` | Zamíchá frontu (aktuální skladba zůstává první) |
-| `/voicetest` | 3s testovací tón – ověří FFmpeg/voice připojení |
-
-### Bible a minihry
-
-| Příkaz | Popis |
-|---|---|
-| `/verse` | Náhodný biblický verš + denní streak |
-| `/bless [@user]` | Krátké požehnání pro tebe nebo jiného hráče |
-| `/biblicquiz` | Biblický kvíz na 10 otázek |
-| `/versfight @user` | Veršový duel s hlasováním komunity |
-| `/rollblessing` | RNG požehnání (cooldown 1 hodina) |
-
-### Statistiky a server
-
-| Příkaz | Popis |
-|---|---|
-| `/profile [@user]` | Osobní profil – XP, level, TOP hry, ranking |
-| `/serverstats` | Přehled aktivity celého serveru |
-| `/leaderboard` | Top 10 hráčů podle XP a odehraných hodin |
-| `/weeklysummary` | Týdenní shrnutí (posílá se i automaticky) |
-| `/freegames` | Aktuální free hry (Epic, Steam, PlayStation Plus) |
-
-### Admin
-
-| Příkaz | Popis |
-|---|---|
-| `/setchannel <typ> <kanál>` | Nastaví kanál pro požehnání nebo free hry |
-| `/config` | Zobrazí aktuální konfiguraci serveru |
-| `/diag` | Diagnostika bota (FFmpeg, Opus, voice, živý yt-dlp test) |
-| `/version` | Verze bota a přehled changelogu |
+| `/help` | přehled příkazů |
+| `/play <odkaz nebo název>` (`/yt`) | přidá skladbu nebo playlist do fronty |
+| `/skip` `/pause` `/resume` `/stop` `/leave` | ovládání hudby (taky tlačítky pod přehrávačem) |
+| `/queue` `/np` `/shuffle` `/remove` `/loop` | fronta a opakování |
+| `/voicetest` | 3s testovací tón (ověří voice a FFmpeg) |
+| `/biblicquiz [obtiznost] [pocet] [skupina]` | biblický kvíz |
+| `/minihra vers` · `kniha` · `citat` · `sibenice` | krátké minihry, s `skupina` pro celý kanál |
+| `/squadup <hra> [pocet] [kdy]` | sežene partu na hraní |
+| `/profile [uzivatel]` | karta profilu (taky pravým klikem → Aplikace → 👤 Profil) |
+| `/leaderboard [podle]` | žebříček serveru: XP, hodiny, hodiny tento týden |
+| `/serverstats` · `/weeklysummary` | statistiky serveru a týdne |
+| `/freegames` | aktuální hry zdarma |
+| `/soukromi` | tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu |
+| `/nastaveni` | **správci:** kanály, zprávy, požehnání, hry zdarma, nováčci |
+| `/diag` | **správci:** diagnostika (YouTube, yt-dlp, verze) |
+| `/version` | verze bota a odkazy |
 
 ---
 
-## 📥 Instalace
+## ⏰ Automatické zprávy (Europe/Prague)
 
-Zkrácená verze – plný návod (Discord token, systemd na Raspberry Pi, konfigurace) je
-v **[docs/INSTALL.md](docs/INSTALL.md)**.
+| Čas | Co | Kam |
+|---|---|---|
+| 9:00 | ranní pozdrav a verš dne (o svátcích sváteční přání) | 🙏 Požehnání a zprávy |
+| 20:10 | nové hry zdarma (jen ty, které tu ještě nebyly) | 🎁 Hry zdarma |
+| 22:00 | večerní verš (+ souhrn her v režimu „jen souhrn“) | 🙏 Požehnání a zprávy |
+| neděle 19:00 | týdenní souhrn | 🙏 Požehnání a zprávy |
+| po aktualizaci | novinky o botovi (ne v noci) | 📣 Novinky |
+
+Všechno jde vypnout v `/nastaveni` → Zprávy. Kanály se vybírají tamtéž.
+
+---
+
+## 🥧 Instalace na Raspberry Pi
+
+Podrobný návod: **[docs/INSTALL.md](docs/INSTALL.md)**. Zkráceně:
 
 ```bash
-git clone <URL_TOHOTO_REPA>.git
+git clone https://github.com/horakbrand/Chatbot-discord-JESUS.git
 cd Chatbot-discord-JESUS
-
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-pip install -r config/requirements.txt
-
-cp config/.env.example .env      # vlož DISCORD_TOKEN
-python bot.py
+bash scripts/install.sh          # balíčky, Node.js 22, venv, .env, systemd služba
 ```
 
-Hotové instalační skripty: `scripts/install-desktop.sh` (Linux/macOS), `scripts/install.bat`
-(Windows), `scripts/install.sh` (Raspberry Pi, vč. systemd služby).
+Potřeba: Raspberry Pi OS **Bookworm** (Python 3.11), FFmpeg, Node.js 22 (`scripts/install-node.sh`)
+a token bota s intenty **Server Members** a **Presence**. Jediná povinná hodnota v `.env` je
+`DISCORD_TOKEN`, ostatní popisuje [`.env.example`](.env.example).
+
+**Aktualizace kódu** jdou z počítače přes `git push` na Pi (`scripts/deploy.sh`). Pi novou verzi
+nejdřív vyzkouší nad kopií dat, teprve pak ji nasadí. Viz [docs/INSTALL.md](docs/INSTALL.md#-nasazování-nových-verzí).
 
 ---
 
-## ⚙️ Konfigurace
+## 🧑‍💻 Vývoj
 
-Jediná povinná proměnná v `.env` je `DISCORD_TOKEN`. Volitelné proměnné pro YouTube
-přehrávání (`YTDLP_PLAYER_CLIENTS`, `YTDLP_COOKIES_FILE`) jsou popsané v
-[docs/INSTALL.md](docs/INSTALL.md#-konfigurace-env).
+Bot běží jen na Pi. Na počítači se pouští testy (bez sítě a bez tokenu):
 
-Kanály pro ranní/večerní zprávy a free hry se nastavují přímo v Discordu:
-
-```
-/setchannel blessing <kanál>     – požehnání a biblické verše
-/setchannel freegames <kanál>    – denní přehled free her
-/config                          – zobrazí aktuální nastavení
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r config/requirements-dev.txt
+pytest -q
+ruff check jesusbot tests tools/export_v2.py bot.py
 ```
 
-Konfigurace je per-server a ukládá se do `bot_data.json` – žádná úprava kódu potřeba.
-
----
-
-## ⏰ Automatické zprávy
-
-Vše v časovém pásmu **Europe/Prague**:
-
-| Čas | Co se pošle | Kam |
-|---|---|---|
-| 09:00 | Ranní biblický verš | kanál `blessing` |
-| 20:10 | Přehled free her | kanál `freegames` |
-| 22:00 | Večerní zpráva | kanál `blessing` |
-| Neděle 19:00 | Týdenní shrnutí aktivity | kanál `blessing` |
-
----
-
-## 🩺 Řešení problémů
-
-Nejde hudba, voice, nebo se bot nespustí? → **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**
-
-Rychlá první pomoc: spusť `/diag` v Discordu – ukáže stav FFmpeg/Opus/voice, JS runtime
-a živě otestuje, jestli aktuálně funguje YouTube extrakce.
-
-Hlubší diagnostika mimo bota (síť, UDP buffery, teplota, verze knihoven):
-`python tools/rpi_voice_diagnostics.py` na daném stroji.
+Na Windows nastav `PYTHONIOENCODING=utf-8`. Struktura kódu, rozhodnutí a stav jsou v
+[docs/V3_PLAN.md](docs/V3_PLAN.md).
 
 ---
 
@@ -163,45 +112,26 @@ Hlubší diagnostika mimo bota (síť, UDP buffery, teplota, verze knihoven):
 
 | Dokument | Obsah |
 |---|---|
-| [docs/INSTALL.md](docs/INSTALL.md) | Instalace, Discord token, konfigurace, produkční nasazení |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Řešení problémů, FAQ, čtení logů |
-| [docs/FREE_GAMES.md](docs/FREE_GAMES.md) | Jak funguje systém free her (zdroje, formát, nastavení) |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Historie verzí |
-| [privacy-policy.md](privacy-policy.md) | Ochrana osobních údajů |
-| [terms-of-service.md](terms-of-service.md) | Podmínky služby |
+| [docs/INSTALL.md](docs/INSTALL.md) | instalace na Raspberry Pi, `.env`, služba, nasazování |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | když něco nejde (hudba, voice, start) |
+| [docs/FREE_GAMES.md](docs/FREE_GAMES.md) | jak fungují hry zdarma |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | historie verzí |
+| [docs/V3_PLAN.md](docs/V3_PLAN.md) | plán a architektura v3 (pro vývoj) |
+| [privacy-policy.md](privacy-policy.md) | ochrana soukromí – co bot ukládá a jak to smazat |
+| [terms-of-service.md](terms-of-service.md) | podmínky používání |
 
 ---
 
-## 🛣️ Roadmapa
+## 📄 Licence a autor
 
-**Aktuální verze:** ![Version](https://img.shields.io/github/v/tag/horakbrand/Chatbot-discord-JESUS?sort=semver&label=&color=blue)
-(nejnovější git tag – Detaily v [CHANGELOG.md](docs/CHANGELOG.md)).
+Autor: **Matěj Horák** ([horakbrand](https://github.com/horakbrand)) · kontakt **horakmat@email.cz**
 
-**Plánované:**
-
-- 🎧 **Spotify Integration** – `/sp`, `/spauth`, Spotify Connect playback (hotovo v kódu, čeká na vydání)
-- 🖥️ **Web Dashboard** – živé zobrazení hrané hudby, vizuální konfigurace, log viewer (Flask/FastAPI na Raspberry Pi)
-- 🎉 **Svátek dne** – denní automatická zpráva se jmeninami (statická tabulka, žádné externí API)
-- 🎮 **`/squadup <hra>`** – sežene spoluhráče na konkrétní hru; autocomplete z už sbírané `game_activity`, upozorní lidi, co danou hru mají v historii
-- 🌍 **v3.0** – vícejazyčný režim (CZ/EN/SK), modulární pluginy, companion web app
-
-Historie všech předchozích verzí je v [docs/CHANGELOG.md](docs/CHANGELOG.md).
-
----
-
-## 📄 Licence
-
-**Custom Non-Commercial License** – zkopírovat, upravovat a nekomerčně sdílet můžeš volně,
-komerční využití vyžaduje souhlas. Autora ([Matěj Horák / horakbrand](https://github.com/horakbrand))
-je třeba uvést a licenci zachovat v distribuovaných verzích. Plný text: [LICENSE](LICENSE).
-
----
+**Custom Non-Commercial License**: kód můžeš kopírovat, upravovat a nekomerčně sdílet, autora
+je třeba uvést a licenci zachovat. Komerční využití jen se souhlasem autora. Plný text: [LICENSE](LICENSE).
 
 ## 🙌 Poděkování
 
-`discord.py` tým a komunita · autoři `yt-dlp` a `FFmpeg` · zdroje free her: Epic Games,
-Steam, PlayStation Blog, r/FreeGameFindings
+Tým a komunita `discord.py` · autoři `yt-dlp` a `FFmpeg` · Bible kralická · zdroje her zdarma:
+Epic Games, GamerPower, PlayStation Blog
 
----
-
-Šťastné hraní a čtení! 🎵📖🎮
+Šťastné hraní a požehnaný den! 🎵📖🎮

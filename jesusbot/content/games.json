@@ -1,0 +1,2977 @@
+{
+ "genres": {
+  "fps": {
+   "label": "🎯 Střílečky",
+   "keywords": [
+    "shooter",
+    "strike",
+    "battlefield",
+    "call of duty",
+    "warfare",
+    "sniper",
+    "doom",
+    "halo"
+   ],
+   "cisty": [
+    "Ať ti sedí každá rána a crosshair je pevný jako tvoje víra. 🎯",
+    "Ať máš rychlé reflexy, klidnou ruku a tým, co hraje spolu. 🔫",
+    "Ať tě nikdo nepředběhne na rohu a každý peek vyjde. 👀"
+   ],
+   "drsny": [
+    "Ať nenarazíš na wallhackera a tvůj tým aspoň trochu míří. 🎯",
+    "Ať tě nezabije nějakej camper, co sedí v rohu od začátku kola. 🏕️"
+   ]
+  },
+  "battleroyale": {
+   "label": "🪂 Battle royale",
+   "keywords": [
+    "royale",
+    "battlegrounds",
+    "warzone"
+   ],
+   "cisty": [
+    "Ať přistaneš na dobrém místě a zóna je k tobě milosrdná. 🪂",
+    "Ať vydržíš až do posledního kruhu – a ještě dál. 👑"
+   ],
+   "drsny": [
+    "Ať tě nesundá týpek, co celou hru ležel v křoví. 🌿",
+    "Ať ti zóna nespadne přímo na hlavu, jako vždycky. 🌀"
+   ]
+  },
+  "moba": {
+   "label": "🏰 MOBA",
+   "keywords": [
+    "moba",
+    "dota",
+    "legends",
+    "smite",
+    "heroes"
+   ],
+   "cisty": [
+    "Ať máš dobrý draft, čistou lajnu a tým, co komunikuje. 🏰",
+    "Ať tvůj jungler gankne přesně, když to potřebuješ. 🌲"
+   ],
+   "drsny": [
+    "Ať tvůj tým nekrmí a chat zůstane aspoň trochu lidskej. 🤐",
+    "Ať nikdo nepíše „ff 15“ hned v desáté minutě. 🏳️"
+   ]
+  },
+  "mmo": {
+   "label": "🌍 MMO",
+   "keywords": [
+    "online",
+    "world of",
+    "mmo",
+    "realm"
+   ],
+   "cisty": [
+    "Ať je tvoje guilda věrná a raid bez wipe. 🛡️",
+    "Ať ti padne ten vzácný drop, po kterém jdeš měsíce. 💎"
+   ],
+   "drsny": [
+    "Ať tvůj tank netáhne celou místnost najednou. 😩",
+    "Ať se nikdo v raidu neAFKuje na wc zrovna u bosse. 🚽"
+   ]
+  },
+  "rpg": {
+   "label": "🧙 RPG",
+   "keywords": [
+    "rpg",
+    "souls",
+    "fantasy",
+    "quest",
+    "dragon",
+    "elder",
+    "witcher",
+    "gate"
+   ],
+   "cisty": [
+    "Ať tvoje cesta vede k velkým příběhům a ještě lepším rozhodnutím. 🧙",
+    "Ať máš vždycky dost lektvarů a odvahy na dalšího bosse. 🧪",
+    "Ať tvůj build drží a příběh tě vtáhne. 📜"
+   ],
+   "drsny": [
+    "Ať tvůj inventář není plnej harampádí, co stejně nikdy neprodáš. 🎒",
+    "Ať ti save nesmaže nějakej bug po 40 hodinách. 💾"
+   ]
+  },
+  "openworld": {
+   "label": "🗺️ Otevřený svět",
+   "keywords": [
+    "open world",
+    "grand theft",
+    "red dead",
+    "far cry",
+    "assassin"
+   ],
+   "cisty": [
+    "Ať objevíš každé skryté místo a mapa ti nikdy nedojde. 🗺️",
+    "Ať tě svět překvapí něčím krásným za každým kopcem. 🏞️"
+   ],
+   "drsny": [
+    "Ať tě uprostřed mise nesejme náhodnej idiot na motorce. 🏍️"
+   ]
+  },
+  "survival": {
+   "label": "🪓 Survival",
+   "keywords": [
+    "survival",
+    "survive",
+    "zombie",
+    "craft",
+    "island",
+    "forest",
+    "rust",
+    "ark",
+    "dayz"
+   ],
+   "cisty": [
+    "Ať máš vždycky co jíst, kde spát a s kým přežít. 🪓",
+    "Ať tvoje základna vydrží každou noc i každý útok. 🏕️",
+    "Ať přežiješ další den – a ten další taky. 🌅"
+   ],
+   "drsny": [
+    "Ať tě nesejmou sousedi zrovna, když jdeš na záchod. 🚽",
+    "Ať ti zombíci nerozbijou barák, co jsi stavěl tři dny. 🧟"
+   ]
+  },
+  "horror": {
+   "label": "👻 Horory",
+   "keywords": [
+    "horror",
+    "fear",
+    "scream",
+    "dark",
+    "nightmare",
+    "evil",
+    "ghost",
+    "dead",
+    "silent",
+    "outlast"
+   ],
+   "cisty": [
+    "Ať tě nic nevyleká víc, než sneseš – a světlo ti nedojde. 🔦",
+    "Ať máš odvahu jít dál, i když se ti třesou kolena. 👻",
+    "Ať tě strach nezastaví a baterka nevybije. 🔋"
+   ],
+   "drsny": [
+    "Ať se nepoděláš strachy – nebo aspoň ne moc. 😱",
+    "Ať tě ten jumpscare nevyhodí ze židle. 🪑"
+   ]
+  },
+  "sandbox": {
+   "label": "🧱 Sandbox a stavění",
+   "keywords": [
+    "build",
+    "sandbox",
+    "craft",
+    "lego",
+    "terraria",
+    "garry"
+   ],
+   "cisty": [
+    "Ať se ti stavby povedou přesně podle představ – nebo ještě líp. 🧱",
+    "Ať máš nápady jako Noe při stavbě archy. 🛶"
+   ],
+   "drsny": [
+    "Ať ti někdo nezboří stavbu, na které jsi seděl celou noc. 💥"
+   ]
+  },
+  "racing": {
+   "label": "🏎️ Závody",
+   "keywords": [
+    "racing",
+    "rally",
+    "forza",
+    "drive",
+    "f1",
+    "speed",
+    "kart",
+    "motorsport",
+    "gran turismo",
+    "trackmania"
+   ],
+   "cisty": [
+    "Ať ti to klouže jen tam, kde chceš, a v cíli jsi první. 🏁",
+    "Ať máš ideální stopu a nervy z oceli. 🏎️"
+   ],
+   "drsny": [
+    "Ať tě v první zatáčce nesestřelí nějakej kamikaze. 💥"
+   ]
+  },
+  "sport": {
+   "label": "⚽ Sport",
+   "keywords": [
+    "fc ",
+    "fifa",
+    "nba",
+    "nhl",
+    "madden",
+    "pes ",
+    "football",
+    "soccer",
+    "tennis",
+    "golf",
+    "ufc"
+   ],
+   "cisty": [
+    "Ať ti padne každý gól a tvůj tým hraje jako jeden muž. ⚽",
+    "Ať máš fair play a výhru navrch. 🏆"
+   ],
+   "drsny": [
+    "Ať tě nesejme scripting v 90. minutě. 🤬",
+    "Ať ti nepadne gól z nesmyslné střely přes půl hřiště. 🥅"
+   ]
+  },
+  "strategy": {
+   "label": "♟️ Strategie",
+   "keywords": [
+    "strategy",
+    "civilization",
+    "total war",
+    "age of",
+    "crusader",
+    "europa",
+    "stellaris",
+    "xcom",
+    "anno"
+   ],
+   "cisty": [
+    "Ať máš plán na deset tahů dopředu a štěstí na jedenáctý. ♟️",
+    "Ať tvoje říše vzkvétá a spojenci drží slovo. 🏰"
+   ],
+   "drsny": [
+    "Ať tě nezradí spojenec zrovna, když posíláš armádu jinam. 🗡️"
+   ]
+  },
+  "simulation": {
+   "label": "🚜 Simulátory",
+   "keywords": [
+    "simulator",
+    "simulation",
+    "farming",
+    "truck",
+    "flight",
+    "euro",
+    "tycoon",
+    "manager",
+    "house flipper"
+   ],
+   "cisty": [
+    "Ať ti všechno funguje jako hodinky a práce tě baví. 🚜",
+    "Ať jsou tvoje čísla zelená a klienti spokojení. 📈"
+   ],
+   "drsny": [
+    "Ať tvoje firma nezkrachuje kvůli jednomu blbýmu rozhodnutí. 📉"
+   ]
+  },
+  "platformer": {
+   "label": "🍄 Plošinovky",
+   "keywords": [
+    "platform",
+    "jump",
+    "mario",
+    "celeste",
+    "hollow",
+    "ori"
+   ],
+   "cisty": [
+    "Ať ti vyjde každý skok a checkpoint je vždycky blízko. 🍄",
+    "Ať máš prsty rychlé a trpělivost nekonečnou. 🕹️"
+   ],
+   "drsny": [
+    "Ať neumřeš 200× na stejným skoku. Nebo aspoň ne 300×. 💀"
+   ]
+  },
+  "roguelike": {
+   "label": "🎲 Roguelike",
+   "keywords": [
+    "rogue",
+    "dungeon",
+    "dead cells",
+    "slay",
+    "isaac",
+    "hades",
+    "vampire"
+   ],
+   "cisty": [
+    "Ať ti RNG přeje a každý run je o kousek dál. 🎲",
+    "Ať najdeš ten jeden předmět, co změní celý run. 🗝️"
+   ],
+   "drsny": [
+    "Ať ti RNG konečně jednou nedá tu nejhorší možnou kombinaci. 🙃"
+   ]
+  },
+  "fighting": {
+   "label": "🥊 Bojovky",
+   "keywords": [
+    "fighter",
+    "fighting",
+    "tekken",
+    "mortal",
+    "street fighter",
+    "smash"
+   ],
+   "cisty": [
+    "Ať ti vyjdou všechna komba a soupeř se nestačí divit. 🥊",
+    "Ať máš perfektní timing a chladnou hlavu. ⏱️"
+   ],
+   "drsny": [
+    "Ať tě nesejme nějakej button-masher, co neví, co dělá. 🎮"
+   ]
+  },
+  "party": {
+   "label": "🎉 Party hry",
+   "keywords": [
+    "party",
+    "guys",
+    "among",
+    "jackbox",
+    "gang",
+    "overcooked",
+    "golf with"
+   ],
+   "cisty": [
+    "Ať se nasmějete, až vás budou bolet břicha. 😂",
+    "Ať je to hlavně zábava – a výhra jako bonus. 🎉"
+   ],
+   "drsny": [
+    "Ať kamarádství přežije tuhle hru. Nebo aspoň většina. 💔"
+   ]
+  },
+  "coop": {
+   "label": "🤝 Kooperace",
+   "keywords": [
+    "co-op",
+    "coop",
+    "together",
+    "lethal",
+    "repo",
+    "peak"
+   ],
+   "cisty": [
+    "Ať je tým sehraný a nikdo nezůstane pozadu. 🤝",
+    "Ať se na sebe můžete spolehnout – ve hře i mimo ni. 🧗"
+   ],
+   "drsny": [
+    "Ať tě spoluhráč neopustí zrovna, když tě něco žere. 🫠"
+   ]
+  },
+  "extraction": {
+   "label": "🎒 Extraction",
+   "keywords": [
+    "extraction",
+    "tarkov",
+    "arena breakout",
+    "hunt",
+    "raiders",
+    "delta force"
+   ],
+   "cisty": [
+    "Ať se vrátíš s plným batohem a bez škrábnutí. 🎒",
+    "Ať najdeš exit včas a loot stojí za to. 🚪"
+   ],
+   "drsny": [
+    "Ať tě nesundá rat v křoví pět metrů před extraktem. 🐀"
+   ]
+  },
+  "cards": {
+   "label": "🃏 Karty a deskovky",
+   "keywords": [
+    "card",
+    "hearthstone",
+    "gwent",
+    "poker",
+    "chess",
+    "magic",
+    "balatro",
+    "tabletop"
+   ],
+   "cisty": [
+    "Ať máš v ruce ty správné karty ve správnou chvíli. 🃏",
+    "Ať je tvůj balíček silný a tah promyšlený. ♠️"
+   ],
+   "drsny": [
+    "Ať tvůj soupeř dostane tu nejhorší ruku v historii. 😈"
+   ]
+  },
+  "puzzle": {
+   "label": "🧩 Logické",
+   "keywords": [
+    "puzzle",
+    "portal",
+    "witness",
+    "tetris",
+    "baba"
+   ],
+   "cisty": [
+    "Ať ti to v hlavě docvakne dřív, než se zamotáš. 🧩",
+    "Ať máš bystrý rozum a jasné myšlenky. 💡"
+   ],
+   "drsny": [
+    "Ať nemusíš googlit návod po pěti minutách. 🔎"
+   ]
+  },
+  "rhythm": {
+   "label": "🎵 Rytmické",
+   "keywords": [
+    "beat",
+    "rhythm",
+    "osu",
+    "guitar",
+    "dance",
+    "geometry"
+   ],
+   "cisty": [
+    "Ať ti sedne každá nota a combo nikdy nespadne. 🎵",
+    "Ať máš rytmus v krvi a prsty jako blesk. ⚡"
+   ],
+   "drsny": [
+    "Ať nepokazíš full combo na poslední notě. Zase. 💀"
+   ]
+  },
+  "roleplay": {
+   "label": "🎭 Roleplay servery",
+   "keywords": [
+    "roleplay",
+    "fivem",
+    "redm",
+    "altv",
+    "rage mp",
+    "ragemp"
+   ],
+   "cisty": [
+    "Ať je tvoje postava zajímavá a scény stojí za zapamatování. 🎭",
+    "Ať máš dobrý příběh a ještě lepší spoluhráče. 📜"
+   ],
+   "drsny": [
+    "Ať tě nikdo nesejme bez RP důvodu. 🚔",
+    "Ať admini zrovna nespí, když to budeš potřebovat. 🛎️"
+   ]
+  },
+  "milsim": {
+   "label": "🪖 Vojenské simulace",
+   "keywords": [
+    "arma",
+    "squad",
+    "hell let loose",
+    "reforger",
+    "thunder",
+    "tanks",
+    "warships",
+    "warplanes",
+    "milsim",
+    "gray zone"
+   ],
+   "cisty": [
+    "Ať drží rozkazy, rádio i morálka. 🪖",
+    "Ať je četa sehraná a velitel ví, co dělá. 📻"
+   ],
+   "drsny": [
+    "Ať tě nesejme vlastní kulometník. Zase. 🫡"
+   ]
+  }
+ },
+ "games": [
+  {
+   "name": "League of Legends",
+   "aliases": [
+    "lol"
+   ],
+   "genre": "moba",
+   "cisty": [
+    "Ať máš čistou lajnu, dobrý draft a tým, co se domluví. 🏰"
+   ],
+   "drsny": [
+    "Ať tě **toxicita** mine obloukem ↩️ a spoluhráči konečně pochopí, že **věž se nepushuje sama**! 🏰"
+   ]
+  },
+  {
+   "name": "Counter-Strike 2",
+   "aliases": [
+    "cs2",
+    "counter strike 2"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať ti sedne **AIM** 🎯, ekonomika drží a smoky padají přesně. 💨"
+   ],
+   "drsny": [
+    "Ať ti sedne **AIM** 🎯 a nenarazíš na žádnýho **bota** 🤖."
+   ]
+  },
+  {
+   "name": "Counter-Strike: Global Offensive",
+   "aliases": [
+    "csgo",
+    "cs go"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať tě **AIM** podrží 🎯 a tým hraje jako jeden. 🤝"
+   ],
+   "drsny": [
+    "Ať tě **AIM** podrží 🎯 a tvůj **tým** nestojí za **hovno**! 💩"
+   ]
+  },
+  {
+   "name": "Satisfactory",
+   "aliases": [],
+   "genre": "simulation",
+   "cisty": [
+    "Ať ti **továrna** jede plynule ⚙️ a pásy se nikdy nezaseknou. 🏭"
+   ],
+   "drsny": [
+    "Ať ti **továrna** jede plynule ⚙️ a ne jako by ji stavěl nějakej **ožrala**! 🍺"
+   ]
+  },
+  {
+   "name": "Minecraft",
+   "aliases": [
+    "minecraft launcher",
+    "minecraft java edition",
+    "minecraft bedrock"
+   ],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať **diamanty** 💎 najdeš dřív, než ztratíš **trpělivost** s creepery. 💥",
+    "Ať se ti stavba povede a creeper si vybere jiný dům. 🏡"
+   ],
+   "drsny": [
+    "Ať tě creeper nepozdraví zrovna u truhly s diamantama. 💥"
+   ]
+  },
+  {
+   "name": "Mafia",
+   "aliases": [
+    "mafia definitive edition",
+    "mafia: definitive edition"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Buď jako Tommy – **čest** je to jediné, co tě drží nad vodou. 👔"
+   ],
+   "drsny": [
+    "Pamatuj, **Přátelství je sračka** 🤫. Buď jako Tommy. **Čest** je to jediný, co tě drží nad vodou. 👔"
+   ]
+  },
+  {
+   "name": "Mafia II",
+   "aliases": [
+    "mafia ii definitive edition",
+    "mafia 2"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Vítej v **rodině** 🤝. Ať ti mafiánský život v Empire Bay vydrží co nejdýl."
+   ]
+  },
+  {
+   "name": "Mafia III",
+   "aliases": [
+    "mafia 3",
+    "mafia iii definitive edition"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať je New Bordeaux tvoje a pomsta sladká. 🎷"
+   ]
+  },
+  {
+   "name": "Mafia: The Old Country",
+   "aliases": [
+    "mafia the old country"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať tě Sicílie přijme do rodiny a čest zůstane neposkvrněná. 🍋"
+   ]
+  },
+  {
+   "name": "Resident Evil 2",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať máš v Raccoon City **dost nábojů** 🔫 a G-Virus tě nechá na pokoji. 🧟"
+   ]
+  },
+  {
+   "name": "Resident Evil 3",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať **Nemesis** dá pokoj a jde otravovat někoho, kdo o to fakt stojí. **STARS!** 🏃‍♀️"
+   ]
+  },
+  {
+   "name": "Resident Evil 4",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať ti **Ashley** nechodí do rány a obchodník má vždycky co nabídnout. 🛒"
+   ],
+   "drsny": [
+    "Ať tě **Ashley nesere** 😠 a nechodí ti do rány."
+   ]
+  },
+  {
+   "name": "Resident Evil 7",
+   "aliases": [
+    "resident evil 7 biohazard"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať noc u **Bakerů** přežiješ s co nejmenším **psychickým poškozením** 🧠. Vítej v rodině... zase. 🏚️"
+   ]
+  },
+  {
+   "name": "Resident Evil 8",
+   "aliases": [
+    "resident evil village"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě **paní Dimitrescu** nechá na pokoji 😩 a vesnice vydá svá tajemství. 🏰"
+   ]
+  },
+  {
+   "name": "Resident Evil Requiem",
+   "aliases": [
+    "resident evil 9"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať máš dost bylinek, nábojů i odvahy. Vítej zpátky v Raccoon City. 🌿"
+   ]
+  },
+  {
+   "name": "KLETKA",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať ti **benzín nikdy nedojde** ⛽. V téhle díře bys zůstat nechtěl, věř mi."
+   ]
+  },
+  {
+   "name": "КЛЕТЬ Демо",
+   "aliases": [
+    "клеть",
+    "klet"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě **soused** radši ignoruje. Přejeme ti co nejdelší život. 🤞"
+   ]
+  },
+  {
+   "name": "Ready or Not",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať máš **klidnou hlavu** 🧘. Jeden špatný pohyb a víš, jak to končí. **Clear!** 🚨"
+   ]
+  },
+  {
+   "name": "Roblox",
+   "aliases": [],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať tě napadají jen ty **dobrý nápady** ✨ a radost ze hry ti vydrží dlouho. **Tvoř!**"
+   ]
+  },
+  {
+   "name": "Dota 2",
+   "aliases": [
+    "dota"
+   ],
+   "genre": "moba",
+   "cisty": [
+    "Ať tvůj **draft** drží pohromadě 🛡️ a **chat** zůstane tišší než obvykle. **GG WP.**"
+   ]
+  },
+  {
+   "name": "Cyberpunk 2077",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať je Night City k tobě laskavé a chrom vždycky stačí, V. 🌃"
+   ],
+   "drsny": [
+    "Pamatuj, **Johnny není vždycky zmrd** 🤘. Užij si Night City, V."
+   ]
+  },
+  {
+   "name": "Elden Ring",
+   "aliases": [
+    "elden ring nightreign",
+    "elden ring: nightreign"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať **boss** padne dřív, než ti stihne zlomit vůli 💔. Ať tě vede milost, Poskvrněný. ✨"
+   ],
+   "drsny": [
+    "Ať **boss** padne dřív, než ti stihne zlomit vůli 💔. **YOU DIED.**"
+   ]
+  },
+  {
+   "name": "Team Fortress 2",
+   "aliases": [
+    "tf2"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať ti **nostalgie** zabíjí míň než nepřátelská **Pyro** 🔥. *Mmmph Mmmph!*"
+   ]
+  },
+  {
+   "name": "Rust",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať ti **základna** drží 🧱 a sousedi jsou mírumilovní. 🕊️"
+   ],
+   "drsny": [
+    "Ať ti **základna** drží 🧱 a sousedi nejsou **psychopati s raketometem** 🚀."
+   ]
+  },
+  {
+   "name": "ARK: Survival Evolved",
+   "aliases": [
+    "ark survival evolved",
+    "ark: survival ascended",
+    "ark survival ascended"
+   ],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě **dinosauři** spíš respektují než konzumují. **Tame all the things!** 🦖"
+   ]
+  },
+  {
+   "name": "Grand Theft Auto V",
+   "aliases": [
+    "gta v",
+    "gta 5",
+    "grand theft auto v enhanced",
+    "gta online",
+    "grand theft auto v legacy"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať tvoje peněženka zůstane plná a Los Santos bezpečné. 💵"
+   ],
+   "drsny": [
+    "Ať **nenarazíš na moddery** 🚫 a tvoje peněženka zůstane plná. 💵"
+   ]
+  },
+  {
+   "name": "Grand Theft Auto VI",
+   "aliases": [
+    "gta vi",
+    "gta 6"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Konečně! Ať je Leonida tvoje a čekání stálo za to. 🌴"
+   ]
+  },
+  {
+   "name": "Fall Guys",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať tě to **nevyhodí** na poslední překážce. **Koruna čeká!** 👑"
+   ]
+  },
+  {
+   "name": "Terraria",
+   "aliases": [],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať tvoje **podzemí** skrývá víc **pokladů** 💰 než pastí."
+   ]
+  },
+  {
+   "name": "Phasmophobia",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať **duchové** jen šeptají do mikrofonu 🎤 a ne do duše. **Evidence!**"
+   ]
+  },
+  {
+   "name": "Valheim",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě **vítr** 🌬️ vede správným směrem a loď ti neodpluje bez tebe. **Skål!** 🍻"
+   ]
+  },
+  {
+   "name": "Among Us",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať tě **impostor** neodpráskne hned po startu 🔪 a posádka používá **mozek**! 🧠"
+   ]
+  },
+  {
+   "name": "Rocket League",
+   "aliases": [],
+   "genre": "sport",
+   "cisty": [
+    "Ať ti to lítá do **brány** 🥅 a ne naprosto mimo stadion. **Calculated!**"
+   ]
+  },
+  {
+   "name": "The Witcher 3",
+   "aliases": [
+    "the witcher 3: wild hunt",
+    "the witcher 3 wild hunt",
+    "zaklinac 3"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať je cesta za **Ciri** klidná, **rozhodnutí rozumná** 🧐 a Gwent ti jde líp než všem hospodským dohromady. 🃏"
+   ]
+  },
+  {
+   "name": "The Witcher 4",
+   "aliases": [
+    "zaklinac 4"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tě Ciri vede bezpečně a stříbro nikdy nezrezaví. 🐺"
+   ]
+  },
+  {
+   "name": "Red Dead Redemption 2",
+   "aliases": [
+    "rdr2",
+    "red dead online"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať si udržíš **čest** ✨ a kůň ti zůstane věrný až do konce. 🐴"
+   ],
+   "drsny": [
+    "Ať si udržíš **čest** ✨ a koně ti nikdy **nesestřelí náhodný idiot** v lese. 🐴"
+   ]
+  },
+  {
+   "name": "Hades",
+   "aliases": [],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať se **Zagreus** konečně dostane **nahoru** ⬆️ bez dalších pater agrese. **Chthonic!**"
+   ]
+  },
+  {
+   "name": "Hades II",
+   "aliases": [
+    "hades 2"
+   ],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať Melinoë porazí Čas a bohové jsou ti nakloněni. 🌙"
+   ]
+  },
+  {
+   "name": "Tom Clancy's Rainbow Six Siege X",
+   "aliases": [
+    "rainbow six siege",
+    "tom clancy's rainbow six siege",
+    "r6",
+    "r6 siege"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať ti **taktika** sedne 🛡️ a **drony** ukážou všechno, co mají. **Pew pew!**"
+   ]
+  },
+  {
+   "name": "Skyrim",
+   "aliases": [
+    "the elder scrolls v: skyrim",
+    "the elder scrolls v skyrim special edition",
+    "skyrim special edition"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tě **draci** nechají v klidu 🐉 a **Fus Ro Dah** používáš jen, když opravdu **chceš** 📢."
+   ]
+  },
+  {
+   "name": "The Elder Scrolls IV: Oblivion Remastered",
+   "aliases": [
+    "oblivion",
+    "oblivion remastered"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať zavřeš všechny brány Oblivionu a nezabloudíš v Cyrodiilu. 🔥"
+   ]
+  },
+  {
+   "name": "The Binding of Isaac: Rebirth",
+   "aliases": [
+    "binding of isaac"
+   ],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať **RNG** konečně jednou stojí na tvojí straně. **Bůh ti žehnej!** 🙏"
+   ]
+  },
+  {
+   "name": "Dead by Daylight",
+   "aliases": [
+    "dbd"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě **Killer** míjí 🔪 a tvoje **loopování** má styl. **Run!** 🏃"
+   ]
+  },
+  {
+   "name": "Project Zomboid",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať přežiješ další den 🗓️ a **nemrtví** ti nerozbijou barák na cihly. 🧟"
+   ]
+  },
+  {
+   "name": "Half-Life",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať tě nic nesežere 👽 a **Freeman** by se za tebe nemusel stydět. 🔬"
+   ]
+  },
+  {
+   "name": "Half-Life 2",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať jdeš dopředu stejně tiše a **efektivně** jako **Gordon** 💥."
+   ]
+  },
+  {
+   "name": "Half-Life: Alyx",
+   "aliases": [
+    "half life alyx"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať **Combine** neví, že existuješ, dokud není **pozdě** 💥."
+   ]
+  },
+  {
+   "name": "VALORANT",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať ti **AIM drží** 🎯 a **ekonomika** se nezhroutí během dvou kol. **Jistota!**"
+   ]
+  },
+  {
+   "name": "Arena Breakout: Infinite",
+   "aliases": [
+    "arena breakout infinite"
+   ],
+   "genre": "extraction",
+   "cisty": [
+    "Ať **extrahuješ s lootem** 💰 a vrátíš se bez jediného škrábance. **PMC master!**"
+   ]
+  },
+  {
+   "name": "Fallout",
+   "aliases": [
+    "fallout 1"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tě **pustina nezlomí** 💔 a **atomovky** zůstanou jen na ozdobu. ☢️"
+   ]
+  },
+  {
+   "name": "Fallout 2",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvoje cesta končí spíš **úsměvem** 😊 než velkým **bum**! 💣"
+   ]
+  },
+  {
+   "name": "Fallout 3",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať **Project Purity** konečně udělá svět **lepším místem** 💧."
+   ]
+  },
+  {
+   "name": "Fallout: New Vegas",
+   "aliases": [
+    "fallout new vegas"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať ti **plán vyjde** 🤞 a **Vegas** je opravdu tvoje. **The Strip!** 🎰"
+   ]
+  },
+  {
+   "name": "Fallout 4",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať najdeš, co hledáš 👀, a **Commonwealth** dáš do kupy. 🛠️"
+   ],
+   "drsny": [
+    "Ať tě Preston nevotravuje s další osadou, co potřebuje pomoct. 🏚️"
+   ]
+  },
+  {
+   "name": "Fallout 76",
+   "aliases": [],
+   "genre": "mmo",
+   "cisty": [
+    "Ať potkáš víc **lidí** 🤝 než prázdných baráků. **Welcome home!**"
+   ]
+  },
+  {
+   "name": "Kingdom Come: Deliverance",
+   "aliases": [
+    "kingdom come deliverance",
+    "kcd"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvoje jízdy na **Šedivce** 🐴 neskončí v blátě. **Jindřich!** 🛡️"
+   ],
+   "drsny": [
+    "Ať tvoje jízdy na **Šedivce** 🐴 neskončí držkou v blátě. **Jindřich!** 🛡️"
+   ]
+  },
+  {
+   "name": "Kingdom Come: Deliverance II",
+   "aliases": [
+    "kingdom come deliverance ii",
+    "kcd2",
+    "kingdom come deliverance 2"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať se **Jindra** dočká **klidu** a ty nepadáš v každém souboji. **Bojuj!** ⚔️",
+    "Ať máš vždycky dost Spasitelské pálenky na uložení hry. 🍶"
+   ]
+  },
+  {
+   "name": "Outlast",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě **Chris Walker** nikdy nechytí 🏃 a baterky do kamery vydrží. 🔋"
+   ],
+   "drsny": [
+    "Ať tě **Chris Walker** nikdy nechytí 🏃. *Shut up, little piggy.* 🐷"
+   ]
+  },
+  {
+   "name": "Outlast 2",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať přežiješ tuhle **šílenou jízdu** a víra ti zůstane neporušená. 🙏"
+   ],
+   "drsny": [
+    "BŮH CHCE TO DÍTĚ, BŮH CHCE TO DÍTĚ! 🙏 Ať přežiješ tuhle **šílenou jízdu**."
+   ]
+  },
+  {
+   "name": "The Outlast Trials",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať **přežiješ testy** 🧪 se všemi **končetinami** na místě. **Reagent!**"
+   ]
+  },
+  {
+   "name": "Escape from Tarkov",
+   "aliases": [
+    "tarkov",
+    "eft"
+   ],
+   "genre": "extraction",
+   "cisty": [
+    "Ať extrahuješ dřív, než ti dojde **krev** 🩸, a batoh je plný. 🎒"
+   ],
+   "drsny": [
+    "Ať tě nezastřelí týpek s **TOZkou přes půl mapy** 🚫 a extrahuješ dřív, než ti dojde **krev** 🩸."
+   ]
+  },
+  {
+   "name": "The Last of Us",
+   "aliases": [
+    "the last of us part i",
+    "the last of us part ii",
+    "the last of us part ii remastered"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě **svět nezlomí** a každý krok stojí za to. **Přežij!** 🦠"
+   ]
+  },
+  {
+   "name": "Dark Souls III",
+   "aliases": [
+    "dark souls 3"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať **boss padne** dřív, než ty padneš **psychicky** 😵. **Praise the Sun!** 🌞"
+   ]
+  },
+  {
+   "name": "Starfield",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať je tvůj **vesmír** 🌌 plný objevů a ne prázdných planet. **Discovery!**"
+   ]
+  },
+  {
+   "name": "Forza Horizon 5",
+   "aliases": [
+    "forza horizon 4",
+    "forza horizon 6"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať ti to **klouže** jen když chceš 🏎️, ne když to nejmíň potřebuješ. **Drift master!**"
+   ]
+  },
+  {
+   "name": "Genshin Impact",
+   "aliases": [
+    "genshin"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať jsou tvé **denní úkoly** 🔮 vždy splněné a ať ti Pán zabrání farmit **artefakty** s těmi nejhoršími staty. 😇"
+   ]
+  },
+  {
+   "name": "Schedule I",
+   "aliases": [
+    "schedule 1"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať tvoje **impérium** roste a fízlové koukají jinam. 🚔"
+   ],
+   "drsny": [
+    "Ať ti **kontraband** projde pod nosem fízlů 🚔 a tvoje **impérium** roste. 💊"
+   ]
+  },
+  {
+   "name": "Geometry Dash",
+   "aliases": [],
+   "genre": "rhythm",
+   "cisty": [
+    "Ať tvůj **click** sedne na milisekundu přesně 🔊 a ten poslední **triple spike** nezlomí nervy. 🔺"
+   ]
+  },
+  {
+   "name": "ARC Raiders",
+   "aliases": [],
+   "genre": "extraction",
+   "cisty": [
+    "Ať se ti **roboti** vyhýbají 🤖 a tvůj **loot** stojí za ten risk. **Scavenge or die!** 🛠️"
+   ]
+  },
+  {
+   "name": "The Forest",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tvůj **dům na stromě** vydrží nájezdy mutantů 🌲 a malého **Timmyho** jednou fakt najdeš. 🦴"
+   ]
+  },
+  {
+   "name": "Sons Of The Forest",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať ti **Kelvin** nekácí stromy na hlavu a **Virginia** ti kryje záda, když jde do tuhého. 🔫"
+   ]
+  },
+  {
+   "name": "Fortnite",
+   "aliases": [],
+   "genre": "battleroyale",
+   "cisty": [
+    "Přeji ti nejvíce **Victory Royale!** 👑 A ať stavíš rychleji než ostatní. 🏗️"
+   ]
+  },
+  {
+   "name": "Apex Legends",
+   "aliases": [
+    "apex"
+   ],
+   "genre": "battleroyale",
+   "cisty": [
+    "Zkus tentokrát počkat na spoluhráče i po dopadu.",
+    "Ať je tvůj squad sehraný a zóna vždycky po ruce. 🪂"
+   ],
+   "drsny": [
+    "Ať tvůj Wraith nepadne na první dropu a neodpojí se. 🫠"
+   ]
+  },
+  {
+   "name": "PUBG: BATTLEGROUNDS",
+   "aliases": [
+    "pubg",
+    "playerunknown's battlegrounds",
+    "pubg battlegrounds"
+   ],
+   "genre": "battleroyale",
+   "cisty": [
+    "Dvacet minut sbírání výbavy pro někoho jinýho.",
+    "Winner winner, chicken dinner! 🍗 Ať je dnešní večeře tvoje."
+   ]
+  },
+  {
+   "name": "Call of Duty",
+   "aliases": [
+    "call of duty hq",
+    "call of duty: warzone",
+    "call of duty warzone",
+    "warzone",
+    "call of duty: black ops 7",
+    "call of duty black ops 6",
+    "call of duty: modern warfare iii"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Maminku z toho prosím vynechte.",
+    "Ať máš UAV vždycky nahoře a killstreak plný. 🚁"
+   ],
+   "drsny": [
+    "Ať tě nesejme nějakej desetiletej sweat s mikrofonem na maximum. 🎤"
+   ]
+  },
+  {
+   "name": "Battlefield 6",
+   "aliases": [
+    "battlefield 2042",
+    "battlefield 1",
+    "battlefield v",
+    "battlefield 4"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Prosím tě, dneska alespoň jednou oživ medika vedle sebe.",
+    "Ať tvůj tank vydrží a medik je vždycky blízko. 🪖"
+   ],
+   "drsny": [
+    "Ať tě nesundá jet, kterej celou hru krouží nad mapou. ✈️"
+   ]
+  },
+  {
+   "name": "Overwatch 2",
+   "aliases": [
+    "overwatch"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ne, opravdu za všechno nemůže support.",
+    "Ať máš healery, co healujou, a tanka, co drží. 🛡️"
+   ],
+   "drsny": [
+    "Ať tvůj tým konečně nepickne pět DPS. 🙄"
+   ]
+  },
+  {
+   "name": "Marvel Rivals",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať tvůj tým drží spolu a ultimáty padají ve správnou chvíli. 🦸"
+   ]
+  },
+  {
+   "name": "Destiny 2",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať je tvůj loot exotický a raid bez wipe, Strážce. 🌌"
+   ]
+  },
+  {
+   "name": "Helldivers 2",
+   "aliases": [
+    "helldivers ii"
+   ],
+   "genre": "coop",
+   "cisty": [
+    "Odpuštění máš. Teď už jen vysvětlit týmu tu orbitální palbu.",
+    "Za Super Zemi! 🌍 Ať tvoje stratagemy padají přesně tam, kam mají."
+   ],
+   "drsny": [
+    "Ať tě nesmaže vlastní orbitální úder. Zase. ☄️"
+   ]
+  },
+  {
+   "name": "Deep Rock Galactic",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Sedmý den se odpočívá. Odbory ti to neřekly?",
+    "Rock and Stone! ⛏️ Ať najdeš všechno zlato a nikdo nezůstane v jeskyni."
+   ]
+  },
+  {
+   "name": "Lethal Company",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Za ty peníze bych tam taky nešel.",
+    "Ať splníš kvótu a vrátíš se na loď celý. 📦"
+   ],
+   "drsny": [
+    "Ať tě nesežere ten šmejd, co se tváří jako kamarád. 👁️"
+   ]
+  },
+  {
+   "name": "R.E.P.O.",
+   "aliases": [
+    "repo"
+   ],
+   "genre": "coop",
+   "cisty": [
+    "Prosím tě, nech to tentokrát nést někoho jinýho.",
+    "Ať doneseš lup v celku a nic nerozbiješ cestou. 📦"
+   ]
+  },
+  {
+   "name": "PEAK",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Miluj bližního svého. I když ti zrovna sežral poslední kokos.",
+    "Ať vylezete až nahoru a nikdo nespadne. 🧗"
+   ],
+   "drsny": [
+    "Ať tě spoluhráč nehodí z útesu „omylem“. 🪨"
+   ]
+  },
+  {
+   "name": "Content Warning",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Hlavně že to máte natočený.",
+    "Ať natočíš virální video a vrátíš se v jednom kuse. 🎥"
+   ]
+  },
+  {
+   "name": "Baldur's Gate 3",
+   "aliases": [
+    "baldurs gate 3",
+    "bg3"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Dal jsem ti svobodnou vůli. Ty stejně načteš poslední save.",
+    "Ať ti kostky padají na dvacítku a parta drží spolu. 🎲"
+   ],
+   "drsny": [
+    "Ať tě Astarion nesežere ve spánku. 🧛"
+   ]
+  },
+  {
+   "name": "Diablo IV",
+   "aliases": [
+    "diablo 4"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Pozdravuj dole.",
+    "Ať padá legendární loot a Sanktuárium se ti klaní. 🔥"
+   ]
+  },
+  {
+   "name": "Path of Exile 2",
+   "aliases": [
+    "path of exile",
+    "poe2",
+    "poe"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvůj build drží a passive tree se ti nezamotá. 🌳"
+   ]
+  },
+  {
+   "name": "World of Warcraft",
+   "aliases": [
+    "wow",
+    "world of warcraft classic"
+   ],
+   "genre": "mmo",
+   "cisty": [
+    "Sedmý den jsem odpočíval. Tobě očividně začíná raid.",
+    "Ať tvoje guilda drží pospolu a loot rolluje v tvůj prospěch. 🛡️ For the Alliance/Horde!"
+   ]
+  },
+  {
+   "name": "Final Fantasy XIV",
+   "aliases": [
+    "final fantasy xiv online",
+    "ffxiv",
+    "ff14"
+   ],
+   "genre": "mmo",
+   "cisty": [
+    "Ať je tvoje cesta Eorzeou plná dobrých přátel a krásných výhledů. 🌟"
+   ]
+  },
+  {
+   "name": "Old School RuneScape",
+   "aliases": [
+    "osrs",
+    "runescape"
+   ],
+   "genre": "mmo",
+   "cisty": [
+    "Ať ti padne pet a level jde nahoru. 🪓"
+   ],
+   "drsny": [
+    "Ať tě na wildy nesejme PKer zrovna s plným inventářem. ☠️"
+   ]
+  },
+  {
+   "name": "Black Desert",
+   "aliases": [
+    "black desert online"
+   ],
+   "genre": "mmo",
+   "cisty": [
+    "Ať ti enhance vyjde napoprvé. 🍀"
+   ]
+  },
+  {
+   "name": "Lost Ark",
+   "aliases": [],
+   "genre": "mmo",
+   "cisty": [
+    "Ať je honing úspěšný a raid hladký. ⚔️"
+   ]
+  },
+  {
+   "name": "Guild Wars 2",
+   "aliases": [],
+   "genre": "mmo",
+   "cisty": [
+    "Ať tě Tyria přijme a dynamické eventy přejí. 🐉"
+   ]
+  },
+  {
+   "name": "Warframe",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať ti padne ten díl, který farmíš už týden, Tenno. 🌀"
+   ]
+  },
+  {
+   "name": "Monster Hunter Wilds",
+   "aliases": [
+    "monster hunter world",
+    "monster hunter rise"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať ulovíš každou příšeru a padne ti vzácný materiál. 🐲"
+   ]
+  },
+  {
+   "name": "Black Myth: Wukong",
+   "aliases": [
+    "black myth wukong"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvoje hůl nikdy nezlomí a bossové padají jeden za druhým. 🐒"
+   ]
+  },
+  {
+   "name": "Sekiro: Shadows Die Twice",
+   "aliases": [
+    "sekiro"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Dvakrát? To je dost optimistický.",
+    "Ať ti vychází každý parry a vzkříšení nikdy nedojde. ⚔️"
+   ]
+  },
+  {
+   "name": "Dark Souls: Remastered",
+   "aliases": [
+    "dark souls",
+    "dark souls remastered"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Zázraky dělám, ale uhýbat musíš sám.",
+    "Ať najdeš každý bonfire a nezlomíš ovladač. 🔥"
+   ]
+  },
+  {
+   "name": "Lies of P",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať zůstaneš upřímný – nebo aspoň přežiješ. 🤥"
+   ]
+  },
+  {
+   "name": "Clair Obscur: Expedition 33",
+   "aliases": [
+    "expedition 33",
+    "clair obscur"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať expedice uspěje a tvoje parry jsou dokonalé. 🎨"
+   ]
+  },
+  {
+   "name": "Hogwarts Legacy",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Na jednu konkrétní kletbu ses naučil nějak rychle.",
+    "Ať ti kouzla vycházejí a koleje se o tebe perou. 🪄"
+   ]
+  },
+  {
+   "name": "Mass Effect Legendary Edition",
+   "aliases": [
+    "mass effect"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvoje posádka přežije sebevražednou misi, komandére. 🚀"
+   ]
+  },
+  {
+   "name": "Dragon Age: The Veilguard",
+   "aliases": [
+    "dragon age"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať je tvoje parta věrná a závoj drží. 🐉"
+   ]
+  },
+  {
+   "name": "Assassin's Creed Shadows",
+   "aliases": [
+    "assassin's creed",
+    "assassin's creed valhalla",
+    "assassin's creed odyssey",
+    "assassins creed"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať tvůj skok víry vždycky skončí v seně. 🌾"
+   ]
+  },
+  {
+   "name": "Far Cry 6",
+   "aliases": [
+    "far cry 5",
+    "far cry"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať osvobodíš každou základnu a nikdo tě nezpozoruje. 🌴"
+   ]
+  },
+  {
+   "name": "Watch Dogs: Legion",
+   "aliases": [
+    "watch dogs"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať je každý hack čistý a firewall měkký. 💻"
+   ]
+  },
+  {
+   "name": "Ghost of Tsushima",
+   "aliases": [
+    "ghost of yotei"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať tě vítr vede a meč zůstane čestný. 🍃"
+   ]
+  },
+  {
+   "name": "God of War",
+   "aliases": [
+    "god of war ragnarok",
+    "god of war ragnarök"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať je tvoje sekera věrná a syn poslušný. BOY! 🪓"
+   ]
+  },
+  {
+   "name": "Marvel's Spider-Man 2",
+   "aliases": [
+    "spider-man",
+    "marvel's spider-man remastered"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať ti síť nikdy nedojde a New York je v bezpečí. 🕷️"
+   ]
+  },
+  {
+   "name": "Death Stranding 2",
+   "aliases": [
+    "death stranding",
+    "death stranding director's cut"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať tvůj náklad dojde v pořádku a cesty se spojují. 📦"
+   ]
+  },
+  {
+   "name": "Days Gone",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať ti motorka nikdy nedojde benzín a horda tě mine. 🏍️"
+   ]
+  },
+  {
+   "name": "Dying Light 2",
+   "aliases": [
+    "dying light",
+    "dying light the beast",
+    "dying light: the beast"
+   ],
+   "genre": "survival",
+   "cisty": [
+    "Ať se dostaneš domů před setměním. 🌇 Good night, good luck."
+   ]
+  },
+  {
+   "name": "7 Days to Die",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tvoje pevnost přežije krvavý měsíc. 🌕"
+   ]
+  },
+  {
+   "name": "DayZ",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Odpouštěj svým nepřátelům. Ale tomu týpkovi, co říká friendly, nevěř.",
+    "Ať najdeš jídlo, vodu a přátelského survivora. 🥫"
+   ],
+   "drsny": [
+    "Ať tě nikdo nenutí pít benzín. ⛽"
+   ]
+  },
+  {
+   "name": "Palworld",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať jsou tvoji Palové pilní a spokojení. 🐾"
+   ]
+  },
+  {
+   "name": "Subnautica",
+   "aliases": [
+    "subnautica 2",
+    "subnautica: below zero"
+   ],
+   "genre": "survival",
+   "cisty": [
+    "Na tvým místě bych se držel u hladiny.",
+    "Ať ti nikdy nedojde kyslík a Leviathan plave jinudy. 🐋"
+   ]
+  },
+  {
+   "name": "Don't Starve Together",
+   "aliases": [
+    "don't starve"
+   ],
+   "genre": "survival",
+   "cisty": [
+    "Rozmnožit chleba umím. S váma by to ale nestačilo.",
+    "Ať nehladovíš a zima tě nezaskočí. 🍖"
+   ]
+  },
+  {
+   "name": "Raft",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Noe začínal s trochu větším rozpočtem.",
+    "Ať tvůj vor roste a žralok si dá pauzu. 🦈"
+   ]
+  },
+  {
+   "name": "Green Hell",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě džungle nechá žít a pijavice odpadnou. 🌿"
+   ]
+  },
+  {
+   "name": "Grounded",
+   "aliases": [
+    "grounded 2"
+   ],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě pavouci obcházejí obloukem. 🕷️"
+   ]
+  },
+  {
+   "name": "Enshrouded",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať najdeš cestu mlhou a tvoje základna roste. 🏰"
+   ]
+  },
+  {
+   "name": "V Rising",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě slunce nespálí a hrad stojí pevně. 🦇"
+   ]
+  },
+  {
+   "name": "Conan Exiles",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Ať tě poušť nezlomí a sloupy tvého hradu stojí. 🏜️"
+   ]
+  },
+  {
+   "name": "No Man's Sky",
+   "aliases": [],
+   "genre": "survival",
+   "cisty": [
+    "Tolik planet jsem ti připravil a ty zase těžíš kámen.",
+    "Ať najdeš planetu snů a hyperpohon nikdy nezklame. 🪐"
+   ]
+  },
+  {
+   "name": "Factorio",
+   "aliases": [
+    "factorio space age"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Budiž světlo. A dalších šest výrobních linek.",
+    "Továrna musí růst. ⚙️ Ať tvoje pásy nikdy nestojí."
+   ]
+  },
+  {
+   "name": "Stardew Valley",
+   "aliases": [],
+   "genre": "simulation",
+   "cisty": [
+    "Tak ať ti ten útěk od pracovního stresu na farmě moc práce nepřidělá.",
+    "Ať je úroda bohatá a Pierre tě nepřeplácí. 🌾"
+   ]
+  },
+  {
+   "name": "The Sims 4",
+   "aliases": [
+    "sims 4",
+    "the sims"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Vytvořil jsem člověka k obrazu svému. Ty mu mažeš žebřík z bazénu.",
+    "Ať tvoji Simíci nespadnou do bazénu bez žebříku. 🏊"
+   ],
+   "drsny": [
+    "Ať se ti v kuchyni nic nevzní. Zase. 🔥"
+   ]
+  },
+  {
+   "name": "Cities: Skylines II",
+   "aliases": [
+    "cities skylines",
+    "cities: skylines"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ještě jeden pruh a určitě se to rozjede.",
+    "Ať je tvoje město bez zácp a občané spokojení. 🏙️"
+   ]
+  },
+  {
+   "name": "Euro Truck Simulator 2",
+   "aliases": [
+    "ets2",
+    "american truck simulator",
+    "euro truck simulator"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Po osmi hodinách v práci konečně na šichtu.",
+    "Ať je náklad doručen včas a silnice volné. 🚚"
+   ]
+  },
+  {
+   "name": "Farming Simulator 25",
+   "aliases": [
+    "farming simulator 22",
+    "farming simulator"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Z prachu jsi povstal a teď ho budeš tři hodiny orat.",
+    "Ať je pole zorané a úroda bohatá. 🚜"
+   ]
+  },
+  {
+   "name": "Microsoft Flight Simulator 2024",
+   "aliases": [
+    "microsoft flight simulator",
+    "msfs"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať máš měkké přistání a klidnou oblohu. ✈️"
+   ]
+  },
+  {
+   "name": "PowerWash Simulator",
+   "aliases": [
+    "powerwash simulator 2"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať všechno svítí čistotou. Jako duše po zpovědi. 🫧"
+   ]
+  },
+  {
+   "name": "House Flipper 2",
+   "aliases": [
+    "house flipper"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať je každý dům krásnější a zisk vyšší. 🏠"
+   ]
+  },
+  {
+   "name": "Supermarket Simulator",
+   "aliases": [],
+   "genre": "simulation",
+   "cisty": [
+    "Ať máš plné regály a žádné zloděje. 🛒"
+   ]
+  },
+  {
+   "name": "Planet Coaster 2",
+   "aliases": [
+    "planet coaster",
+    "planet zoo"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať návštěvníci jásají a nikdo nezvrací na horské dráze. 🎢"
+   ]
+  },
+  {
+   "name": "Garry's Mod",
+   "aliases": [
+    "gmod"
+   ],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať je tvůj server bez chyb a hráči kreativní. 🔧"
+   ]
+  },
+  {
+   "name": "Lego Fortnite",
+   "aliases": [],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať ti nikdy nedojdou kostičky. 🧱"
+   ]
+  },
+  {
+   "name": "Space Engineers",
+   "aliases": [
+    "space engineers 2"
+   ],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať tvoje loď drží pohromadě i v nulové gravitaci. 🛰️"
+   ]
+  },
+  {
+   "name": "Teardown",
+   "aliases": [],
+   "genre": "sandbox",
+   "cisty": [
+    "Ať je destrukce epická a plán vyjde. 💥"
+   ]
+  },
+  {
+   "name": "Gran Turismo 7",
+   "aliases": [
+    "gran turismo"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať je tvoje stopa čistá a časy rekordní. 🏁"
+   ]
+  },
+  {
+   "name": "F1 25",
+   "aliases": [
+    "f1 24",
+    "f1 23",
+    "f1"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať máš perfektní pit stop a DRS v pravou chvíli. 🏎️"
+   ]
+  },
+  {
+   "name": "Assetto Corsa Competizione",
+   "aliases": [
+    "assetto corsa",
+    "assetto corsa evo"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať je tvoje brzdění pozdní a přesné. 🏁"
+   ]
+  },
+  {
+   "name": "Need for Speed Unbound",
+   "aliases": [
+    "need for speed",
+    "need for speed heat"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať ujedeš policii a nitro nikdy nedojde. 🚓"
+   ]
+  },
+  {
+   "name": "Trackmania",
+   "aliases": [],
+   "genre": "racing",
+   "cisty": [
+    "Kvůli třem tisícinám? Dobře, tak ještě jednou.",
+    "Ať tvůj run je bez chyby a medaile autorská. 🏆"
+   ]
+  },
+  {
+   "name": "Mario Kart World",
+   "aliases": [
+    "mario kart 8 deluxe",
+    "mario kart"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať ti modrá skořápka letí jinam. 🐢"
+   ],
+   "drsny": [
+    "Ať ti nikdo nehodí banán na poslední rovince. 🍌"
+   ]
+  },
+  {
+   "name": "BeamNG.drive",
+   "aliases": [
+    "beamng drive"
+   ],
+   "genre": "racing",
+   "cisty": [
+    "Ať máš realistické nehody jen ve hře. 🚗💥"
+   ]
+  },
+  {
+   "name": "EA SPORTS FC 26",
+   "aliases": [
+    "ea sports fc 25",
+    "ea sports fc 24",
+    "fc 26",
+    "fc 25",
+    "fifa 23",
+    "fifa"
+   ],
+   "genre": "sport",
+   "cisty": [
+    "Ať ti padne každý gól a soupeř nemá šanci. ⚽"
+   ],
+   "drsny": [
+    "Ať ti nepadne gól z rohu v 93. minutě. Zase. 🤬"
+   ]
+  },
+  {
+   "name": "NBA 2K26",
+   "aliases": [
+    "nba 2k25",
+    "nba 2k"
+   ],
+   "genre": "sport",
+   "cisty": [
+    "Ať ti padá každá trojka. 🏀"
+   ]
+  },
+  {
+   "name": "NHL 26",
+   "aliases": [
+    "nhl 25",
+    "nhl"
+   ],
+   "genre": "sport",
+   "cisty": [
+    "Ať je puk tvůj a brankář soupeře ospalý. 🏒"
+   ]
+  },
+  {
+   "name": "eFootball",
+   "aliases": [
+    "efootball 2025",
+    "pes"
+   ],
+   "genre": "sport",
+   "cisty": [
+    "Ať je tvůj tým sehraný a hřiště tvoje. ⚽"
+   ]
+  },
+  {
+   "name": "Civilization VII",
+   "aliases": [
+    "sid meier's civilization vii",
+    "civ 7"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ještě jeden tah. To už jsem dneska slyšel.",
+    "Ještě jedno kolo… a ať je tvoje civilizace věčná. 🏛️"
+   ],
+   "drsny": [
+    "Ať tě Gándhí nesejme atomovkou. ☢️"
+   ]
+  },
+  {
+   "name": "Age of Empires II: Definitive Edition",
+   "aliases": [
+    "age of empires ii",
+    "age of empires iv",
+    "age of empires 2",
+    "aoe2",
+    "aoe4"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Wololo! 🐑 Ať tvoji mniši konvertují celou armádu soupeře."
+   ]
+  },
+  {
+   "name": "Total War: WARHAMMER III",
+   "aliases": [
+    "total war",
+    "total war warhammer 3"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ať tvoje armády drží linii a generálové žijí dlouho. ⚔️"
+   ]
+  },
+  {
+   "name": "Crusader Kings III",
+   "aliases": [
+    "crusader kings 3",
+    "ck3"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Do rodinných záležitostí se vám raději plést nebudu.",
+    "Ať je tvůj rod slavný a dědic schopný. 👑"
+   ],
+   "drsny": [
+    "Ať ti nezabije dědice vlastní strejda. 🗡️"
+   ]
+  },
+  {
+   "name": "Europa Universalis IV",
+   "aliases": [
+    "europa universalis v",
+    "eu4",
+    "eu5"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ať je tvoje říše velká a koalice malá. 🗺️"
+   ]
+  },
+  {
+   "name": "Hearts of Iron IV",
+   "aliases": [
+    "hoi4"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Tentokrát si zkus přečíst, co znamená zásobování.",
+    "Ať tvoje fronta drží a zásobování teče. 🪖"
+   ]
+  },
+  {
+   "name": "Stellaris",
+   "aliases": [],
+   "genre": "strategy",
+   "cisty": [
+    "Ať tvoje galaktická říše žije v míru (nebo aspoň vyhraje). 🌌"
+   ]
+  },
+  {
+   "name": "Anno 117: Pax Romana",
+   "aliases": [
+    "anno 1800",
+    "anno 117"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ať jsou tvoji obyvatelé spokojení a sklady plné. ⚓"
+   ]
+  },
+  {
+   "name": "XCOM 2",
+   "aliases": [
+    "xcom"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ať ti nikdy neujde 95% střela. 🎯"
+   ],
+   "drsny": [
+    "„That's XCOM, baby.“ Ať tě to netrefí moc často. 😩"
+   ]
+  },
+  {
+   "name": "StarCraft II",
+   "aliases": [
+    "starcraft 2",
+    "starcraft"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ať máš perfektní makro a mikro. GL HF! 🛸"
+   ]
+  },
+  {
+   "name": "Hollow Knight",
+   "aliases": [],
+   "genre": "platformer",
+   "cisty": [
+    "Cestu zpátky už snad znáš nazpaměť.",
+    "Ať najdeš cestu Hallownestem a nezlomí tě žádný boss. 🗡️"
+   ]
+  },
+  {
+   "name": "Hollow Knight: Silksong",
+   "aliases": [
+    "silksong"
+   ],
+   "genre": "platformer",
+   "cisty": [
+    "Konečně je tu! Ať Hornet zvládne každou pavučinu. 🕸️"
+   ]
+  },
+  {
+   "name": "Celeste",
+   "aliases": [],
+   "genre": "platformer",
+   "cisty": [
+    "Ať vylezeš až na vrchol – krok za krokem, skok za skokem. 🏔️"
+   ]
+  },
+  {
+   "name": "Cuphead",
+   "aliases": [],
+   "genre": "platformer",
+   "cisty": [
+    "Ať porazíš každého bosse a neprodáš duši ďáblovi. ☕"
+   ]
+  },
+  {
+   "name": "Ori and the Will of the Wisps",
+   "aliases": [
+    "ori and the blind forest"
+   ],
+   "genre": "platformer",
+   "cisty": [
+    "Ať tě světlo vede lesem a cesta je krásná. ✨"
+   ]
+  },
+  {
+   "name": "Super Mario Bros. Wonder",
+   "aliases": [
+    "super mario odyssey",
+    "super mario"
+   ],
+   "genre": "platformer",
+   "cisty": [
+    "It's-a me, požehnání! 🍄 Ať najdeš všechny hvězdy."
+   ]
+  },
+  {
+   "name": "It Takes Two",
+   "aliases": [
+    "split fiction"
+   ],
+   "genre": "coop",
+   "cisty": [
+    "Ať spolupráce funguje a nikdo se nepohádá. 💞"
+   ]
+  },
+  {
+   "name": "A Way Out",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Ať se vám útěk vydaří – spolu. 🔓"
+   ]
+  },
+  {
+   "name": "Portal 2",
+   "aliases": [
+    "portal"
+   ],
+   "genre": "puzzle",
+   "cisty": [
+    "Ať je dort pravda. 🎂 A každý portál vede, kam má."
+   ]
+  },
+  {
+   "name": "The Witness",
+   "aliases": [],
+   "genre": "puzzle",
+   "cisty": [
+    "Ať ti každá čára docvakne. ➰"
+   ]
+  },
+  {
+   "name": "Tetris Effect",
+   "aliases": [
+    "tetris",
+    "tetris effect: connected"
+   ],
+   "genre": "puzzle",
+   "cisty": [
+    "Ať ti padá rovná čtyřka pokaždé, když ji potřebuješ. 🟦"
+   ]
+  },
+  {
+   "name": "Slay the Spire",
+   "aliases": [
+    "slay the spire 2"
+   ],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať tvůj balíček drží a srdce Věže padne. 🗼"
+   ]
+  },
+  {
+   "name": "Dead Cells",
+   "aliases": [],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať tě ostrov nezabije – a když jo, ať je další run lepší. 💀"
+   ]
+  },
+  {
+   "name": "Vampire Survivors",
+   "aliases": [],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať přežiješ celých 30 minut a obrazovka se třpytí. ✨"
+   ]
+  },
+  {
+   "name": "Balatro",
+   "aliases": [],
+   "genre": "cards",
+   "cisty": [
+    "Hazard neschvaluju. Ale ten žolík vypadá dobře.",
+    "Ať ti padne ten správný joker a skóre exploduje. 🃏"
+   ]
+  },
+  {
+   "name": "Risk of Rain 2",
+   "aliases": [
+    "risk of rain returns"
+   ],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať se itemy stackují a teleportér nabije. ☔"
+   ]
+  },
+  {
+   "name": "Enter the Gungeon",
+   "aliases": [],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať najdeš zbraň, která zabije minulost. 🔫"
+   ]
+  },
+  {
+   "name": "Brotato",
+   "aliases": [],
+   "genre": "roguelike",
+   "cisty": [
+    "Ať tvoje brambora přežije všechny vlny. 🥔"
+   ]
+  },
+  {
+   "name": "Hearthstone",
+   "aliases": [],
+   "genre": "cards",
+   "cisty": [
+    "Ať si dobereš přesně tu kartu, kterou potřebuješ. 🃏"
+   ]
+  },
+  {
+   "name": "Magic: The Gathering Arena",
+   "aliases": [
+    "mtg arena",
+    "magic the gathering"
+   ],
+   "genre": "cards",
+   "cisty": [
+    "Ať máš vždycky dost many a soupeř žádné kontry. 🔮"
+   ]
+  },
+  {
+   "name": "Gwent",
+   "aliases": [],
+   "genre": "cards",
+   "cisty": [
+    "Ať vyhraješ i s nejhorším balíčkem v hospodě. 🍺"
+   ]
+  },
+  {
+   "name": "Chess",
+   "aliases": [
+    "chess.com",
+    "lichess",
+    "šachy"
+   ],
+   "genre": "cards",
+   "cisty": [
+    "Ať vidíš o tah dál než soupeř. ♟️"
+   ]
+  },
+  {
+   "name": "Tabletop Simulator",
+   "aliases": [],
+   "genre": "cards",
+   "cisty": [
+    "Ať nikdo nepřevrátí stůl. Doslova. 🎲"
+   ]
+  },
+  {
+   "name": "Tekken 8",
+   "aliases": [
+    "tekken 7",
+    "tekken"
+   ],
+   "genre": "fighting",
+   "cisty": [
+    "Ať ti vyjde každý punish a rank roste. 🥋"
+   ]
+  },
+  {
+   "name": "Street Fighter 6",
+   "aliases": [
+    "street fighter"
+   ],
+   "genre": "fighting",
+   "cisty": [
+    "Ať máš perfect na konci každého kola. Hadouken! 🔥"
+   ]
+  },
+  {
+   "name": "Mortal Kombat 1",
+   "aliases": [
+    "mortal kombat 11",
+    "mortal kombat"
+   ],
+   "genre": "fighting",
+   "cisty": [
+    "Flawless victory! 🐉 Ať jsou tvoje komba nezastavitelná."
+   ]
+  },
+  {
+   "name": "Super Smash Bros. Ultimate",
+   "aliases": [
+    "smash bros",
+    "super smash bros"
+   ],
+   "genre": "fighting",
+   "cisty": [
+    "Ať nepadneš z mapy jako první. 💫"
+   ]
+  },
+  {
+   "name": "Jackbox Party Pack",
+   "aliases": [
+    "the jackbox party pack",
+    "jackbox"
+   ],
+   "genre": "party",
+   "cisty": [
+    "Ať máš ty nejlepší odpovědi a celý server se směje. 😂"
+   ]
+  },
+  {
+   "name": "Gang Beasts",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať se udržíš na nohou déle než ostatní. 🤼"
+   ]
+  },
+  {
+   "name": "Overcooked! 2",
+   "aliases": [
+    "overcooked"
+   ],
+   "genre": "party",
+   "cisty": [
+    "Ať kuchyně nevzplane a objednávky jdou včas. 🍳"
+   ],
+   "drsny": [
+    "Ať se po týhle hře pořád bavíte. Hodně štěstí. 🔥"
+   ]
+  },
+  {
+   "name": "Golf With Your Friends",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať je každá jamka hole-in-one. ⛳"
+   ]
+  },
+  {
+   "name": "Pummel Party",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať kamarádství přežije tuhle párty. 🎉"
+   ]
+  },
+  {
+   "name": "Human: Fall Flat",
+   "aliases": [
+    "human fall flat"
+   ],
+   "genre": "party",
+   "cisty": [
+    "Ať se tvůj panáček drží všeho, čeho má. 🤲"
+   ]
+  },
+  {
+   "name": "Gartic Phone",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať tvoje kresby někdo pochopí. Aspoň trochu. 🎨"
+   ]
+  },
+  {
+   "name": "Sea of Thieves",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Po vodě umím chodit já. Ty si radši oprav tu loď.",
+    "Ať je vítr v plachtách a truhla plná zlata. 🏴‍☠️"
+   ],
+   "drsny": [
+    "Ať ti loď nepotopí banda dvanáctiletejch pirátů. ⚓"
+   ]
+  },
+  {
+   "name": "Left 4 Dead 2",
+   "aliases": [
+    "left 4 dead"
+   ],
+   "genre": "coop",
+   "cisty": [
+    "Ať se dostanete do bezpečné místnosti všichni čtyři. 🚪"
+   ]
+  },
+  {
+   "name": "Back 4 Blood",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Ať je tvůj balíček karet silný a tým spolehlivý. 🩸"
+   ]
+  },
+  {
+   "name": "Payday 3",
+   "aliases": [
+    "payday 2"
+   ],
+   "genre": "coop",
+   "cisty": [
+    "Ať je loupež tichá a únik čistý. 💰"
+   ]
+  },
+  {
+   "name": "GTFO",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Ať je tým tichý a nikdo nespustí poplach. 🔦"
+   ]
+  },
+  {
+   "name": "Hunt: Showdown 1896",
+   "aliases": [
+    "hunt showdown",
+    "hunt: showdown"
+   ],
+   "genre": "extraction",
+   "cisty": [
+    "Ať vyhraješ bounty a vrátíš se z bažin živý. 🐊"
+   ]
+  },
+  {
+   "name": "Delta Force",
+   "aliases": [],
+   "genre": "extraction",
+   "cisty": [
+    "Ať je operace úspěšná a extrakce čistá. 🚁"
+   ]
+  },
+  {
+   "name": "Marathon",
+   "aliases": [],
+   "genre": "extraction",
+   "cisty": [
+    "Ať najdeš loot a vrátíš se z Tau Ceti. 🛸"
+   ]
+  },
+  {
+   "name": "Silent Hill 2",
+   "aliases": [
+    "silent hill f",
+    "silent hill"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě mlha nepohltí a najdeš, co hledáš. 🌫️"
+   ]
+  },
+  {
+   "name": "Alan Wake 2",
+   "aliases": [
+    "alan wake"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať máš vždycky světlo a náhradní baterky. 🔦"
+   ]
+  },
+  {
+   "name": "Dead Space",
+   "aliases": [
+    "dead space remake"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať nekromorfům ustřelíš končetiny dřív, než oni tobě. 🔧"
+   ]
+  },
+  {
+   "name": "Amnesia: The Bunker",
+   "aliases": [
+    "amnesia"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať najdeš cestu ven a tma tě nepohltí. 🕯️"
+   ]
+  },
+  {
+   "name": "Five Nights at Freddy's",
+   "aliases": [
+    "fnaf",
+    "five nights at freddy's: security breach"
+   ],
+   "genre": "horror",
+   "cisty": [
+    "Ať vydržíš do šesti ráno a baterka nedojde. 🐻"
+   ]
+  },
+  {
+   "name": "Lethal League Blaze",
+   "aliases": [],
+   "genre": "fighting",
+   "cisty": [
+    "Ať je tvůj odpal rychlejší než zvuk. ⚾"
+   ]
+  },
+  {
+   "name": "Poppy Playtime",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať tě Huggy Wuggy obejme jen ve snu. Hodně daleko. 🧸"
+   ]
+  },
+  {
+   "name": "Choo-Choo Charles",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať je tvůj vlak rychlejší než Charles. 🕷️🚂"
+   ]
+  },
+  {
+   "name": "Granny",
+   "aliases": [],
+   "genre": "horror",
+   "cisty": [
+    "Ať utečeš, než babička uslyší, že ti spadlo něco na zem. 👵"
+   ]
+  },
+  {
+   "name": "Osu!",
+   "aliases": [
+    "osu"
+   ],
+   "genre": "rhythm",
+   "cisty": [
+    "Ať máš FC a 100% accuracy. Click the circles! 🎯"
+   ]
+  },
+  {
+   "name": "Beat Saber",
+   "aliases": [],
+   "genre": "rhythm",
+   "cisty": [
+    "Ať ti světelné meče sednou do rytmu. ⚔️🎵"
+   ]
+  },
+  {
+   "name": "Hi-Fi RUSH",
+   "aliases": [],
+   "genre": "rhythm",
+   "cisty": [
+    "Ať je tvůj rytmus dokonalý a kytara hlasitá. 🎸"
+   ]
+  },
+  {
+   "name": "Visual Studio Code",
+   "aliases": [
+    "vs code",
+    "visual studio code - insiders"
+   ],
+   "genre": "puzzle",
+   "cisty": [
+    "Ať tvůj kód projde napoprvé a bugy se schovají. 💻"
+   ],
+   "drsny": [
+    "Ať ti to funguje i na produkci, ne jen „u mě“. 🙏"
+   ]
+  },
+  {
+   "name": "Wuthering Waves",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať ti padne 50/50 a echo je dokonalé. 🌊"
+   ]
+  },
+  {
+   "name": "Honkai: Star Rail",
+   "aliases": [
+    "honkai star rail"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať ti warpy přinesou tu postavu, kterou chceš. 🚂"
+   ]
+  },
+  {
+   "name": "Zenless Zone Zero",
+   "aliases": [],
+   "genre": "rpg",
+   "cisty": [
+    "Ať tvoje parta drží a Hollow tě pustí ven. 📺"
+   ]
+  },
+  {
+   "name": "Pokémon Legends: Z-A",
+   "aliases": [
+    "pokemon",
+    "pokémon"
+   ],
+   "genre": "rpg",
+   "cisty": [
+    "Ať chytíš je všechny – a shiny jako bonus. ✨"
+   ]
+  },
+  {
+   "name": "The Legend of Zelda: Tears of the Kingdom",
+   "aliases": [
+    "zelda",
+    "tears of the kingdom",
+    "breath of the wild"
+   ],
+   "genre": "openworld",
+   "cisty": [
+    "Ať najdeš každou svatyni a Hyrule je v bezpečí. 🗡️"
+   ]
+  },
+  {
+   "name": "Animal Crossing: New Horizons",
+   "aliases": [
+    "animal crossing"
+   ],
+   "genre": "simulation",
+   "cisty": [
+    "Ať je tvůj ostrov krásný a Tom Nook trpělivý. 🍃"
+   ]
+  },
+  {
+   "name": "Hytale",
+   "aliases": [],
+   "genre": "sandbox",
+   "cisty": [
+    "Konečně! Ať je tvůj svět plný dobrodružství. 🏰"
+   ]
+  },
+  {
+   "name": "Rainbow Six Extraction",
+   "aliases": [],
+   "genre": "coop",
+   "cisty": [
+    "Ať zachráníš každého agenta. 🧬"
+   ]
+  },
+  {
+   "name": "Splitgate 2",
+   "aliases": [
+    "splitgate"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Ať tvoje portály vedou rovnou za záda soupeře. 🌀"
+   ]
+  },
+  {
+   "name": "The Finals",
+   "aliases": [],
+   "genre": "fps",
+   "cisty": [
+    "Ať je aréna tvoje a cashout bezpečný. 💥"
+   ]
+  },
+  {
+   "name": "Deadlock",
+   "aliases": [],
+   "genre": "moba",
+   "cisty": [
+    "Ať tvoje lajna drží a souls padají. 💀"
+   ]
+  },
+  {
+   "name": "SMITE 2",
+   "aliases": [
+    "smite"
+   ],
+   "genre": "moba",
+   "cisty": [
+    "Ať tě bohové podporují a tvůj build je božský. ⚡"
+   ]
+  },
+  {
+   "name": "Heroes of the Storm",
+   "aliases": [],
+   "genre": "moba",
+   "cisty": [
+    "Ať tvůj tým drží objektivy. 🌪️"
+   ]
+  },
+  {
+   "name": "Brawl Stars",
+   "aliases": [],
+   "genre": "party",
+   "cisty": [
+    "Ať máš star playera v každém zápase. ⭐"
+   ]
+  },
+  {
+   "name": "Clash Royale",
+   "aliases": [
+    "clash of clans"
+   ],
+   "genre": "cards",
+   "cisty": [
+    "Ať tvoje věže drží a elixír je vždycky po ruce. 👑"
+   ]
+  },
+  {
+   "name": "FiveM",
+   "aliases": [
+    "fivem",
+    "gta rp"
+   ],
+   "genre": "roleplay",
+   "cisty": [
+    "Další večer strávený předstíráním, že máš práci."
+   ]
+  },
+  {
+   "name": "RedM",
+   "aliases": [
+    "redm"
+   ],
+   "genre": "roleplay",
+   "cisty": [
+    "Divokej západ. Obzvlášť v OOC chatu."
+   ]
+  },
+  {
+   "name": "KCD-MP",
+   "aliases": [
+    "kcd mp",
+    "kcdmp",
+    "kcd multiplayer",
+    "kingdom come deliverance multiplayer"
+   ],
+   "genre": "roleplay",
+   "cisty": [
+    "Zase jdeš po práci do práce?"
+   ]
+  },
+  {
+   "name": "Arma Reforger",
+   "aliases": [],
+   "genre": "milsim",
+   "cisty": [
+    "Než vystřelíš, zkus se zeptat, jestli je náš."
+   ]
+  },
+  {
+   "name": "Arma 3",
+   "aliases": [
+    "arma iii"
+   ],
+   "genre": "milsim",
+   "cisty": [
+    "Hodina příprav, dvacet minut chůze a jeden výstřel."
+   ]
+  },
+  {
+   "name": "Squad",
+   "aliases": [],
+   "genre": "milsim",
+   "cisty": [
+    "Mikrofon máš. Teď už jen najít odvahu ho použít."
+   ]
+  },
+  {
+   "name": "Hell Let Loose",
+   "aliases": [],
+   "genre": "milsim",
+   "cisty": [
+    "Dopis domů bych napsal ještě před spawnem."
+   ]
+  },
+  {
+   "name": "War Thunder",
+   "aliases": [],
+   "genre": "milsim",
+   "cisty": [
+    "Utajované dokumenty nech tentokrát v práci."
+   ]
+  },
+  {
+   "name": "World of Tanks",
+   "aliases": [
+    "world of tanks blitz"
+   ],
+   "genre": "milsim",
+   "cisty": [
+    "I já mám občas problém pochopit, jak tohle neprošlo."
+   ]
+  },
+  {
+   "name": "Mount & Blade II: Bannerlord",
+   "aliases": [
+    "bannerlord",
+    "mount and blade ii bannerlord",
+    "mount & blade 2"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Zase začínáš s pěti sedlákama a velkýma plánama."
+   ]
+  },
+  {
+   "name": "DOOM Eternal",
+   "aliases": [
+    "doom: the dark ages",
+    "doom the dark ages",
+    "doom"
+   ],
+   "genre": "fps",
+   "cisty": [
+    "Konečně někdo, kdo bere svou práci vážně."
+   ]
+  },
+  {
+   "name": "Sid Meier's Civilization VI",
+   "aliases": [
+    "civilization vi",
+    "civ 6"
+   ],
+   "genre": "strategy",
+   "cisty": [
+    "Ještě jeden tah. To už jsem dneska slyšel."
+   ],
+   "drsny": [
+    "Ať tě Gándhí nesejme atomovkou. ☢️"
+   ]
+  }
+ ]
+}

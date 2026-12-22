@@ -1,26 +1,25 @@
-# Ježíš Discord Bot
-# Instalace: pip install -r requirements.txt
+# Ježíš Discord Bot v3 – závislosti
+# Instalace: pip install -r config/requirements.txt
+#
+# Python: minimum 3.9, doporučeno 3.11+ (Raspberry Pi OS Bookworm).
+# Nové verze yt-dlp už Python 3.9/3.10 nepodporují – na starém systému hudba časem přestane jít.
 
-# Core
-# DŮLEŽITÉ (v2.8.2): Discord vyžaduje pro voice DAVE (E2EE) protokol, který podporuje
-# až discord.py>=2.7.1. Extra "[voice]" doinstaluje i povinnou závislost `davey` a
-# správnou verzi PyNaCl (<1.6) – bez toho voice spojení padá s WebSocket kódem 4017.
+# ── Discord ──────────────────────────────────────────────────────────────────
+# Voice vyžaduje DAVE (E2EE) protokol → discord.py>=2.7.1. Extra "[voice]" doinstaluje
+# `davey` a správnou verzi PyNaCl – bez toho voice padá s WebSocket kódem 4017.
+# discord.py s sebou nese i aiohttp, které bot používá pro hry zdarma (žádné `requests`).
 discord.py[voice]>=2.7.1
 python-dotenv>=0.19.0
 
-# YouTube a přehrávání
-# DŮLEŽITÉ: YouTube často mění ochrany proti botům a stará verze yt-dlp přestane
-# fungovat (ticho, "Sign in to confirm you're not a bot", HTTP 403...).
-# Pravidelně aktualizuj: pip install -U yt-dlp
+# ── YouTube ──────────────────────────────────────────────────────────────────
+# "[default]" přidá yt-dlp-ejs (řešení YouTube JS challenge) a další doporučené balíčky.
+# YouTube se mění často → bot si yt-dlp aktualizuje sám (AUTO_UPDATE_YTDLP v .env).
 #
-# SYSTÉMOVÁ ZÁVISLOST (není pip): od cca YouTube 2026.08 potřebuje yt-dlp k extrakci
-# JavaScript runtime kvůli "JS challenge". Nainstaluj Node.js (nejjednodušší):
-#   Debian/RPi:  sudo apt-get install -y nodejs
-#   macOS:       brew install node
-#   Windows:     https://nodejs.org  (nebo `winget install OpenJS.NodeJS.LTS`)
-# Bot si ho najde sám v PATH; cestu jde přebít přes .env klíč YTDLP_JS_RUNTIME.
-yt-dlp>=2025.06.09
+# SYSTÉMOVÁ ZÁVISLOST (není pip): JavaScript runtime – Node.js 22+ nebo Deno 2.3+.
+# Node 18 z apt na Raspberry Pi OS Bookworm NESTAČÍ. Postup je v docs/INSTALL.md,
+# /diag ukáže, co bot našel. Cestu jde přebít přes YTDLP_JS_RUNTIME v .env.
+yt-dlp[default]>=2025.11.12
 
-# HTTP a timezone
-requests>=2.28.0
-pytz>=2023.3
+# ── Časové zóny ──────────────────────────────────────────────────────────────
+# Linux/macOS mají databázi zón v systému, Windows ne.
+tzdata; sys_platform == "win32"

@@ -12,3 +12,9 @@ __pycache__
 bot_data.json
 cookies.txt
 *.log
+
+# v3: databáze, zálohy, cache, logy
+storage/
+bot_data.json.bak
+bot_data_backup.json
+.ruff_cache/
