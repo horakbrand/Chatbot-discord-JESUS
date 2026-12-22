@@ -2,7 +2,7 @@
 
 Proti v2:
 - požehnání nejvýš 1× denně na hráče (režim „daily“), denní limit na server, noční klid,
-  každý si ho může vypnout přes /soukromi,
+  zapíná a nastavuje ho jen správce v /nastaveni (členové ho od 22. 12. 2026 nevypínají),
 - hodiny se zapisují jednou za 5 minut jedním malým zápisem (v2 přepisovala celý JSON),
 - žádné role za hraní: v2 je sama vytvářela a rozdávala (Gamer, No Lifer…), v3 role
   nevytváří ani nepřiděluje. Existující role z v2 na serverech zůstanou, bot na ně nesahá.
@@ -92,7 +92,7 @@ class Presence(commands.Cog):
         )
 
         mode = s.guild(guild.id, "blessings.mode")
-        if mode in ("off", "digest") or not s.user(member.id, "blessings"):
+        if mode in ("off", "digest"):
             return
         if s.guild(guild.id, "blessings.quiet_hours") and calendar.is_quiet_hours():
             return
@@ -123,9 +123,9 @@ class Presence(commands.Cog):
             name = discord.utils.escape_markdown(member.display_name)
             e = embed(None, f"🎮 **{name}** právě hraje **{discord.utils.escape_markdown(game)}**.\n{line}", season_color())
             if match.genre:
-                e.set_footer(text=f"{match.genre.label} · ✝️ Ježíš Bot · požehnání vypneš v /soukromi")
+                e.set_footer(text=f"{match.genre.label} · ✝️ Ježíš Bot")
             else:
-                e.set_footer(text="✝️ Ježíš Bot · požehnání vypneš v /soukromi")
+                e.set_footer(text="✝️ Ježíš Bot")
             await channel.send(embed=e)
         except discord.HTTPException as ex:
             log.warning("Požehnání ke hře na %s selhalo: %s", guild.name, ex)

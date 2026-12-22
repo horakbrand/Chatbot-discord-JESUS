@@ -84,7 +84,7 @@ Nasazení přes `scripts/deploy.sh` odmítnuté? Výpis z Pi ukáže, která kon
 | Role u her zdarma neoznačí nikoho | role musí mít „Povolit všem @zmínit tuto roli“, nebo bot oprávnění Zmínit @everyone (Kontrola na to upozorní) |
 | Nováček nedostal roli | role musí být v seznamu rolí **pod** rolí bota a bot potřebuje Spravovat role. Při ověření pravidel ji dostane až po odsouhlasení |
 | Nechodí novinky | vyber kanál 📣 Novinky. V noci (22–8) bot počká do rána |
-| Požehnání chodí moc často | `/nastaveni` → Požehnání ke hrám: režim *1× denně*, denní limit, noční klid. Každý si je vypne v `/soukromi` |
+| Požehnání chodí moc často | `/nastaveni` → Požehnání ke hrám: režim *1× denně*, denní limit, noční klid. |
 | Příkazy se v Discordu neukazují | po nasazení se synchronizují samy (jen při změně). Discord je někdy ukáže až po restartu aplikace (Ctrl+R) |
 
 ---

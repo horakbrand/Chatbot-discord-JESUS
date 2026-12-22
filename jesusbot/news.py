@@ -27,8 +27,9 @@ NEWS: List[Release] = [
         title="Odehrané hodiny pro všechny 🎮",
         changes=(
             "Odehrané hodiny se teď počítají všem, kdo hrají – žebříčky a statistiky serveru jsou tak "
-            "kompletní. V **/soukromi** se sledování už nevypíná.",
-            "V **/soukromi** si dál vypneš požehnání ke hrám a oznámení nového levelu.",
+            "kompletní.",
+            "Požehnání ke hrám chodí všem hráčům, jak ho nastaví správce serveru (nejvýš 1× denně, "
+            "v noci ne). V **/soukromi** zůstalo jen oznámení nového levelu.",
         ),
     ),
     Release(

@@ -92,7 +92,7 @@ Zpracovává se jen to nejnutnější. Odehrané hry se počítají všem člen�
 
 ## Tvoje možnosti
 
-- **Vypnout požehnání ke hrám a oznámení levelu:** v `/soukromi`.
+- **Vypnout oznámení nového levelu:** v `/soukromi`.
 - **Zjistit, co o tobě bot má, nebo to smazat:** napiš na **horakmat@email.cz** (nebo přes
   GitHub) a připoj svoje Discord ID (Nastavení → Pokročilé → Režim vývojáře, pak pravým
   kliknutím na sebe → Kopírovat ID). Odpovím nejpozději do měsíce a data smažu z databáze

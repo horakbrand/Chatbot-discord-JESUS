@@ -6,8 +6,9 @@ Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
 
 ## [v3.0.1] – 2026-12-22 – „Genesis“
 
-- **Odehrané hodiny se počítají všem**, kdo hrají. V `/soukromi` už sledování her nejde vypnout,
-  zůstalo tam vypnutí požehnání ke hrám a oznámení levelu. Dřív uložená vypnutí se nečtou.
+- **Odehrané hodiny a požehnání ke hrám platí pro všechny.** V `/soukromi` už nejde vypnout
+  sledování her ani požehnání, zůstalo jen oznámení levelu. Požehnání řídí správce v `/nastaveni`
+  (režim, denní limit, noční klid). Dřív uložená vypnutí se nečtou.
 - Uvítací karta má pevný krátký text, v `/nastaveni` je jen náhled.
 - `/modlitba` zrušená (i s modlitbami a XP za ni).
 

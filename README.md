@@ -52,7 +52,7 @@ správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal.
 | `/leaderboard [podle]` | žebříček serveru: XP, hodiny, hodiny tento týden |
 | `/serverstats` · `/weeklysummary` | statistiky serveru a týdne |
 | `/freegames` | aktuální hry zdarma |
-| `/soukromi` | tvoje nastavení: požehnání ke hrám a oznámení levelu |
+| `/soukromi` | tvoje nastavení: oznámení nového levelu |
 | `/nastaveni` | **správci:** kanály, zprávy, požehnání, hry zdarma, nováčci |
 | `/diag` | **správci:** diagnostika (YouTube, yt-dlp, verze) |
 | `/version` | verze bota a odkazy |

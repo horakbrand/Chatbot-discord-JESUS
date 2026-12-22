@@ -44,7 +44,7 @@ HELP_SECTIONS = [
         ("/freegames", "hry zdarma (Epic, Steam, GOG, itch.io, PS Plus)"),
     ]),
     ("⚙️ Nastavení", [
-        ("/soukromi", "tvoje nastavení: požehnání ke hrám a oznámení levelu"),
+        ("/soukromi", "tvoje nastavení: oznámení nového levelu"),
         ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, hry zdarma, nováčci"),
         ("/diag", "pro adminy: kontrola, jestli vše funguje"),
     ]),

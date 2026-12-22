@@ -9,8 +9,9 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 - **Fáze 1 běží na Raspberry Pi** od 21. 12. a uživatel ji otestoval (sekce 8.5).
 - Commity uživatele: úklid příkazů `ca30d96`, uvítací karta `fdda26e`, statistiky a novinky `96e1f1e`.
 - **Od 22. 12. večer se pracuje v `main`** (uživatel: „už do main“), `v3-redesign` je hotová.
-- **3.0.1 (necommitnuté):** odehrané hodiny se počítají **všem**, přepínač 🎮 Sledování her
-  z `/soukromi` zmizel (uživatel: „na to soukromí ser… chci, aby to počítalo všechny“).
+- **3.0.1 (necommitnuté):** odehrané hodiny a požehnání ke hrám platí pro **všechny**, přepínače
+  🎮 Sledování her a 🙏 Požehnání z `/soukromi` zmizely, zůstalo oznámení levelu
+  (uživatel: „na to soukromí ser… chci, aby to počítalo všechny“, „myslel jsem i požehnání“).
 - **Nasazené na Pi (5ccc92c), v Discordu zatím nevyzkoušené:**
   - fáze 4: **karta profilu** a **liturgické barvy** (11.2);
   - fáze 3: **`/minihra`** (vers, kniha, citat, sibenice) a **`/squadup`** (10.1, 10.2);
@@ -138,7 +139,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou **jedinému** serveru z v2; s víc servery nebo změněným `bot_data.json` ne | v2 měla čísla jen společná; na Pi byl ve v2 1 server. Globální čísla i export do v2 beze změny |
 | 22. 12. | **Novinky** jako u Šafáře (`jesusbot/news.py`), ale **nikoho neoznačí** a v nočním klidu počkají do rána | uživatel: „novinky… stejně jako šafář, klidně bez označení“ |
 | 22. 12. | „Dodělej vše“: minihry a `/squadup` se dělají (otevřená otázka z fáze 3 tím uzavřená) | uživatel: „Dodělej vše a pak kompletně aktualizuj dokumentaci“ |
-| 22. 12. | **Hodiny se počítají všem.** Klíč `tracking` z `USER_DEFAULTS` pryč, `presence.py` ho nečte, `/soukromi` má jen požehnání a oznámení levelu. Dřív uložené `tracking=false` zůstanou v `user_settings` bez účinku. Kdo nechce, nesdílí hru v Discordu (zásady soukromí). Verze 3.0.1 | uživatel: „na to soukromí ser… chci, aby to počítalo všechny“ |
+| 22. 12. | **Hodiny a požehnání pro všechny.** Klíče `tracking` a `blessings` z `USER_DEFAULTS` pryč, `presence.py` je nečte, `/soukromi` má jen oznámení levelu. Požehnání řídí jen správce (`blessings.mode`, limit, noční klid). Dřív uložené `false` zůstanou v `user_settings` bez účinku. Kdo nechce, nesdílí hru v Discordu (zásady soukromí). Verze 3.0.1 | uživatel: „na to soukromí ser… chci, aby to počítalo všechny“, „myslel jsem i požehnání“ |
 | 22. 12. | **`/modlitba` zrušená** i s `prayers.json` a XP za modlitbu (v gitu zůstává). Na ranní a večerní verš to nemá vliv | uživatel: „modlitba je zbytečná“ |
 | 22. 12. | **Text uvítání je pevný**, v panelu se nenastavuje (zmizelo ✏️ Upravit text). Jen nadpis a krátký pozdrav (delší verze s tipy a veršem byla „moc dlouhá“). Starý klíč `welcome.message` se už nečte; kdyby ho někdo stihl uložit, zůstane v DB bez účinku | uživatel: „text uvítání není potřeba nastavovat, bude to fixní“, „ne tak dlouhý… stačí první odstavec“ |
 | 22. 12. | **`/mojedata` se nedělá** (napsané a hned smazané). Přístup k datům a smazání jen na požádání e-mailem | uživatel: „moje data… nechci“ |
@@ -441,7 +442,7 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
 
 **Uživatel (`USER_DEFAULTS`, platí na všech serverech):**
 
-- `blessings`, `levelup` – obojí výchozí True (`tracking` zrušený, hodiny se počítají všem);
+- `levelup` – výchozí True (`tracking` a `blessings` zrušené 22. 12., platí pro všechny);
 - mění se v `/soukromi`.
 
 ### 6.7 XP a obsah
@@ -526,12 +527,9 @@ Užitečné soubory:
 
 **Uvítací karta a rozloučení** – popis v sekci 11.1.
 
-**`/soukromi`** – stejný styl, dva přepínače:
+**`/soukromi`** – stejný styl, jeden přepínač: oznámení levelu.
 
-- požehnání ke hrám;
-- oznámení levelu.
-
-Sledování her se nevypíná, počítá se všem (rozhodnutí 22. 12.).
+Sledování her a požehnání ke hrám se nevypínají, platí pro všechny (rozhodnutí 22. 12.).
 
 Platí na všech serverech.
 

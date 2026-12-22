@@ -106,7 +106,6 @@ WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivít�
 GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpráva bez označení, když někdo odejde")
 
 USER_TOGGLES = [
-    Toggle("blessings", "🙏", "Požehnání ke hrám", "bot ti popřeje, když začneš hrát"),
     Toggle("levelup", "🎉", "Oznámení levelu", "oznámí v kanálu, když dosáhneš nového levelu"),
 ]
 
@@ -304,7 +303,6 @@ class SettingsPanel(discord.ui.LayoutView):
             "Vyber limit…",
         )
         yield _toggle_section(QUIET_TOGGLE, bool(s.guild(gid, QUIET_TOGGLE.key)), self._on_toggle(QUIET_TOGGLE))
-        yield discord.ui.TextDisplay("-# Každý člen si požehnání může vypnout sám příkazem /soukromi.")
 
     def _page_hryzdarma(self) -> Iterator[discord.ui.Item]:
         s = self.bot.settings
@@ -519,7 +517,7 @@ class PrivacyPanel(discord.ui.LayoutView):
             container.add_item(_toggle_section(t, bool(bot.settings.user(user_id, t.key)), self._on_toggle(t)))
         container.add_item(discord.ui.Separator())
         container.add_item(discord.ui.TextDisplay(
-            "-# Odehrané hodiny se počítají všem, kdo hrají – pro profil a žebříčky."
+            "-# Odehrané hodiny se počítají všem, kdo hrají. Požehnání ke hrám nastavuje správce serveru."
         ))
         self.add_item(container)
 
@@ -554,7 +552,7 @@ class SetupPanel(commands.Cog):
             return
         await interaction.response.send_message(view=SettingsPanel(self.bot, interaction.guild), ephemeral=True)
 
-    @app_commands.command(name="soukromi", description="Tvoje nastavení – požehnání ke hrám a oznámení levelu")
+    @app_commands.command(name="soukromi", description="Tvoje nastavení – oznámení nového levelu")
     async def soukromi(self, interaction: discord.Interaction) -> None:
         await interaction.response.send_message(view=PrivacyPanel(self.bot, interaction.user.id), ephemeral=True)
 
