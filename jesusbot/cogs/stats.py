@@ -56,7 +56,6 @@ def profile_view(
     games: List[Tuple[str, float]],
     n_games: int,
     total_hours: float,
-    tracking: bool,
     member_since: Optional[dt.date] = None,
     guild_name: Optional[str] = None,
     color: Optional[int] = None,
@@ -86,8 +85,6 @@ def profile_view(
     if games:
         lines = [f"{medal(i)} {discord.utils.escape_markdown(truncate(g, 40))} – {fmt_hours(h)}" for i, (g, h) in enumerate(games, 1)]
         card.add_item(discord.ui.TextDisplay("### 🎮 Nejhranější hry\n" + "\n".join(lines)))
-    elif not tracking:
-        card.add_item(discord.ui.TextDisplay("-# 🎮 Sledování her má vypnuté v /soukromi."))
     else:
         card.add_item(discord.ui.TextDisplay("-# 🎮 Zatím žádné odehrané hry."))
     footer = []
@@ -163,7 +160,6 @@ class Stats(commands.Cog):
             games=[(str(g["game"]), float(g["hours"])) for g in games],
             n_games=int(n_games or 0),
             total_hours=float(total or 0),
-            tracking=bool(self.bot.settings.user(target.id, "tracking")),
             member_since=member.joined_at.date() if member is not None and member.joined_at else None,
             guild_name=guild.name if guild else None,
         )

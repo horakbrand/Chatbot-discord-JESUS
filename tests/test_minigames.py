@@ -164,7 +164,7 @@ def test_profile_card_fits():
     view = profile_view(
         name="Někdo s dlouhým jménem" * 3, avatar_url="https://cdn.discordapp.com/embed/avatars/0.png", xp=1530,
         rank=3, games=[(f"Hra {i} " + "x" * 60, 120.5 - i) for i in range(5)], n_games=12, total_hours=480.25,
-        tracking=True, member_since=dt.date(2025, 1, 6), guild_name="Server",
+        member_since=dt.date(2025, 1, 6), guild_name="Server",
     )
     _fits(view)
     text = "".join(c.content for c in view.walk_children() if isinstance(c, discord.ui.TextDisplay))
@@ -173,6 +173,6 @@ def test_profile_card_fits():
 
 def test_profile_card_without_games():
     view = profile_view(name="X", avatar_url="https://x/y.png", xp=0, rank=None, games=[], n_games=0,
-                        total_hours=0, tracking=False)
+                        total_hours=0)
     text = "".join(c.content for c in view.walk_children() if isinstance(c, discord.ui.TextDisplay))
-    assert "vypnuté" in text
+    assert "Zatím žádné odehrané hry" in text

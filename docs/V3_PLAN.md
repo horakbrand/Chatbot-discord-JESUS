@@ -4,11 +4,14 @@ Tenhle dokument je **jediný zdroj pravdy** o přepracování z v2.8.3 na v3.0.0
 aby šlo navázat na jiném počítači (nebo v nové konverzaci s Claudem) bez jakéhokoli dalšího
 kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
-**Stav k 22. 12. 2026 (večer): všechny fáze napsané, verze `3.0.0`, čeká se na commit, nasazení a test na Pi.**
+**Stav k 22. 12. 2026 (večer): v3 je v `main` (PR #1, tag `v3.0.0`) a běží na Pi. Rozdělané: verze `3.0.1` (hodiny všem), necommitnutá.**
 
 - **Fáze 1 běží na Raspberry Pi** od 21. 12. a uživatel ji otestoval (sekce 8.5).
 - Commity uživatele: úklid příkazů `ca30d96`, uvítací karta `fdda26e`, statistiky a novinky `96e1f1e`.
-- **Necommitnuté (22. 12. večer), v Discordu nevyzkoušené:**
+- **Od 22. 12. večer se pracuje v `main`** (uživatel: „už do main“), `v3-redesign` je hotová.
+- **3.0.1 (necommitnuté):** odehrané hodiny se počítají **všem**, přepínač 🎮 Sledování her
+  z `/soukromi` zmizel (uživatel: „na to soukromí ser… chci, aby to počítalo všechny“).
+- **Nasazené na Pi (5ccc92c), v Discordu zatím nevyzkoušené:**
   - fáze 4: **karta profilu** a **liturgické barvy** (11.2);
   - fáze 3: **`/minihra`** (vers, kniha, citat, sibenice) a **`/squadup`** (10.1, 10.2);
   - fáze 2: **samooprava yt-dlp**, hlášení nasazené verze a pádů, čisté vypnutí na SIGTERM,
@@ -31,7 +34,7 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
 ```bash
 git fetch origin
-git checkout v3-redesign          # všechna práce na v3 je tady, main = v2.8.3
+git checkout main                 # v3 je od 22. 12. v main (v3-redesign je hotová)
 git log --oneline -5              # poslední commity v3 (viz stav nahoře)
 ```
 
@@ -62,9 +65,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
      (`discordbot` sudo nemá), pak `sudo systemctl restart discordbot`. Bez toho YouTube časem nepůjde.
    - Volitelně do unit souboru na Pi `RestartPreventExitStatus=2 3 4` (8.4).
 5. **Ověřit v Discordu** podle seznamů 11.1, 11.2, 10.3, 12.1, 12.2, 12.4 a 9.6.
-6. **Vydání** (dělá uživatel): merge `v3-redesign` → `main`, tag `v3.0.0`, push na GitHub.
-   Odkazy na zásady soukromí v `/help` a `/version` míří na `main`, takže fungují až po merge.
-   V Developer Portalu pak doplnit URL zásad a podmínek (docs/INSTALL.md, krok 5).
+6. ✅ **Vydání:** v3 je v `main` (PR #1), tag `v3.0.0`. Zbývá v Developer Portalu doplnit URL
+   zásad a podmínek (docs/INSTALL.md, krok 5).
 7. Otevřené (nic nehoří): bezpečnější nasazení přes `releases/<sha>/` (9.2), kontrola drsných hlášek
    uživatelem (10), staré role z v2 na serveru smaže správce ručně.
 
@@ -75,7 +77,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 - **Jazyk:** česky, neformálně (tykání). Texty bota taky česky.
 - **Commity dělá uživatel sám.** Claude necommituje ani nepushuje. Po dokončení fáze nebo většího
   kroku jen ohlásí, co je hotové, a navrhne commit zprávu (končí řádkem `Co-Authored-By`).
-- **Větev:** všechno do `v3-redesign`. `main` zůstává na v2, dokud v3 neprojde testem na Pi.
+- **Větev:** od 22. 12. všechno do `main` (předtím `v3-redesign`, sloučená v PR #1).
 - **Nasazování:** `scripts/deploy.sh` (nebo `git deploy`) pošle commit přes `git push` do repa na Pi,
   to ho zkontroluje a nasadí (sekce 4.1). **Commit sám nic nenasazuje.** Bot si kód sám nestahuje.
 - **Data se nesmí rozbít** (viz sekce 5).
@@ -105,7 +107,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | ✅ napsané (9), nevyzkoušené na Pi |
 | 3 | Obsah víry: verše, požehnání, katalog her, kvíz v2, minihry, `/squadup` (`/modlitba` zrušená) | ✅ napsané (10), minihry nevyzkoušené |
 | 4 | Vzhled: uvítací karta, karta profilu, liturgické barvy (zeď modliteb zrušená) | ✅ napsané (11), nevyzkoušené |
-| 5 | Dokončení: hry zdarma v2, statistiky, novinky, dokumentace, CI, vydání v3.0.0 (`/mojedata` zrušené) | ✅ napsané (12), merge a tag dělá uživatel |
+| 5 | Dokončení: hry zdarma v2, statistiky, novinky, dokumentace, CI, vydání v3.0.0 (`/mojedata` zrušené) | ✅ v `main` (PR #1), tag `v3.0.0` |
 
 ---
 
@@ -136,9 +138,10 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou **jedinému** serveru z v2; s víc servery nebo změněným `bot_data.json` ne | v2 měla čísla jen společná; na Pi byl ve v2 1 server. Globální čísla i export do v2 beze změny |
 | 22. 12. | **Novinky** jako u Šafáře (`jesusbot/news.py`), ale **nikoho neoznačí** a v nočním klidu počkají do rána | uživatel: „novinky… stejně jako šafář, klidně bez označení“ |
 | 22. 12. | „Dodělej vše“: minihry a `/squadup` se dělají (otevřená otázka z fáze 3 tím uzavřená) | uživatel: „Dodělej vše a pak kompletně aktualizuj dokumentaci“ |
+| 22. 12. | **Hodiny se počítají všem.** Klíč `tracking` z `USER_DEFAULTS` pryč, `presence.py` ho nečte, `/soukromi` má jen požehnání a oznámení levelu. Dřív uložené `tracking=false` zůstanou v `user_settings` bez účinku. Kdo nechce, nesdílí hru v Discordu (zásady soukromí). Verze 3.0.1 | uživatel: „na to soukromí ser… chci, aby to počítalo všechny“ |
 | 22. 12. | **`/modlitba` zrušená** i s `prayers.json` a XP za modlitbu (v gitu zůstává). Na ranní a večerní verš to nemá vliv | uživatel: „modlitba je zbytečná“ |
 | 22. 12. | **Text uvítání je pevný**, v panelu se nenastavuje (zmizelo ✏️ Upravit text). Jen nadpis a krátký pozdrav (delší verze s tipy a veršem byla „moc dlouhá“). Starý klíč `welcome.message` se už nečte; kdyby ho někdo stihl uložit, zůstane v DB bez účinku | uživatel: „text uvítání není potřeba nastavovat, bude to fixní“, „ne tak dlouhý… stačí první odstavec“ |
-| 22. 12. | **`/mojedata` se nedělá** (napsané a hned smazané). Přístup k datům a smazání jen na požádání e-mailem; sledování her vypne každý v `/soukromi` | uživatel: „moje data… nechci“ |
+| 22. 12. | **`/mojedata` se nedělá** (napsané a hned smazané). Přístup k datům a smazání jen na požádání e-mailem | uživatel: „moje data… nechci“ |
 | 22. 12. | **Bot běží jen na Raspberry Pi**, dokumentace je psaná pro Pi, počítač jen na testy | uživatel: „je to hlavně nutný, aby to bylo na raspberry pi, nejede to na kompu“ |
 | 22. 12. | Repo je **`horakbrand/Chatbot-discord-JESUS`** (`Braska-botmaker/…` na něj jen přesměrovává). `REPO_URL`, README i odkazy sjednocené; autor Matěj Horák (horakbrand), kontakt `horakmat@email.cz` (už byl v repu) | ověřeno přes GitHub API; uživatel: „mysli na informace, které máš o mně – horakbrand“. Soukromý e-mail z účtu se nikam nepíše |
 | 22. 12. | Minihry: jedna skupina `/minihra`, každá hra = jedna upravovaná zpráva s 🔁 Další, `skupina` pro celý kanál, XP jen z prvních 3 výher denně. Šibenice: 24 písmen bez diakritiky (A odkryje i Á) + „Celé slovo“ = 25 tlačítek | limit 25 tlačítek na zprávu; Q a W v obsahu nejsou |
@@ -438,7 +441,7 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
 
 **Uživatel (`USER_DEFAULTS`, platí na všech serverech):**
 
-- `blessings`, `tracking`, `levelup` – vše výchozí True;
+- `blessings`, `levelup` – obojí výchozí True (`tracking` zrušený, hodiny se počítají všem);
 - mění se v `/soukromi`.
 
 ### 6.7 XP a obsah
@@ -523,11 +526,12 @@ Užitečné soubory:
 
 **Uvítací karta a rozloučení** – popis v sekci 11.1.
 
-**`/soukromi`** – stejný styl, tři přepínače:
+**`/soukromi`** – stejný styl, dva přepínače:
 
 - požehnání ke hrám;
-- sledování her;
 - oznámení levelu.
+
+Sledování her se nevypíná, počítá se všem (rozhodnutí 22. 12.).
 
 Platí na všech serverech.
 
@@ -968,11 +972,10 @@ tlačítko pošle znovu.
 - **`privacy-policy.md`** a **`terms-of-service.md`**: co bot ukládá a jak dlouho (tabulka podle
   skutečných tabulek, 6.5), co nedělá (nečte zprávy, nenahrává voice), zálohy (14 + `-pre-` +
   `bot_data.json` z v2), právní základ, smazání na požádání e-mailem `horakmat@email.cz`,
-  vypnutí sledování v `/soukromi`, ÚOOÚ. Odkazy v `/help` a `/version`.
+  ÚOOÚ; hodiny se počítají všem (kdo nechce, nesdílí hru v Discordu). Odkazy v `/help` a `/version`.
 - **CI** `.github/workflows/ci.yml`: ruff + pytest na 3.11 a 3.13 (push do `main` / `v3-redesign`, PR).
 - **Úklid:** `tools/test_freegames_steam.py` smazaný.
-- **Vydání:** `__version__ = "3.0.0"`, `RELEASE_DATE = "2026-12-22"`, CHANGELOG. Merge do `main`
-  a tag `v3.0.0` dělá uživatel (0.3).
+- **Vydání:** `3.0.0` sloučená do `main` (PR #1), tag `v3.0.0`. Další verze `3.0.1` (hodiny všem).
 - ~~`/mojedata`~~ zrušené (rozhodnutí 3).
 
 **Ověřit po nasazení:** 🎁 Hry zdarma v panelu (obchody, role, Kontrola), ve 20:10 přehled
@@ -993,7 +996,6 @@ s řádkem 🔜, `/freegames` jen s vybranými obchody.
   může to trvat minuty. Timeout je 10 min a bot mezitím jede dál.
 - **Bez `RestartPreventExitStatus`** na Pi: když bot skončí s exit 2/3/4, systemd ho restartuje
   každých 5 s pořád dokola (data to nepoškodí, jen zahltí log). Viz 8.4.
-- **Odkazy na zásady** v `/help` a `/version` vedou na větev `main` – do merge ukazují verzi v2.
 - **Staré role z v2** na serverech zůstanou viset. Bot je nemaže, správce je může smazat ručně.
 - **Hlášky ke hrám** kontroloval jen Claude. Uživatel by měl projít hlavně drsnou sadu.
 

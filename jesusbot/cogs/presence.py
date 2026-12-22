@@ -85,11 +85,11 @@ class Presence(commands.Cog):
         guild = member.guild
         s = self.bot.settings
         today = calendar.today().isoformat()
-        if s.user(member.id, "tracking"):
-            await self.bot.db.execute(
-                "INSERT OR IGNORE INTO daily_games(guild_id, user_id, game, day) VALUES(?,?,?,?)",
-                (guild.id, member.id, game, today),
-            )
+        # hraní se počítá všem (rozhodnutí 22. 12. 2026 – v /soukromi už nejde vypnout)
+        await self.bot.db.execute(
+            "INSERT OR IGNORE INTO daily_games(guild_id, user_id, game, day) VALUES(?,?,?,?)",
+            (guild.id, member.id, game, today),
+        )
 
         mode = s.guild(guild.id, "blessings.mode")
         if mode in ("off", "digest") or not s.user(member.id, "blessings"):
@@ -141,7 +141,7 @@ class Presence(commands.Cog):
                 if m.bot or m.status == discord.Status.offline:
                     continue
                 game = playing_activity(m)
-                if not game or not self.bot.settings.user(m.id, "tracking"):
+                if not game:
                     continue
                 entry = players.setdefault(m.id, (game, set()))
                 entry[1].add(guild.id)

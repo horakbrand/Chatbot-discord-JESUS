@@ -48,7 +48,6 @@ GUILD_DEFAULTS: Dict[str, Any] = {
 
 USER_DEFAULTS: Dict[str, Any] = {
     "blessings": True,  # chci dostávat požehnání ke hrám
-    "tracking": True,  # bot smí sledovat čas strávený ve hrách
     "levelup": True,  # oznámení o novém levelu
 }
 

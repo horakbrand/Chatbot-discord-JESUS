@@ -44,7 +44,7 @@ HELP_SECTIONS = [
         ("/freegames", "hry zdarma (Epic, Steam, GOG, itch.io, PS Plus)"),
     ]),
     ("⚙️ Nastavení", [
-        ("/soukromi", "tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu"),
+        ("/soukromi", "tvoje nastavení: požehnání ke hrám a oznámení levelu"),
         ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, hry zdarma, nováčci"),
         ("/diag", "pro adminy: kontrola, jestli vše funguje"),
     ]),
@@ -70,7 +70,7 @@ class Admin(commands.Cog):
         e.add_field(name="🖱️ Tip", value="Pravým klikem na uživatele → **Aplikace** → 👤 Profil.", inline=False)
         e.add_field(
             name="🔒 Soukromí",
-            value=f"[Zásady ochrany soukromí]({PRIVACY_URL}) · [Podmínky]({TERMS_URL}) · sledování her vypneš v /soukromi",
+            value=f"[Zásady ochrany soukromí]({PRIVACY_URL}) · [Podmínky]({TERMS_URL})",
             inline=False,
         )
         e.set_footer(text=f"v{__version__} „{CODENAME}“ · ✝️ Ježíš Bot")

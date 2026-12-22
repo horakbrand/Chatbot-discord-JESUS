@@ -10,7 +10,7 @@
 požehnání ke hrám, minihry, statistiky serveru a hry zdarma. Nikoho zbytečně neoznačuje,
 v noci mlčí a všechno se nastavuje v jednom panelu.
 
-Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze **3.0.0 „Genesis“**.
+Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze **3.0.1 „Genesis“**.
 
 ---
 
@@ -52,7 +52,7 @@ správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal.
 | `/leaderboard [podle]` | žebříček serveru: XP, hodiny, hodiny tento týden |
 | `/serverstats` · `/weeklysummary` | statistiky serveru a týdne |
 | `/freegames` | aktuální hry zdarma |
-| `/soukromi` | tvoje soukromí: požehnání ke hrám, sledování her, oznámení levelu |
+| `/soukromi` | tvoje nastavení: požehnání ke hrám a oznámení levelu |
 | `/nastaveni` | **správci:** kanály, zprávy, požehnání, hry zdarma, nováčci |
 | `/diag` | **správci:** diagnostika (YouTube, yt-dlp, verze) |
 | `/version` | verze bota a odkazy |

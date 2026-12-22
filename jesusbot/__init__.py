@@ -4,7 +4,7 @@ Verze bota je JEDINÝ zdroj pravdy tady (používá ji startup log, /version, /d
 o nasazené verzi). Při vydání uprav tyhle 3 řádky + přidej sekci do docs/CHANGELOG.md + `git tag`.
 """
 
-__version__ = "3.0.0"
+__version__ = "3.0.1"
 CODENAME = "Genesis"
 RELEASE_DATE = "2026-12-22"
 

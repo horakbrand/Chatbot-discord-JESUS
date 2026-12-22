@@ -23,6 +23,15 @@ class Release:
 
 NEWS: List[Release] = [
     Release(
+        id="2026-12-22-hodiny",
+        title="Odehrané hodiny pro všechny 🎮",
+        changes=(
+            "Odehrané hodiny se teď počítají všem, kdo hrají – žebříčky a statistiky serveru jsou tak "
+            "kompletní. V **/soukromi** se sledování už nevypíná.",
+            "V **/soukromi** si dál vypneš požehnání ke hrám a oznámení nového levelu.",
+        ),
+    ),
+    Release(
         id="2026-12-22-v3",
         title="Ježíš Bot v3 je tady ✝️",
         changes=(

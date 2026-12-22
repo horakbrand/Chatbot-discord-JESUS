@@ -107,7 +107,6 @@ GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpr
 
 USER_TOGGLES = [
     Toggle("blessings", "🙏", "Požehnání ke hrám", "bot ti popřeje, když začneš hrát"),
-    Toggle("tracking", "🎮", "Sledování her", "počítá odehrané hodiny pro profil a žebříčky"),
     Toggle("levelup", "🎉", "Oznámení levelu", "oznámí v kanálu, když dosáhneš nového levelu"),
 ]
 
@@ -520,7 +519,7 @@ class PrivacyPanel(discord.ui.LayoutView):
             container.add_item(_toggle_section(t, bool(bot.settings.user(user_id, t.key)), self._on_toggle(t)))
         container.add_item(discord.ui.Separator())
         container.add_item(discord.ui.TextDisplay(
-            "-# Vypnuté sledování jen zastaví počítání nových hodin – to, co už máš v profilu, zůstane."
+            "-# Odehrané hodiny se počítají všem, kdo hrají – pro profil a žebříčky."
         ))
         self.add_item(container)
 
@@ -555,7 +554,7 @@ class SetupPanel(commands.Cog):
             return
         await interaction.response.send_message(view=SettingsPanel(self.bot, interaction.guild), ephemeral=True)
 
-    @app_commands.command(name="soukromi", description="Tvoje soukromí – požehnání ke hrám, sledování her, oznámení levelu")
+    @app_commands.command(name="soukromi", description="Tvoje nastavení – požehnání ke hrám a oznámení levelu")
     async def soukromi(self, interaction: discord.Interaction) -> None:
         await interaction.response.send_message(view=PrivacyPanel(self.bot, interaction.user.id), ephemeral=True)
 

@@ -8,7 +8,7 @@ všechna rozhodnutí, architektura a co se dělá dál (sekce 0.3).
 - Komunikace česky, neformálně (tykání). Texty bota taky česky.
 - **Necommituj a nepushuj.** Commity dělá uživatel sám; po dokončeném kroku ohlas, co je hotové,
   a navrhni commit zprávu.
-- Práce na v3 jde do větve `v3-redesign`; `main` je v2.8.3.
+- v3 je od 22. 12. 2026 v `main` (tag `v3.0.0`), práce jde do `main`.
 - **Nasazování:** `scripts/deploy.sh [commit]` (nebo `git deploy`) pošle commit přes `git push` do
   repa na Pi (větev `live`). Pi ho nejdřív zkontroluje nad kopií dat, pak nasadí a restartuje bota
   (sekce 4.1 plánu). Commit sám nic nenasazuje, necommitnuté změny na Pi nedojdou. Bot si kód sám

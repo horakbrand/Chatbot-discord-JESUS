@@ -1,6 +1,6 @@
 # 🔒 Zásady ochrany soukromí – Ježíš Discord Bot
 
-**Platné od 22. 12. 2026** (verze bota 3.0.0)
+**Platné od 22. 12. 2026** (verze bota 3.0.1)
 
 Tady najdeš, jaká data Ježíš Bot zpracovává, proč, jak dlouho je drží a jak se jich zbavíš.
 Je to hobby projekt jednoho člověka, žádná firma, a data slouží jen k tomu, aby bot fungoval.
@@ -52,8 +52,9 @@ Všechno je v jedné databázi (SQLite) na Raspberry Pi. U lidí se ukládá jen
 | **Fronta hudby** při restartu bota (skladby a kdo je přidal) | aby hudba po restartu pokračovala | do obnovení fronty po startu |
 | **Série veršů z v2** (počet dní) | převedená ze staré verze, bot ji už nezobrazuje | dokud nepožádáš o smazání |
 
-**Odkud bot ví, co hraješ:** jen z tvého stavu „Hraje…“ na Discordu (Presence intent). Když hru
-v Discordu nesdílíš, bot o ní neví.
+**Odkud bot ví, co hraješ:** jen z tvého stavu „Hraje…“ na Discordu (Presence intent). Hodiny se
+počítají všem, kdo hru sdílejí. Když ji v Discordu nesdílíš (Nastavení → Soukromí aktivit), bot
+o ní neví.
 
 ### O serverech
 
@@ -85,15 +86,13 @@ serveru (počet skladeb, XP, hodin, kvízů, miniher – bez jmen) a co už bot 
 
 Data se zpracovávají z **oprávněného zájmu** (čl. 6 odst. 1 písm. f GDPR): bez nich by funkce,
 které si na serveru zapneš nebo použiješ (levely, statistiky, žebříčky, minihry), nefungovaly.
-Zpracovává se jen to nejnutnější a sledování her si můžeš kdykoli vypnout.
+Zpracovává se jen to nejnutnější. Odehrané hry se počítají všem členům serverů, kde bot je.
 
 ---
 
 ## Tvoje možnosti
 
-- **Vypnout sledování her:** `/soukromi` → 🎮 Sledování her. Nové hodiny se přestanou
-  počítat. Co už máš v profilu, zůstane, dokud nepožádáš o smazání.
-- **Vypnout požehnání ke hrám a oznámení levelu:** taky v `/soukromi`.
+- **Vypnout požehnání ke hrám a oznámení levelu:** v `/soukromi`.
 - **Zjistit, co o tobě bot má, nebo to smazat:** napiš na **horakmat@email.cz** (nebo přes
   GitHub) a připoj svoje Discord ID (Nastavení → Pokročilé → Režim vývojáře, pak pravým
   kliknutím na sebe → Kopírovat ID). Odpovím nejpozději do měsíce a data smažu z databáze

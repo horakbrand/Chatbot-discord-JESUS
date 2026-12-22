@@ -4,6 +4,15 @@ Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
 
 ---
 
+## [v3.0.1] – 2026-12-22 – „Genesis“
+
+- **Odehrané hodiny se počítají všem**, kdo hrají. V `/soukromi` už sledování her nejde vypnout,
+  zůstalo tam vypnutí požehnání ke hrám a oznámení levelu. Dřív uložená vypnutí se nečtou.
+- Uvítací karta má pevný krátký text, v `/nastaveni` je jen náhled.
+- `/modlitba` zrušená (i s modlitbami a XP za ni).
+
+---
+
 ## [v3.0.0] – 2026-12-22 – „Genesis“
 
 Celý bot je přepsaný: místo jednoho `bot.py` je balíček `jesusbot/`, data jsou v SQLite a
@@ -13,7 +22,7 @@ beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
 ### Pro členy
 
 - **Požehnání ke hrám** 1× denně na hráče, denní limit na server, noční klid 22–8. Každý si
-  ho může vypnout v `/soukromi` (stejně jako sledování her a oznámení levelu).
+  ho může vypnout v `/soukromi` (stejně jako oznámení levelu).
 - **Minihry** `/minihra vers | kniha | citat | sibenice`, i společně v kanálu (`skupina`).
   Každá hra je jedna zpráva s tlačítkem 🔁 Další. XP jen z prvních 3 výher denně.
 - **`/squadup`** – karta „kdo jde hrát“ s tlačítky Jdu / Nejdu / Uzavřít, nikoho neoznačí,

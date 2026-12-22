@@ -1,6 +1,6 @@
 # 📜 Podmínky používání – Ježíš Discord Bot
 
-**Platné od 22. 12. 2026** (verze bota 3.0.0)
+**Platné od 22. 12. 2026** (verze bota 3.0.1)
 
 Ježíš Bot je zdarma a provozuje ho ve volném čase **Matěj Horák** ([horakbrand](https://github.com/horakbrand)).
 Když bota používáš, nebo ho přidáš na svůj server, souhlasíš s těmito podmínkami.
