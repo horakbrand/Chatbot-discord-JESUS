@@ -19,7 +19,7 @@ Když bota používáš, nebo ho přidáš na svůj server, souhlasíš s těmit
 
 - Bota nastavuješ v `/nastaveni`. Bot nikomu nedává role, s jedinou výjimkou: role pro nováčky,
   pokud ji vybereš. Roli k označení u her zdarma bot jen označí, nikomu ji nepřidělí.
-- Za to, co bot na tvém serveru pošle (třeba vlastní text uvítání), odpovídáš ty.
+- Za to, kam bot na tvém serveru píše a co v `/nastaveni` zapneš, odpovídáš ty.
 
 ## Bez záruky
 
@@ -27,7 +27,7 @@ Bot je na hobby Raspberry Pi a **bez záruky**. Může vypadnout, něco nemusí 
 hudba, když YouTube něco změní) a funkce se můžou měnit nebo zmizet. XP, levely a statistiky
 nemají žádnou hodnotu a nejde je převádět ani prodávat.
 
-Biblické verše jsou z Bible kralické (volné dílo). Modlitby a citáty jsou volně převyprávěné.
+Biblické verše jsou z Bible kralické (volné dílo). Citáty jsou volně převyprávěné.
 Hry zdarma jsou z veřejných zdrojů (Epic Games, GamerPower, PlayStation Blog): jestli je hra
 opravdu zdarma, si vždycky ověř v obchodě.
 

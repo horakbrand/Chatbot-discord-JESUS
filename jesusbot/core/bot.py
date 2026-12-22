@@ -53,7 +53,7 @@ class JesusBot(commands.Bot):
             intents=intents,
             help_command=None,
             allowed_mentions=discord.AllowedMentions(everyone=False, roles=False, users=True, replied_user=False),
-            activity=discord.CustomActivity(name="🎵 /play · 🙏 /modlitba · ❓ /help"),
+            activity=discord.CustomActivity(name="🎵 /play · 🎲 /minihra · ❓ /help"),
         )
         self.config = config
         calendar.set_timezone(config.timezone)

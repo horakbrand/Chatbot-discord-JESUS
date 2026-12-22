@@ -64,7 +64,6 @@ REWARDS: Dict[str, Tuple[int, int, int]] = {
     "music": (1, 2, 20),
     "voice": (2, 5, 60),
     "command": (1, 3, 30),
-    "prayer": (2, 3, 300),
     "game": (0, 0, 0),  # minihry posílají konkrétní částku
 }
 

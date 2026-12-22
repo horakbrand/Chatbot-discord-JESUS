@@ -21,7 +21,6 @@ class Colors:
     INFO = 0x4F9DDE
     MORNING = 0xF39C12
     NIGHT = 0x2C3E70
-    PRAYER = 0x8E7CC3
     FREE = 0x1ABC9C
     MUTED = 0x747F8D  # rozloučení a jiné tiché zprávy
 

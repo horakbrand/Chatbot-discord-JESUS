@@ -15,12 +15,13 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
     **`scripts/install-node.sh`**, `/diag` (9.1–9.5);
   - fáze 5: **hry zdarma v2** (obchody, role k označení, itch.io, „brzy zdarma“), CI, dokumentace
     včetně zásad soukromí a podmínek, `__version__ = "3.0.0"` (12.3).
-- **Zrušené:** zeď modliteb (`/prosba`) a **`/mojedata`** (uživatel: „moje data… nechci“).
+- **Zrušené:** zeď modliteb (`/prosba`), **`/mojedata`** (uživatel: „moje data… nechci“) a
+  **`/modlitba`** (uživatel: „modlitba je zbytečná“). Text uvítání se nenastavuje, je pevný.
   O data a jejich smazání se žádá e-mailem (privacy-policy.md).
 - **Bot běží jen na Raspberry Pi**, na počítači se jen pouštějí testy (uživatel: „je to hlavně
   nutný, aby to bylo na raspberry pi, nejede to na kompu“).
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
-- Testy: **241 prošlo** (`pytest`), lint čistý (`ruff`).
+- Testy: **239 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
 
@@ -102,7 +103,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 |---|---|---|
 | 1 | Základ: struktura, SQLite + převod dat, logy, opravy #1–#8, panel nastavení, role pro nováčky | ✅ hotovo, běží a ověřeno na Pi |
 | 2 | Hudba a samooprava: přehrávač, samooprava yt-dlp na Pi, Node 22, kontrola před nasazením | ✅ napsané (9), nevyzkoušené na Pi |
-| 3 | Obsah víry: verše, modlitby, požehnání, katalog her, kvíz v2, minihry, `/squadup` | ✅ napsané (10), minihry nevyzkoušené |
+| 3 | Obsah víry: verše, požehnání, katalog her, kvíz v2, minihry, `/squadup` (`/modlitba` zrušená) | ✅ napsané (10), minihry nevyzkoušené |
 | 4 | Vzhled: uvítací karta, karta profilu, liturgické barvy (zeď modliteb zrušená) | ✅ napsané (11), nevyzkoušené |
 | 5 | Dokončení: hry zdarma v2, statistiky, novinky, dokumentace, CI, vydání v3.0.0 (`/mojedata` zrušené) | ✅ napsané (12), merge a tag dělá uživatel |
 
@@ -135,6 +136,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou **jedinému** serveru z v2; s víc servery nebo změněným `bot_data.json` ne | v2 měla čísla jen společná; na Pi byl ve v2 1 server. Globální čísla i export do v2 beze změny |
 | 22. 12. | **Novinky** jako u Šafáře (`jesusbot/news.py`), ale **nikoho neoznačí** a v nočním klidu počkají do rána | uživatel: „novinky… stejně jako šafář, klidně bez označení“ |
 | 22. 12. | „Dodělej vše“: minihry a `/squadup` se dělají (otevřená otázka z fáze 3 tím uzavřená) | uživatel: „Dodělej vše a pak kompletně aktualizuj dokumentaci“ |
+| 22. 12. | **`/modlitba` zrušená** i s `prayers.json` a XP za modlitbu (v gitu zůstává). Na ranní a večerní verš to nemá vliv | uživatel: „modlitba je zbytečná“ |
+| 22. 12. | **Text uvítání je pevný**, v panelu se nenastavuje (zmizelo ✏️ Upravit text). Jen nadpis a krátký pozdrav (delší verze s tipy a veršem byla „moc dlouhá“). Starý klíč `welcome.message` se už nečte; kdyby ho někdo stihl uložit, zůstane v DB bez účinku | uživatel: „text uvítání není potřeba nastavovat, bude to fixní“, „ne tak dlouhý… stačí první odstavec“ |
 | 22. 12. | **`/mojedata` se nedělá** (napsané a hned smazané). Přístup k datům a smazání jen na požádání e-mailem; sledování her vypne každý v `/soukromi` | uživatel: „moje data… nechci“ |
 | 22. 12. | **Bot běží jen na Raspberry Pi**, dokumentace je psaná pro Pi, počítač jen na testy | uživatel: „je to hlavně nutný, aby to bylo na raspberry pi, nejede to na kompu“ |
 | 22. 12. | Repo je **`horakbrand/Chatbot-discord-JESUS`** (`Braska-botmaker/…` na něj jen přesměrovává). `REPO_URL`, README i odkazy sjednocené; autor Matěj Horák (horakbrand), kontakt `horakmat@email.cz` (už byl v repu) | ověřeno přes GitHub API; uživatel: „mysli na informace, které máš o mně – horakbrand“. Soukromý e-mail z účtu se nikam nepíše |
@@ -288,7 +291,7 @@ jesusbot/
     setup_panel.py         /nastaveni (panel správce), /soukromi (panel člena)
     welcome.py             role pro nováčky, uvítací karta, rozloučení (po připojení / po odsouhlasení pravidel)
     music.py               přehrávač, fronta, panel s tlačítky, obnova po restartu
-    faith.py               /modlitba, ranní a večerní zprávy s veršem
+    faith.py               ranní a večerní zprávy s veršem
     presence.py            požehnání při spuštění hry, měření hodin, XP za voice, rotace statusu
     games.py               /biblicquiz
     minigames.py           /minihra vers | kniha | citat | sibenice (RoundMaker, Hangman – čisté funkce)
@@ -305,7 +308,7 @@ jesusbot/
     updater.py             pip install -U yt-dlp[default] (stable / nightly) v podprocesu, zjištění verze
   content/
     __init__.py            načítání a validace obsahu (ContentError = bot se nespustí, exit 3), hledání her
-    *.json                 verses, prayers, blessings, games, quiz, quotes, words
+    *.json                 verses, blessings, games, quiz, quotes, words
 tests/                     pytest (conftest.py má vzorová v2 data LEGACY_SAMPLE)
 tools/
   build_verses.py          generátor verses.json z BKR
@@ -430,7 +433,7 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
 | `blessings.quiet_hours` | True (22–8) | → Požehnání ke hrám |
 | `tone` | `drsny` | → Požehnání ke hrám |
 | `roles.join` | None (ID role) | → Nováčci |
-| `welcome.enabled` / `welcome.message` / `welcome.goodbye` | False / text (None = výchozí) / False | → Nováčci (text přes ✏️ Upravit text) |
+| `welcome.enabled` / `welcome.goodbye` | False / False | → Nováčci (text uvítání je pevný) |
 | `legacy` | False | nastaví převod z v2 (server existoval ve v2) |
 
 **Uživatel (`USER_DEFAULTS`, platí na všech serverech):**
@@ -448,13 +451,11 @@ migraci. Test `test_legacy.py` hlídá, že starší kód novou DB odmítne.
   | music | 1–2 | 20 |
   | voice | 2–5 | 60 |
   | command | 1–3 | 30 |
-  | prayer | 2–3 | 300 |
 
   Kvíz dává XP podle obtížnosti (2/3/5 za správnou odpověď), jen z prvních 3 kvízů za den
   (důvod `game`). Minihry: 3 XP (vers, kniha, citat), 5 XP (šibenice), jen z prvních 3 výher za den.
 - **Obsah** (`jesusbot/content/`, kontrolují ho testy):
   - 276 veršů BKR v 17 tématech;
-  - 42 modliteb;
   - požehnání (`blessings.json`): jen `obecne` a `hrani` – `hrani` je poslední záchrana u neznámé
     hry, `obecne` výchozí kategorie. Kategorie škola, práce, zdraví, Vánoce, Velikonoce a rarity
     patřily k `/bless` a `/rollblessing` a jsou smazané (zůstaly v gitu, commit `0b3a097`);
@@ -544,7 +545,6 @@ Platí na všech serverech.
 |---|---|
 | admin | `/help`, `/version`, `/diag` (správci) |
 | setup_panel | `/nastaveni` (správci), `/soukromi` |
-| faith | `/modlitba [nazev] [soukrome]` |
 | music | `/play`, `/yt`, `/skip`, `/pause`, `/resume`, `/stop`, `/leave`, `/np`, `/queue`, `/shuffle`, `/remove`, `/loop`, `/voicetest` |
 | games | `/biblicquiz [obtiznost] [pocet] [skupina]` |
 | minigames | `/minihra vers` · `kniha` · `citat` · `sibenice` (vše `[skupina]`) |
@@ -559,7 +559,7 @@ Platí na všech serverech.
     - `/verse`, `/bless`, `/rollblessing`, `/versfight`, `/commands` (= `/help`) – rozhodnutí
       21. 12., sekce 3. Spolu s nimi zmizela série veršů v `/profile` a `/leaderboard`
       a počet duelů v `/serverstats`;
-  - **nové** jsou `/help`, `/play`, `/loop`, `/remove`, `/modlitba`, `/minihra`, `/squadup`,
+  - **nové** jsou `/help`, `/play`, `/loop`, `/remove`, `/minihra`, `/squadup`,
     `/nastaveni`, `/soukromi` a menu 👤 Profil.
 - Zrušené příkazy z Discordu zmizí samy při dalším startu (sync podle hashe, 6.2).
 - Seznam pro `/help` je v `admin.py: HELP_SECTIONS`. Test hlídá, že zmiňuje jen existující příkazy.
@@ -807,7 +807,7 @@ Kód se nasazuje `git push` z počítače (sekce 4.1). Bot si ho **nestahuje**.
 
 ## 10. Fáze 3 – Obsah víry ✅ (minihry 22. 12., nevyzkoušené v Discordu)
 
-**Hotové:** obsah z 6.7, `/modlitba`, `/biblicquiz` v2, minihry, `/squadup`. (`/verse`, `/bless`,
+**Hotové:** obsah z 6.7, `/biblicquiz` v2, minihry, `/squadup`. (`/modlitba`, `/verse`, `/bless`,
 `/rollblessing` a `/versfight` uživatel 21. 12. zrušil, sekce 3.)
 
 ### 10.1 Minihry (`cogs/minigames.py`)
@@ -865,11 +865,11 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
   - nahoře obrázek přes celou šířku z `jesusbot/assets/vitej.*`, od 1. 12. do 6. 1. `vitej-zima.*`
     (když chybí, obyčejný; bez obou karta bez obrázku). Bez oprávnění Přikládat soubory jde karta
     bez obrázku a Kontrola na to upozorní;
-  - `## 👋 Vítej na serveru X!` + text z `welcome.message` (`{user}` = označení, `{server}` =
-    název; jen prosté nahrazení, žádné `str.format`), avatar nováčka jako miniatura;
+  - `## 👋 Vítej na serveru X!` + **pevný text** (`welcome_text`): pozdrav s označením nováčka,
+    „rozhlédni se a představ se“, u serveru s pravidly „mrkni na pravidla“; avatar jako miniatura;
   - „22. prosince 2026 · je nás už N" (lidi bez botů);
   - tlačítko **📜 Pravidla** (odkaz na `channel.rules`, jen když kanál existuje);
-  - označí **jen nováčka** (`AllowedMentions(users=[member])`), `@everyone` v textu nic neudělá.
+  - označí **jen nováčka** (`AllowedMentions(users=[member])`).
 - **Kdy:** stejně jako role – hned po připojení, při ověření pravidel až po odsouhlasení.
   Max. 10 uvítání za 10 min na server (`Burst`, v paměti); při nájezdu se další nevítají a do
   logu jde 1 varování denně.
@@ -877,7 +877,7 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
   šedý proužek, „na serveru od …". Ne pro boty a pro ty, kdo neodsouhlasili pravidla. Taky max. 10 za 10 min.
 - **Panel → 👋 Nováčci:** role pro nováčky · přepínač **Uvítací karta** · kanál **🚪 Uvítání** ·
   kanál **📜 Pravidla** (nepovinné) · přepínač **Rozloučení** · ukázka textu (vlastní / výchozí) ·
-  tlačítka **✏️ Upravit text** (modal, max. 600 znaků, prázdné = výchozí) a **👀 Náhled uvítání**
+  poznámka, že text je pevný, a tlačítko **👀 Náhled uvítání**
   (ephemeral, nováčkem je ten, kdo klikl, bez označení).
 - **Kontrola:** zapnuté uvítání nebo rozloučení bez kanálu, smazaný kanál, chybějící oprávnění,
   nepřiložitelný obrázek; nepovinná pravidla jen jako poznámka.
@@ -885,7 +885,6 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
 **Ověřit v Discordu po nasazení:**
 
 - [ ] 👋 Nováčci: všechno se uloží, Kontrola dává smysl;
-- [ ] ✏️ Upravit text: modal se otevře s aktuálním textem, uložení překreslí panel;
 - [ ] 👀 Náhled: karta vypadá dobře (avatar, datum, počet lidí, tlačítko Pravidla vede do kanálu);
 - [ ] testovací účet se připojí → karta přijde 1×, označí jen jeho, dostane roli;
 - [ ] odejde → rozloučení bez označení (když je zapnuté);
@@ -900,7 +899,7 @@ Vzor je Šafář (`src/ui/welcome.ts`, `src/services/welcomeBanner.ts`). Kód: `
 - **Liturgické barvy** (`calendar.liturgical_color`, `ui.season_color`): advent a půst fialová,
   Svatý týden tmavě fialová, Vánoce a Velikonoce bílá/zlatá (v Discordu světle zlatá `0xF3DFA2`),
   mezidobí zelená, **červená** na Květnou neděli, Velký pátek a Letnice.
-  Použito u: `/help`, `/version`, `/modlitba`, profil, žebříček, nový level, požehnání ke hrám,
+  Použito u: `/help`, `/version`, profil, žebříček, nový level, požehnání ke hrám,
   konec skupinového kvízu, sváteční ranní zpráva, uvítací karta, novinky. **Ne** u funkčních barev
   (chyby, úspěch, hudba, hry zdarma, statistiky, panel nastavení).
 

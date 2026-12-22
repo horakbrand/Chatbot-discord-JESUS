@@ -33,7 +33,6 @@ EVERY_MODE_COOLDOWN = 3600
 
 STATUSES = [
     "🎵 /play – hudba z YouTube",
-    "🙏 /modlitba – modlitby",
     "🧠 /biblicquiz – biblický kvíz",
     "🎲 /minihra – biblické minihry",
     "👥 /squadup – parta na hraní",

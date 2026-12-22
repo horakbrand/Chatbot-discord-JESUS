@@ -38,7 +38,6 @@ GUILD_DEFAULTS: Dict[str, Any] = {
     "tone": "drsny",  # cisty | drsny
     # uvítání
     "welcome.enabled": False,
-    "welcome.message": "Jsme rádi, že jsi tu, {user}! Rozhlédni se, představ se a užij si to tu. 🙏",
     "welcome.goodbye": False,
     # role: bot žádné role za hraní nerozdává (v2 ano). Jediná role, kterou smí přidělit,
     # je volitelná role pro nováčky z panelu /nastaveni (ID role nebo None).

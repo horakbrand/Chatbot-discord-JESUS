@@ -6,7 +6,7 @@
 ![CI](https://github.com/horakbrand/Chatbot-discord-JESUS/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-Custom%20Non--Commercial-lightgrey)
 
-Český Discord bot pro křesťanskou a herní komunitu: hudba z YouTube, verše a modlitby,
+Český Discord bot pro křesťanskou a herní komunitu: hudba z YouTube, biblické verše,
 požehnání ke hrám, minihry, statistiky serveru a hry zdarma. Nikoho zbytečně neoznačuje,
 v noci mlčí a všechno se nastavuje v jednom panelu.
 
@@ -18,8 +18,7 @@ Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze 
 
 - 🎵 **Hudba z YouTube**: `/play` pustí odkaz, playlist i hledání, ovládá se tlačítky a fronta
   přežije restart. yt-dlp si bot při problémech s YouTube aktualizuje sám.
-- 🙏 **Víra**: `/modlitba` (Otče náš, ranní, před zkouškou, za nemocné…), ranní verš dne,
-  večerní verš, sváteční přání. Verše jsou z Bible kralické.
+- 🙏 **Víra**: ranní verš dne, večerní verš na dobrou noc, sváteční přání. Verše jsou z Bible kralické.
 - 🎮 **Požehnání ke hrám**: když někdo začne hrát, bot mu popřeje (1× denně, s limitem a nočním klidem).
 - 🎲 **Minihry**: `/minihra` (doplň verš, ze které knihy, kdo to řekl, šibenice) a `/biblicquiz`,
   sám nebo s ostatními.
@@ -42,7 +41,6 @@ správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal.
 | Příkaz | Co dělá |
 |---|---|
 | `/help` | přehled příkazů |
-| `/modlitba [název] [soukrome]` | modlitba, s našeptávačem |
 | `/play <odkaz nebo název>` (`/yt`) | přidá skladbu nebo playlist do fronty |
 | `/skip` `/pause` `/resume` `/stop` `/leave` | ovládání hudby (taky tlačítky pod přehrávačem) |
 | `/queue` `/np` `/shuffle` `/remove` `/loop` | fronta a opakování |

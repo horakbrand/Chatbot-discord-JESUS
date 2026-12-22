@@ -8,17 +8,14 @@ import json
 import discord
 import pytest
 
-from jesusbot.cogs.setup_panel import SettingsPanel, WelcomeTextModal, setup_checks
+from jesusbot.cogs.setup_panel import SettingsPanel, setup_checks
 from jesusbot.cogs.welcome import (
-    WELCOME_MAX,
     Burst,
     Newcomer,
-    clean_welcome_text,
-    default_welcome_text,
     find_banner,
     goodbye_view,
     is_winter,
-    render_welcome_text,
+    welcome_text,
     welcome_view,
 )
 from jesusbot.core.ui import fmt_date
@@ -31,7 +28,7 @@ NEWCOMER = Newcomer(mention="<@123>", avatar_url="https://cdn.discordapp.com/emb
 
 
 def _card(**kw) -> discord.ui.LayoutView:
-    args = dict(guild_id=999, guild_name="Farnost", newcomer=NEWCOMER, template=default_welcome_text(), color=0x27AE60)
+    args = dict(guild_id=999, guild_name="Farnost", newcomer=NEWCOMER, color=0x27AE60)
     args.update(kw)
     return welcome_view(**args)
 
@@ -41,19 +38,11 @@ def _dump(view: discord.ui.LayoutView) -> str:
 
 
 # ── text ─────────────────────────────────────────────────────────────────────
-def test_render_replaces_only_known_placeholders():
-    out = render_welcome_text("Ahoj {user} na {server}! {user.id} {0} {name}", "<@1>", "Můj *server*")
-    assert out.startswith("Ahoj <@1> na Můj \\*server\\*!")
-    # žádné str.format → nic jiného se nevyhodnotí ani nespadne, zůstane jako text
-    assert "{user.id}" in out and "{0}" in out and "{name}" in out
-
-
-def test_clean_welcome_text():
-    assert clean_welcome_text(None) is None
-    assert clean_welcome_text("   ") is None
-    assert clean_welcome_text(default_welcome_text()) is None  # beze změny = výchozí
-    assert clean_welcome_text("  Vítej, {user}!  ") == "Vítej, {user}!"
-    assert len(clean_welcome_text("x" * 5000)) == WELCOME_MAX
+def test_welcome_text_is_fixed():
+    text = welcome_text("<@1>")
+    assert text.startswith("Ahoj <@1>,") and text.count("<@") == 1  # označí jen nováčka
+    assert "pravidla" not in text
+    assert "pravidla" in welcome_text("<@1>", has_rules=True)
 
 
 def test_fmt_date_czech():
@@ -68,11 +57,11 @@ def test_welcome_card_fits_and_mentions_newcomer():
     data = _dump(view)
     assert "<@123>" in data and "Vítej na serveru Farnost" in data
     assert "21. prosince 2026 · je nás už 42" in data
-    assert "Pravidla" not in data  # bez kanálu pravidel žádné tlačítko
+    assert "Pravidla" not in data and "pravidla" not in data  # bez kanálu pravidel ani tlačítko, ani zmínka
 
 
 def test_welcome_card_with_rules_banner_and_long_text():
-    view = _card(rules_channel_id=555, banner_name="vitej.jpg", template="A" * WELCOME_MAX + " {user}",
+    view = _card(rules_channel_id=555, banner_name="vitej.jpg", guild_name="Ř" * 200,
                  before=[discord.ui.TextDisplay("-# náhled")])
     _assert_fits(view)
     data = _dump(view)
@@ -113,7 +102,7 @@ async def test_newcomer_page_with_everything_set_fits(bot):  # noqa: F811
     s = bot.settings
     for key, value in {
         "welcome.enabled": True, "welcome.goodbye": True, "channel.welcome": 777, "channel.rules": 778,
-        "welcome.message": "Ř" * WELCOME_MAX, "roles.join": 500,
+        "roles.join": 500,
     }.items():
         await s.set_guild(guild.id, key, value)
     _assert_fits(SettingsPanel(bot, guild, "novacci", notice="-# ✅ Uloženo"))
@@ -151,16 +140,11 @@ async def test_checks_warn_when_banner_cannot_be_attached(bot, monkeypatch, tmp_
     assert any("přikládat soubory" in c for c in setup_checks(bot, guild))
 
 
-async def test_welcome_text_modal_fits(bot):  # noqa: F811
+async def test_newcomer_page_has_no_text_editing(bot):  # noqa: F811
     panel = SettingsPanel(bot, fake_guild(), "novacci")
-    modal = WelcomeTextModal(panel, "x" * (WELCOME_MAX + 50))
-    payload = modal.to_dict()
-    assert len(payload["title"]) <= 45
-    label = payload["components"][0]
-    assert len(label["label"]) <= 45 and len(label.get("description", "")) <= 100
-    assert len(label["component"].get("value", "")) <= WELCOME_MAX
+    data = json.dumps(panel.to_components(), ensure_ascii=False)
+    assert "Náhled uvítání" in data and "Upravit text" not in data
     panel.stop()
-    modal.stop()
 
 
 @pytest.mark.parametrize("month,day,expected", [(12, 1, True), (1, 6, True), (1, 7, False), (6, 15, False)])

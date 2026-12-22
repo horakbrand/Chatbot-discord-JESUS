@@ -20,7 +20,7 @@ beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
   zavře se po zaplnění nebo po 2 h.
 - **`/profile`** jako karta (avatar, level, progress bar, pořadí, nejhranější hry).
 - **Hudba** `/play` (odkaz, playlist i hledání), ovládací panel s tlačítky, fronta přežije restart.
-- **`/modlitba`** s našeptávačem, **`/biblicquiz`** sám i ve skupině (jedna upravovaná zpráva).
+- **`/biblicquiz`** sám i ve skupině (jedna upravovaná zpráva).
 - **`/serverstats`**: lidé, hráči, hry, tento týden, „dnes se hraje“; nedělní souhrn s hrami týdne.
 - **Uvítací karta** a rozloučení, volitelná role pro nováčky (i s ověřením pravidel).
 - **Liturgické barvy**: proužek zpráv podle církevního roku (advent fialová, Vánoce zlatá,

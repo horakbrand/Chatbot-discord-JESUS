@@ -1,4 +1,4 @@
-"""Obsah bota: verše, modlitby, požehnání, katalog her, kvízy.
+"""Obsah bota: verše, požehnání, katalog her, kvízy, citáty a slova do šibenice.
 
 Data jsou v JSON souborech vedle tohoto modulu. Správce bota může přidat vlastní
 hry a hlášky do ``storage/content/games.json`` (stejný formát) – ten soubor
@@ -106,16 +106,6 @@ class Verse:
 
 
 @dataclass(frozen=True)
-class Prayer:
-    id: str
-    title: str
-    emoji: str
-    category: str
-    tags: Tuple[str, ...]
-    text: str
-
-
-@dataclass(frozen=True)
 class Genre:
     key: str
     label: str
@@ -193,8 +183,6 @@ class Content:
         self.translation = ""
         self.topics: Dict[str, str] = {}
         self.verses: List[Verse] = []
-        self.prayer_categories: Dict[str, str] = {}
-        self.prayers: List[Prayer] = []
         self.blessing_categories: Dict[str, dict] = {}
         self.genres: Dict[str, Genre] = {}
         self.games: List[Game] = []
@@ -204,7 +192,6 @@ class Content:
         self.word_categories: Dict[str, str] = {}
         self.words: List[Word] = []
         self._game_index: Dict[str, Game] = {}
-        self._prayer_index: Dict[str, Prayer] = {}
         self._last_line: Dict[str, str] = {}
         self.extra_games = 0
 
@@ -226,28 +213,6 @@ class Content:
         """Stejný verš pro celý den (a server, pokud se předá salt)."""
         pool = self.verses_for(topic) or self.verses
         return pool[stable_index(f"{day.isoformat()}|{salt}|{topic or ''}", len(pool))]
-
-    # ── modlitby ─────────────────────────────────────────────────────────────
-    def prayer(self, prayer_id: str) -> Optional[Prayer]:
-        return self._prayer_index.get(prayer_id)
-
-    def prayers_in(self, category: str) -> List[Prayer]:
-        return [p for p in self.prayers if p.category == category]
-
-    def search_prayers(self, query: str, limit: int = 25) -> List[Prayer]:
-        q = normalize(query)
-        if not q:
-            return self.prayers[:limit]
-        scored: List[Tuple[int, Prayer]] = []
-        for p in self.prayers:
-            title = normalize(p.title)
-            hay = " ".join([title, p.id, *(normalize(t) for t in p.tags)])
-            if title.startswith(q):
-                scored.append((0, p))
-            elif q in hay:
-                scored.append((1, p))
-        scored.sort(key=lambda x: x[0])
-        return [p for _, p in scored[:limit]]
 
     # ── požehnání ────────────────────────────────────────────────────────────
     def blessing(self, category: str = "obecne", tone: str = "drsny",
@@ -326,7 +291,6 @@ class Content:
     def stats(self) -> Dict[str, int]:
         return {
             "verses": len(self.verses),
-            "prayers": len(self.prayers),
             "games": len(self.games),
             "game_lines": sum(len(g.cisty) + len(g.drsny) for g in self.games),
             "genres": len(self.genres),
@@ -429,27 +393,6 @@ def load_content(base_dir: Optional[Path] = None, extra_dir: Optional[Path] = No
     if not c.verses:
         problems.append("verses.json: žádné verše")
 
-    # modlitby
-    pd = _read(base / "prayers.json")
-    c.prayer_categories = dict(pd.get("categories", {}))
-    for i, p in enumerate(pd.get("prayers", [])):
-        try:
-            pr = Prayer(id=p["id"], title=p["title"], emoji=p.get("emoji", "🙏"),
-                        category=p["category"], tags=tuple(p.get("tags", [])), text=p["text"])
-        except (KeyError, TypeError):
-            problems.append(f"prayers[{i}]: chybí id/title/category/text")
-            continue
-        if not re.fullmatch(r"[a-z0-9-]+", pr.id):
-            problems.append(f"prayers[{i}]: id „{pr.id}“ smí mít jen a-z, 0-9 a -")
-        if pr.id in c._prayer_index:
-            problems.append(f"prayers[{i}]: duplicitní id {pr.id}")
-        if pr.category not in c.prayer_categories:
-            problems.append(f"prayers[{i}] {pr.id}: neznámá kategorie {pr.category}")
-        if len(pr.text) > MAX_EMBED_DESCRIPTION - 200:
-            problems.append(f"prayers[{i}] {pr.id}: text je moc dlouhý")
-        c.prayers.append(pr)
-        c._prayer_index[pr.id] = pr
-
     # požehnání
     bd = _read(base / "blessings.json")
     for key, cat in bd.get("categories", {}).items():
@@ -528,6 +471,6 @@ def load_content(base_dir: Optional[Path] = None, extra_dir: Optional[Path] = No
 
 
 __all__ = [
-    "Content", "ContentError", "Verse", "Prayer", "Game", "Genre", "GameMatch",
+    "Content", "ContentError", "Verse", "Game", "Genre", "GameMatch",
     "QuizQuestion", "Quote", "Word", "load_content", "normalize", "stable_index",
 ]

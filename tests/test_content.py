@@ -35,7 +35,6 @@ def content():
 def test_counts(content):
     s = content.stats()
     assert s["verses"] >= 250
-    assert s["prayers"] >= 40
     assert s["games"] >= 200
     assert s["quiz"] >= 150
     assert s["quotes"] >= 40
@@ -90,7 +89,7 @@ def test_unknown_game_gets_genre_or_generic(content):
 
 
 def test_no_cyrillic_outside_game_names(content):
-    texts = [v.text for v in content.verses] + [p.text for p in content.prayers]
+    texts = [v.text for v in content.verses]
     texts += [x for c in content.blessing_categories.values() for x in c["cisty"] + c["drsny"]]
     texts += [x for g in content.games for x in g.cisty + g.drsny]
     texts += [q.q for q in content.quiz] + [q.a for q in content.quiz] + [q.text for q in content.quotes]
@@ -111,12 +110,6 @@ def test_quiz_options(content):
     for q in content.quiz:
         opts, idx = q.shuffled_options(rng)
         assert opts[idx] == q.a and len(set(opts)) == 4
-
-
-def test_prayer_search(content):
-    assert content.prayer("otcenas") is not None
-    assert content.search_prayers("otče")[0].id == "otcenas"
-    assert len(content.search_prayers("")) <= 25
 
 
 def test_extra_games_from_admin_file(tmp_path):

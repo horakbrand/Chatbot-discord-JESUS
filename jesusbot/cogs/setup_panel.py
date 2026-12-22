@@ -19,10 +19,10 @@ from discord.ext import commands
 
 from ..core import calendar
 from ..core.permissions import join_role_problem, missing_channel_permissions, unsafe_join_role
-from ..core.ui import Colors, respond_error, truncate
+from ..core.ui import Colors, respond_error
 from ..services.freegames import PLATFORMS
 from .freegames import platform_label, server_platforms
-from .welcome import WELCOME_MAX, build_welcome, clean_welcome_text, default_welcome_text, find_banner
+from .welcome import build_welcome, find_banner
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -360,18 +360,10 @@ class SettingsPanel(discord.ui.LayoutView):
             yield from self._channel_picker(f)
         yield _toggle_section(GOODBYE_TOGGLE, bool(s.guild(gid, GOODBYE_TOGGLE.key)), self._on_toggle(GOODBYE_TOGGLE))
 
-        custom = s.guild_is_set(gid, "welcome.message")
-        text = str(s.guild(gid, "welcome.message") or default_welcome_text())
-        quoted = "\n".join(f"> {line}" if line.strip() else ">" for line in truncate(text, 300).splitlines())
-        yield discord.ui.TextDisplay(
-            f"**✏️ Text uvítání** · {'vlastní' if custom else 'výchozí'}\n{quoted}\n"
-            "-# `{user}` = označení nováčka, `{server}` = název serveru"
-        )
-        edit = discord.ui.Button(label="Upravit text", emoji="✏️", style=discord.ButtonStyle.secondary)
-        edit.callback = self._on_edit_welcome
+        yield discord.ui.TextDisplay("-# Text uvítání je pevný a stejný na všech serverech. Jak vypadá, ukáže náhled.")
         preview = discord.ui.Button(label="Náhled uvítání", emoji="👀", style=discord.ButtonStyle.secondary)
         preview.callback = self._on_preview
-        yield discord.ui.ActionRow(edit, preview)
+        yield discord.ui.ActionRow(preview)
 
     def _channel_picker(self, f: ChannelField) -> Iterator[discord.ui.Item]:
         yield discord.ui.TextDisplay(f"**{f.label}** · {f.hint}")
@@ -481,10 +473,6 @@ class SettingsPanel(discord.ui.LayoutView):
         )
         await self._rerender(interaction, notice=notice)
 
-    async def _on_edit_welcome(self, interaction: discord.Interaction) -> None:
-        current = str(self.bot.settings.guild(self.guild.id, "welcome.message") or default_welcome_text())
-        await interaction.response.send_modal(WelcomeTextModal(self, current))
-
     async def _on_preview(self, interaction: discord.Interaction) -> None:
         member = interaction.user
         if not isinstance(member, discord.Member):
@@ -493,17 +481,6 @@ class SettingsPanel(discord.ui.LayoutView):
         notice = discord.ui.TextDisplay("-# 👀 Náhled – takhle uvidí uvítání nováček (tady bez označení):")
         view, files = build_welcome(self.bot, member, before=[notice])
         await interaction.response.send_message(view=view, files=files, ephemeral=True)
-
-    async def save_welcome_text(self, interaction: discord.Interaction, raw: Optional[str]) -> None:
-        value = clean_welcome_text(raw)
-        await self.bot.settings.set_guild(self.guild.id, "welcome.message", value)
-        log.info("Nastavení %s: welcome.message = %s (%s)", self.guild.id, "vlastní" if value else "výchozí", interaction.user.id)
-        notice = "-# ✅ Text uvítání uložen." if value else "-# ✅ Text uvítání: výchozí."
-        try:
-            await self._rerender(interaction, notice=notice)
-        except discord.HTTPException:
-            # panel je starší než 15 min (modal byl dlouho otevřený) – uloženo je, jen ho nejde překreslit
-            await respond_error(interaction, "Text je uložený, ale panel už vypršel – otevři `/nastaveni` znovu.")
 
     def _on_join_role(self, sel: discord.ui.RoleSelect) -> Callback:
         async def callback(interaction: discord.Interaction) -> None:
@@ -522,29 +499,6 @@ class SettingsPanel(discord.ui.LayoutView):
             await self._rerender(interaction, notice=notice)
 
         return callback
-
-
-class WelcomeTextModal(discord.ui.Modal):
-    """Úprava textu uvítací karty. Prázdné pole = výchozí text."""
-
-    def __init__(self, panel: SettingsPanel, current: str) -> None:
-        super().__init__(title="Text uvítání", timeout=PANEL_TIMEOUT)
-        self.panel = panel
-        self.text: discord.ui.TextInput = discord.ui.TextInput(
-            style=discord.TextStyle.paragraph, default=current[:WELCOME_MAX], max_length=WELCOME_MAX, required=False,
-            placeholder="Jsme rádi, že jsi tu, {user}!",
-        )
-        self.add_item(discord.ui.Label(
-            text="Text pod nadpisem karty",
-            description="{user} = označení nováčka, {server} = název serveru · prázdné = výchozí text",
-            component=self.text,
-        ))
-
-    async def interaction_check(self, interaction: discord.Interaction) -> bool:
-        return await self.panel.interaction_check(interaction)
-
-    async def on_submit(self, interaction: discord.Interaction) -> None:
-        await self.panel.save_welcome_text(interaction, self.text.value)
 
 
 # ──────────────────────────────────────────────────────────────────────────────

@@ -57,7 +57,7 @@ v Discordu nesdílíš, bot o ní neví.
 
 ### O serverech
 
-Nastavení z `/nastaveni` (vybrané kanály a role, zapnuté zprávy, text uvítání), souhrnná čísla
+Nastavení z `/nastaveni` (vybrané kanály a role, zapnuté zprávy), souhrnná čísla
 serveru (počet skladeb, XP, hodin, kvízů, miniher – bez jmen) a co už bot na server poslal
 (hry zdarma, novinky), aby se to neopakovalo.
 

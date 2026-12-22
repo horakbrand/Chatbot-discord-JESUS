@@ -1,4 +1,4 @@
-"""Ježíš Discord Bot v3 – hudba, verše, modlitby, požehnání, minihry a komunita.
+"""Ježíš Discord Bot v3 – hudba, verše, požehnání, minihry a komunita.
 
 Verze bota je JEDINÝ zdroj pravdy tady (používá ji startup log, /version, /diag i hlášení
 o nasazené verzi). Při vydání uprav tyhle 3 řádky + přidej sekci do docs/CHANGELOG.md + `git tag`.

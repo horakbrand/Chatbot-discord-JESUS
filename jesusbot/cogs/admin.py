@@ -27,18 +27,17 @@ PRIVACY_URL = f"{REPO_URL}/blob/main/privacy-policy.md"
 TERMS_URL = f"{REPO_URL}/blob/main/terms-of-service.md"
 
 HELP_SECTIONS = [
-    ("📖 Víra", [
-        ("/modlitba [název]", "Otče náš, ranní, před zkouškou, za nemocné…"),
-    ]),
     ("🎵 Hudba", [
         ("/play <odkaz nebo název>", "YouTube video, playlist i vyhledávání (také /yt)"),
         ("/skip · /pause · /resume · /stop", "ovládání (nebo tlačítka pod přehrávačem)"),
         ("/queue · /np · /shuffle · /remove · /loop", "fronta a opakování"),
         ("/leave · /voicetest", "odpojení a test zvuku"),
     ]),
-    ("🎮 Hry a statistiky", [
+    ("📖 Biblické hry", [
         ("/biblicquiz", "kvíz – sám nebo s ostatními"),
         ("/minihra vers · kniha · citat · sibenice", "krátké biblické minihry"),
+    ]),
+    ("🎮 Hraní a statistiky", [
         ("/squadup <hra>", "sežeň partu na hraní – nikoho neoznačí"),
         ("/profile · /leaderboard", "tvůj level, XP, hry a žebříček serveru"),
         ("/serverstats · /weeklysummary", "statistiky serveru a týdne"),

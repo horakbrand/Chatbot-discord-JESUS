@@ -4,9 +4,9 @@ Role pro nováčky je JEDINÁ role, kterou bot přiděluje. Žádné role za hra
 odměny (v2 je vytvářela a rozdávala sama, v3 to záměrně nedělá).
 
 Uvítací karta (vzor: bot Šafář, src/ui/welcome.ts):
-- Components V2: nahoře obrázek z jesusbot/assets/ (v zimě zimní), pod ním text s avatarem
-  nováčka, datum a počet lidí, tlačítko 📜 Pravidla,
-- označí jen nováčka, nikoho jiného (ani @everyone napsané v textu),
+- Components V2: nahoře obrázek z jesusbot/assets/ (v zimě zimní), pod ním pevný text s avatarem
+  nováčka, datum a počet lidí, tlačítko 📜 Pravidla (text se nenastavuje, je stejný všude),
+- označí jen nováčka, nikoho jiného,
 - přijde ve stejnou chvíli jako role: hned po připojení, nebo až po odsouhlasení pravidel,
   když je má server zapnuté,
 - při nájezdu (hodně lidí naráz) bot přestane vítat, ať nezahltí kanál.
@@ -29,7 +29,6 @@ from discord.ext import commands
 
 from ..core import calendar
 from ..core.permissions import join_role_problem
-from ..core.settings import GUILD_DEFAULTS
 from ..core.ui import Colors, fmt_date, truncate
 
 if TYPE_CHECKING:
@@ -40,7 +39,6 @@ log = logging.getLogger(__name__)
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 BANNER_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
 
-WELCOME_MAX = 600  # délka vlastního textu uvítání (modal i uložení)
 BURST_LIMIT = 10  # nejvýš tolik uvítání (a zvlášť rozloučení)…
 BURST_WINDOW = 600  # …za 10 minut na server
 
@@ -48,21 +46,15 @@ BURST_WINDOW = 600  # …za 10 minut na server
 # ──────────────────────────────────────────────────────────────────────────────
 #  Text, obrázek, limit
 # ──────────────────────────────────────────────────────────────────────────────
-def default_welcome_text() -> str:
-    return str(GUILD_DEFAULTS["welcome.message"])
-
-
-def clean_welcome_text(raw: Optional[str]) -> Optional[str]:
-    """Text z modalu → co uložit. None = výchozí text (prázdné pole nebo beze změny)."""
-    text = (raw or "").strip()
-    if not text or text == default_welcome_text():
-        return None
-    return text[:WELCOME_MAX]
-
-
-def render_welcome_text(template: str, mention: str, guild_name: str) -> str:
-    """Dosadí {user} a {server}. Jen prosté nahrazení – žádné str.format (bezpečné pro cizí text)."""
-    return template.replace("{user}", mention).replace("{server}", discord.utils.escape_markdown(guild_name))
+def welcome_text(mention: str, *, has_rules: bool = False) -> str:
+    """Pozdrav pod nadpisem karty (vedle avataru). Pevný – na všech serverech stejný."""
+    lines = [
+        f"Ahoj {mention}, jsme moc rádi, že jsi dorazil(a)! 🙏",
+        "Udělej si tu pohodlí, rozhlédni se po kanálech a klidně se ostatním představ – nikdo tu nekouše.",
+    ]
+    if has_rules:
+        lines.append("📜 Než se rozjedeš, mrkni prosím na **pravidla** – jsou pod tlačítkem dole.")
+    return "\n".join(lines)
 
 
 def is_winter(day: dt.date) -> bool:
@@ -135,7 +127,6 @@ def welcome_view(
     guild_id: int,
     guild_name: str,
     newcomer: Newcomer,
-    template: str,
     rules_channel_id: Optional[int] = None,
     banner_name: Optional[str] = None,
     color: Optional[int] = None,
@@ -151,9 +142,8 @@ def welcome_view(
             discord.MediaGalleryItem(f"attachment://{banner_name}", description=f"Vítej na serveru {guild_name}"),
         ))
     name = discord.utils.escape_markdown(truncate(guild_name, 80))
-    body = truncate(render_welcome_text(template, newcomer.mention, guild_name), WELCOME_MAX + 200)
     card.add_item(discord.ui.Section(
-        f"## 👋 Vítej na serveru {name}!\n{body}",
+        f"## 👋 Vítej na serveru {name}!\n{welcome_text(newcomer.mention, has_rules=bool(rules_channel_id))}",
         accessory=discord.ui.Thumbnail(newcomer.avatar_url, description="Profilový obrázek nováčka"),
     ))
     card.add_item(discord.ui.Separator())
@@ -192,7 +182,6 @@ def build_welcome(
         guild_id=guild.id,
         guild_name=guild.name,
         newcomer=newcomer_of(member),
-        template=str(s.guild(guild.id, "welcome.message") or default_welcome_text()),
         rules_channel_id=rules if rules and guild.get_channel(rules) is not None else None,
         banner_name=banner.name if banner else None,
         before=before,

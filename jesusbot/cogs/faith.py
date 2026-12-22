@@ -1,6 +1,7 @@
-"""Víra: modlitby, ranní a večerní zprávy s veršem.
+"""Víra: ranní a večerní zprávy s veršem.
 
-/verse, /bless, /rollblessing a menu „Požehnat“ z v2 jsou od v3 pryč (rozhodnutí 21. 12. 2026).
+/verse, /bless, /rollblessing a menu „Požehnat“ z v2 jsou od v3 pryč (rozhodnutí 21. 12. 2026),
+/modlitba taky (22. 12. 2026).
 Požehnání ke hrám posílá presence.py.
 """
 
@@ -8,14 +9,13 @@ from __future__ import annotations
 
 import logging
 import random
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING
 
 import discord
-from discord import app_commands
 from discord.ext import commands, tasks
 
 from ..core import calendar
-from ..core.ui import Colors, embed, error_embed, respond, season_color, truncate
+from ..core.ui import Colors, embed, truncate
 
 if TYPE_CHECKING:
     from ..core.bot import JesusBot
@@ -36,34 +36,6 @@ class Faith(commands.Cog):
     async def cog_unload(self) -> None:
         self.morning.cancel()
         self.evening.cancel()
-
-    # ── /modlitba ──
-    async def _prayer_autocomplete(self, interaction: discord.Interaction, current: str) -> List[app_commands.Choice[str]]:
-        cats = self.bot.content.prayer_categories
-        return [
-            app_commands.Choice(name=truncate(f"{p.emoji} {p.title} · {cats.get(p.category, '')}", 100), value=p.id)
-            for p in self.bot.content.search_prayers(current)
-        ]
-
-    @app_commands.command(name="modlitba", description="Modlitba – tradiční (Otče náš…) nebo pro konkrétní situaci")
-    @app_commands.describe(nazev="Začni psát: otče, ráno, zkouška, nemocní, před hrou…", soukrome="Zobrazit jen mně")
-    @app_commands.autocomplete(nazev=_prayer_autocomplete)
-    async def modlitba(self, interaction: discord.Interaction, nazev: Optional[str] = None, soukrome: bool = False) -> None:
-        content = self.bot.content
-        prayer = content.prayer(nazev) if nazev else None
-        if prayer is None and nazev:
-            found = content.search_prayers(nazev, limit=1)
-            prayer = found[0] if found else None
-        if prayer is None:
-            if nazev:
-                await respond(interaction, embed=error_embed("Takovou modlitbu neznám – zkus našeptávač."), ephemeral=True)
-                return
-            season = calendar.season_for()
-            seasonal = {"advent": "advent", "christmas": "vanoce", "lent": "pust", "holyweek": "pust", "easter": "velikonoce"}
-            prayer = content.prayer(seasonal.get(season.key, "")) or random.choice(content.prayers)
-        e = embed(f"{prayer.emoji} {prayer.title}", prayer.text, season_color())
-        await respond(interaction, embed=e, ephemeral=soukrome)
-        await self.bot.award_xp(interaction.user.id, "prayer", guild=interaction.guild)
 
     # ── ranní / večerní zprávy ──
     async def _broadcast(self, key: str, build) -> None:
