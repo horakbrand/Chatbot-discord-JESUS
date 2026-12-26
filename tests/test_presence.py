@@ -2,18 +2,32 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from types import SimpleNamespace
 
 import discord
 import pytest
 
-from jesusbot.cogs.presence import clean_game_name, merge_medal_names, playing_activity, same_game
+from jesusbot.cogs.presence import (
+    clean_game_name,
+    merge_medal_names,
+    playing_activity,
+    playing_games,
+    same_game,
+    started_game,
+)
 
 from .test_bot import bot  # noqa: F401  (fixture s plně načteným botem)
 
 
 def _member(*names: str, kind=discord.ActivityType.playing) -> SimpleNamespace:
     return SimpleNamespace(activities=[SimpleNamespace(type=kind, name=n) for n in names])
+
+
+def _since(name: str, hour: int) -> SimpleNamespace:
+    """Aktivita „hraje“ spuštěná v danou hodinu."""
+    return SimpleNamespace(type=discord.ActivityType.playing, name=name,
+                           start=dt.datetime(2026, 12, 26, hour, tzinfo=dt.timezone.utc))
 
 
 @pytest.mark.parametrize("raw,expected", [
@@ -44,6 +58,61 @@ def test_medal_switch_is_not_a_new_game():
     assert same_game("ROBLOX", playing_activity(_member("Roblox with Medal")))
     assert not same_game("Left 4 Dead 2", "Warframe")
     assert not same_game(None, "Warframe")
+
+
+def test_new_game_is_not_hidden_behind_other_activity():
+    """VS Code (nebo Blender) běží a člen spustí hru → hra se pozná, i když je v seznamu až druhá."""
+    before = SimpleNamespace(activities=[_since("Visual Studio Code", 18)])
+    after = SimpleNamespace(activities=[_since("Visual Studio Code", 18), _since("Counter-Strike 2", 20)])
+    assert started_game(before, after) == "Counter-Strike 2"
+    assert playing_activity(after) == "Counter-Strike 2"  # hodiny jdou naposled spuštěné hře
+    assert playing_games(after) == ["Counter-Strike 2", "Visual Studio Code"]
+    # hra zůstala a jen se přeskládalo pořadí → nic nového
+    shuffled = SimpleNamespace(activities=list(reversed(after.activities)))
+    assert started_game(after, shuffled) is None
+
+
+def test_started_game_with_medal():
+    assert started_game(_member("Left 4 Dead 2"), _member("Left 4 Dead 2", "Left 4 Dead 2 with Medal")) is None
+    assert started_game(_member("Left 4 Dead 2"), _member("Left 4 Dead 2 with Medal")) is None
+    assert started_game(_member(), _member("ROBLOX", "Roblox with Medal")) == "ROBLOX"
+    assert playing_games(_member("Roblox with Medal", "ROBLOX")) == ["ROBLOX"]
+    assert started_game(_member("Warframe"), _member()) is None  # dohrál
+    assert started_game(_member("Warframe"), _member("Dead by Daylight")) == "Dead by Daylight"
+
+
+class _Channel:
+    def __init__(self, fail: bool) -> None:
+        self.fail = fail
+        self.sent = []
+
+    async def send(self, **kwargs) -> None:
+        if self.fail:
+            raise discord.HTTPException(SimpleNamespace(status=503, reason="Service Unavailable"), "výpadek")
+        self.sent.append(kwargs)
+
+
+async def test_failed_send_does_not_use_up_blessing(bot, monkeypatch):  # noqa: F811
+    gid = 4242
+    await bot.settings.set_guild(gid, "blessings.mode", "every")
+    await bot.settings.set_guild(gid, "blessings.quiet_hours", False)
+    channel = _Channel(fail=True)
+    monkeypatch.setattr(bot, "guild_channel", lambda guild, kind: channel)
+    monkeypatch.setattr(bot, "can_send", lambda ch: True)
+    member = SimpleNamespace(id=7, display_name="Hráč", guild=SimpleNamespace(id=gid, name="Test"))
+    presence = bot.get_cog("Presence")
+
+    await presence._on_game_start(member, "Warframe")
+    assert channel.sent == []
+    assert await bot.db.fetchval("SELECT COUNT(*) FROM cooldowns WHERE key LIKE 'gb:4242:%'") == 0
+
+    channel.fail = False  # Discord zase jede → požehnání přijde
+    await presence._on_game_start(member, "Warframe")
+    assert len(channel.sent) == 1
+    await presence._on_game_start(member, "Warframe")  # do hodiny podruhé ne
+    assert len(channel.sent) == 1
+    counters = await bot.db.fetchval("SELECT SUM(value) FROM counters WHERE scope = 'guild:4242'")
+    assert counters == 1
 
 
 def test_merge_medal_names(conn):

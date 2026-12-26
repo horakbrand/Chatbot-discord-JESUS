@@ -16,7 +16,7 @@ import random
 import re
 import sqlite3
 import time
-from typing import TYPE_CHECKING, Dict, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
 
 import discord
 from discord.ext import commands, tasks
@@ -57,25 +57,51 @@ def clean_game_name(name: str) -> Optional[str]:
     return base[:200]
 
 
-def playing_activity(member: discord.Member) -> Optional[str]:
-    """Hra, kterou člen hraje. Vlastní detekce Discordu má přednost před stavem z Medalu."""
-    fallback: Optional[str] = None
-    for a in member.activities:
+def playing_games(member: discord.Member) -> List[str]:
+    """Všechno, co člen právě hraje, každá hra jednou, naposled spuštěná první.
+
+    Aktivit „hraje“ může být víc naráz (hra + VS Code, Blender, druhá hra…), proto se nesmí
+    brát jen první z nich – nově spuštěná hra by se za ní schovala. U stejné hry má vlastní
+    detekce Discordu přednost před stavem z Medalu („ROBLOX“ × „Roblox with Medal“).
+    """
+    found: Dict[str, Tuple[float, bool, int, str]] = {}  # normalize(hra) → (start, z Medalu, pořadí, název)
+    for i, a in enumerate(member.activities):
         if a.type != discord.ActivityType.playing or not getattr(a, "name", None):
             continue
         raw = str(a.name)
         game = clean_game_name(raw)
         if game is None:
             continue
-        if not MEDAL_SUFFIX.search(raw):
-            return game
-        fallback = fallback or game
-    return fallback
+        start = getattr(a, "start", None)
+        entry = (start.timestamp() if isinstance(start, dt.datetime) else 0.0, bool(MEDAL_SUFFIX.search(raw)), i, game)
+        key = normalize(game)
+        old = found.get(key)
+        if old is None:
+            found[key] = entry
+        else:  # stejná hra dvakrát (Discord + Medal): název od Discordu, start ten pozdější
+            name_from = old if not old[1] or entry[1] else entry
+            found[key] = (max(old[0], entry[0]), name_from[1], min(old[2], entry[2]), name_from[3])
+    return [e[3] for e in sorted(found.values(), key=lambda e: (-e[0], e[2]))]
+
+
+def playing_activity(member: discord.Member) -> Optional[str]:
+    """Hra, které se počítají hodiny: naposled spuštěná (viz playing_games)."""
+    games = playing_games(member)
+    return games[0] if games else None
 
 
 def same_game(a: Optional[str], b: Optional[str]) -> bool:
     """„ROBLOX“ od Discordu a „Roblox“ od Medalu je stejná hra."""
     return bool(a) and bool(b) and normalize(a) == normalize(b)
+
+
+def started_game(before: discord.Member, after: discord.Member) -> Optional[str]:
+    """Hra, kterou člen právě spustil (v `after` je, v `before` nebyla), jinak None."""
+    was = playing_games(before)
+    for game in playing_games(after):
+        if not any(same_game(game, old) for old in was):
+            return game
+    return None
 
 
 def merge_medal_names(conn: sqlite3.Connection) -> int:
@@ -163,8 +189,8 @@ class Presence(commands.Cog):
     async def on_presence_update(self, before: discord.Member, after: discord.Member) -> None:
         if after.bot or after.guild is None:
             return
-        game = playing_activity(after)
-        if not game or same_game(game, playing_activity(before)):
+        game = started_game(before, after)
+        if not game:
             return
         try:
             await self._on_game_start(after, game)
@@ -206,8 +232,6 @@ class Presence(commands.Cog):
             cap_key = f"blessings:{today}"
             if cap and await self.bot.db.counter_get(f"guild:{guild.id}", cap_key) >= cap:
                 return
-            await self.bot.db.cooldown_set(key, until)
-            await self.bot.db.counter_add(f"guild:{guild.id}", cap_key, 1)
 
             line, match = self.bot.content.game_line(game, s.guild(guild.id, "tone"))
             name = discord.utils.escape_markdown(member.display_name)
@@ -217,6 +241,9 @@ class Presence(commands.Cog):
             else:
                 e.set_footer(text="✝️ Ježíš Bot")
             await channel.send(embed=e)
+            # „už požehnáno“ až po odeslání: když Discord zprávu nepřijme, příště se to zkusí znovu
+            await self.bot.db.cooldown_set(key, until)
+            await self.bot.db.counter_add(f"guild:{guild.id}", cap_key, 1)
         except discord.HTTPException as ex:
             log.warning("Požehnání ke hře na %s selhalo: %s", guild.name, ex)
         finally:

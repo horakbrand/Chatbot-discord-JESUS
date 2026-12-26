@@ -4,12 +4,12 @@ Tenhle dokument je **jediný zdroj pravdy** o přepracování z v2.8.3 na v3.0.0
 aby šlo navázat na jiném počítači (nebo v nové konverzaci s Claudem) bez jakéhokoli dalšího
 kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 
-**Stav k 22. 12. 2026 (noc): v3 je v `main` (PR #1, tag `v3.0.0`), na Pi běží 3.0.1 (`3d03ef2`). Rozdělané: verze `3.0.2` (oprava Medalu), necommitnutá.**
+**Stav k 26. 12. 2026: v3 je v `main` (PR #1, tag `v3.0.0`), na Pi běží 3.0.2 (`2c5e93a`). Rozdělané: jazyková revize a oprava detekce her u požehnání, necommitnuté.**
 
 - **Fáze 1 běží na Raspberry Pi** od 21. 12. a uživatel ji otestoval (sekce 8.5).
 - Commity uživatele: úklid příkazů `ca30d96`, uvítací karta `fdda26e`, statistiky a novinky `96e1f1e`.
 - **Od 22. 12. večer se pracuje v `main`** (uživatel: „už do main“), `v3-redesign` je hotová.
-- **3.0.2 (necommitnuté):** stav z Medalu („Left 4 Dead 2 with Medal“) je pořád stejná hra: žádné
+- **3.0.2 (`2c5e93a`, nasazené na Pi):** stav z Medalu („Left 4 Dead 2 with Medal“) je pořád stejná hra: žádné
   druhé požehnání, hodiny ke stejné hře, staré záznamy se při startu jednou sloučí (rozhodnutí 22. 12.).
 - **3.0.1 (`eaaf700`, `3d03ef2`, nasazené na Pi):** odehrané hodiny a požehnání ke hrám platí pro **všechny**, přepínače
   🎮 Sledování her a 🙏 Požehnání z `/soukromi` zmizely, zůstalo oznámení levelu
@@ -27,7 +27,7 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 - **Bot běží jen na Raspberry Pi**, na počítači se jen pouštějí testy (uživatel: „je to hlavně
   nutný, aby to bylo na raspberry pi, nejede to na kompu“).
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
-- **26. 12. (necommitnuté):** jazyková revize textů bota a dokumentace (deník v sekci 3), bez záznamu v novinkách.
+- **26. 12. (necommitnuté):** jazyková revize textů bota a dokumentace (deník v sekci 3), bez záznamu v novinkách. Oprava detekce her u požehnání (`presence.py`).
 - Testy: **250 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
@@ -64,7 +64,8 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 1. ~~Fáze 1 – commit, nasazení, ověření v Discordu~~ ✅ 21. 12.
 2. ~~Úklid příkazů~~ ✅ `ca30d96` · ~~uvítací karta~~ ✅ `fdda26e` · ~~statistiky a novinky~~ ✅ `96e1f1e`.
 3. ~~Zbytek fází 2–5~~ ✅ napsané 22. 12. večer (stav nahoře).
-4. **Teď:** uživatel commitne 3.0.2 (návrh zprávy v konverzaci) a nasadí `scripts/deploy.sh`.
+4. ~~Commit a nasazení 3.0.2~~ ✅ (`2c5e93a`, na Pi běží, záloha `pre-medal` z 22. 12.).
+   **Teď (26. 12.):** uživatel commitne jazykovou revizi a opravu požehnání (návrhy zpráv v konverzaci).
    - Po startu v logu: „Medal: sloučeno N záznamů“ (jen když v DB „… with Medal“ bylo), záloha
      `jesusbot-…-pre-medal.db`. V 📣 Novinky přijde záznam `2026-12-22-medal`.
    - ✅ **Node.js 22** na Pi je v `/opt/discordbot/nodejs` (bez sudo, `NODE_PREFIX`), bot ho bere
@@ -158,6 +159,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | `__version__ = "3.0.0"`, `RELEASE_DATE = "2026-12-22"` ještě před testem na Pi | uživatel: „dodělej vše“. Opravy po testu půjdou jako 3.0.1 |
 | 22. 12. | **Medal (3.0.2):** „X with Medal“ = hra X. Vlastní detekce Discordu má přednost, samotný „Medal“ není hra, „Medal of Honor“ zůstává. Staré „… with Medal“ v `game_hours` a `daily_games` se při startu jednou sloučí (záloha `pre-medal`), bez nové migrace, schéma v1 → jde vrátit 3.0.1 | Medal přepisuje stav hry, bot pak dával druhé požehnání a hodiny zvlášť |
 | 26. 12. | Jazyková revize textů (`JESUS-jazykova-revize.md`, 484 z 499 návrhů): příkazy, panely, hlášky, kvíz, dokumentace, instalátory. Bez nového záznamu v `NEWS` a bez přepisu starých novinek | uživatel: „do novinek dnes nic nepiš“, dnes jen opravy a malé změny; staré novinky už odešly |
+| 26. 12. | **Požehnání ke hrám:** bot bere všechny současné aktivity „hraje“ (`playing_games`), nově spuštěná hra se neschová za VS Code/Blender; hodiny jdou naposled spuštěné hře. Cooldown a denní počítadlo se zapíšou až po odeslání zprávy | data z Pi: všech 18 nepožehnaných her bylo v nočním klidu (uživatel ho na serveru vypnul); tyhle dvě chyby šly najít jen v kódu |
 
 ---
 
