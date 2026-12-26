@@ -140,7 +140,7 @@ class RoundMaker:
         q = rng.choice(self.content.quotes)
         options = [q.who, *q.wrong[:3]]
         rng.shuffle(options)
-        reveal = f"Řekl(a) to **{q.who}**" + (f" · {q.ref}" if q.ref else "")
+        reveal = f"Autor výroku: **{q.who}**" + (f" · {q.ref}" if q.ref else "")
         return Round("citat", f"*„{q.text}“*", options, options.index(q.who), reveal)
 
 
@@ -213,13 +213,13 @@ def hangman_embed(game: Hangman, *, host: str, group: bool, categories: Dict[str
     if game.solved:
         lines += ["", f"✅ **{game.word}**" + (f" – {game.hint}" if game.hint else "")]
     elif game.lost:
-        lines += ["", f"💀 Konec. Hledané slovo: **{game.word}**" + (f" – {game.hint}" if game.hint else "")]
+        lines += ["", f"💀 Došly pokusy. Hledané slovo: **{game.word}**" + (f" – {game.hint}" if game.hint else "")]
     if note:
         lines += ["", note]
     color = Colors.SUCCESS if game.solved else Colors.WARN if game.lost else Colors.GAME
     e = embed(KINDS["sibenice"], "\n".join(lines), color)
-    who = "👥 Tipuje kdokoli z kanálu" if group else f"👤 {host}"
-    e.set_footer(text=f"{who} · písmeno A odkryje i Á · ✝️ Ježíš Bot")
+    who = "👥 Hádat může kdokoli v kanálu" if group else f"👤 {host}"
+    e.set_footer(text=f"{who} · lze hádat bez diakritiky · ✝️ Ježíš Bot")
     return e
 
 
@@ -239,7 +239,7 @@ class Session:
 
 
 async def _not_yours(interaction: discord.Interaction) -> None:
-    await respond(interaction, embed=error_embed("Tohle je hra někoho jiného – spusť si vlastní přes `/minihra`."), ephemeral=True)
+    await respond(interaction, embed=error_embed("Tato hra patří jinému hráči. Vlastní spustíš příkazem `/minihra`."), ephemeral=True)
 
 
 class ChoiceView(discord.ui.View):
@@ -258,7 +258,7 @@ class ChoiceView(discord.ui.View):
 
     def question_embed(self) -> discord.Embed:
         e = embed(KINDS[self.round.kind], self.round.prompt, Colors.GAME)
-        who = "👥 Kdo dřív, ten víc" if self.session.group else f"👤 {self.session.host_name}"
+        who = "👥 Bod získá nejrychlejší správná odpověď" if self.session.group else f"👤 {self.session.host_name}"
         e.set_footer(text=f"{who} · ⏱️ {CHOICE_TIMEOUT} s · ✝️ Ježíš Bot")
         return e
 
@@ -272,11 +272,11 @@ class ChoiceView(discord.ui.View):
                 await interaction.response.defer()
                 return
             if user.id in self.locked:
-                await respond(interaction, embed=error_embed("Tuhle otázku už jsi tipoval(a)."), ephemeral=True)
+                await respond(interaction, embed=error_embed("Na tuhle otázku už jsi odpověděl(a)."), ephemeral=True)
                 return
             if self.session.group and index != self.round.correct:
                 self.locked.add(user.id)
-                await respond(interaction, "❌ Vedle! Tuhle otázku už netipuješ.", ephemeral=True)
+                await respond(interaction, "❌ To není správně. Další pokus máš až u nové otázky.", ephemeral=True)
                 return
             self.finished = True
             self.stop()
@@ -403,7 +403,7 @@ class HangmanView(discord.ui.View):
         if self.game.over or self.message is None:
             return
         self.game.misses = HANGMAN_LIVES  # vypršelo = prohra
-        e, view = await self.cog.hangman_result(self.session, self, None, note="⌛ Nikdo dlouho netipoval.")
+        e, view = await self.cog.hangman_result(self.session, self, None, note="⌛ Hra skončila kvůli neaktivitě.")
         try:
             await self.message.edit(embed=e, view=view)
             view.message = self.message
@@ -417,7 +417,7 @@ class GuessWordModal(discord.ui.Modal):
         self.view = view
         self.text: discord.ui.TextInput = discord.ui.TextInput(max_length=30, placeholder="Třeba MOJŽÍŠ")
         self.add_item(discord.ui.Label(
-            text="Jaké je to slovo?", description="Diakritika nevadí · špatný tip stojí jeden život", component=self.text,
+            text="Jaké je to slovo?", description="Diakritiku psát nemusíš · chybný tip stojí jeden život", component=self.text,
         ))
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
@@ -437,17 +437,17 @@ class Minigames(commands.Cog):
 
     # ── příkazy ──
     @minihra.command(name="vers", description="Doplň chybějící slovo ve verši")
-    @app_commands.describe(skupina="Hrát s ostatními v kanálu (kdo dřív odpoví správně)")
+    @app_commands.describe(skupina="Hrát s ostatními v kanálu (bod získá nejrychlejší správná odpověď)")
     async def vers(self, interaction: discord.Interaction, skupina: bool = False) -> None:
         await self.start(interaction, "vers", skupina)
 
-    @minihra.command(name="kniha", description="Ze které knihy Bible je tenhle verš?")
-    @app_commands.describe(skupina="Hrát s ostatními v kanálu (kdo dřív odpoví správně)")
+    @minihra.command(name="kniha", description="Ze které biblické knihy pochází tento verš?")
+    @app_commands.describe(skupina="Hrát s ostatními v kanálu (bod získá nejrychlejší správná odpověď)")
     async def kniha(self, interaction: discord.Interaction, skupina: bool = False) -> None:
         await self.start(interaction, "kniha", skupina)
 
-    @minihra.command(name="citat", description="Kdo z Bible to řekl?")
-    @app_commands.describe(skupina="Hrát s ostatními v kanálu (kdo dřív odpoví správně)")
+    @minihra.command(name="citat", description="Poznej biblickou postavu podle výroku")
+    @app_commands.describe(skupina="Hrát s ostatními v kanálu (bod získá nejrychlejší správná odpověď)")
     async def citat(self, interaction: discord.Interaction, skupina: bool = False) -> None:
         await self.start(interaction, "citat", skupina)
 
@@ -459,7 +459,7 @@ class Minigames(commands.Cog):
     # ── hra ──
     async def start(self, interaction: discord.Interaction, kind: str, group: bool) -> None:
         if kind == "sibenice" and not self.bot.content.words or kind == "citat" and not self.bot.content.quotes:
-            await respond(interaction, embed=error_embed("Na tuhle hru teď nemám obsah."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Tuhle minihru teď nemám z čeho sestavit. Zkus jinou."), ephemeral=True)
             return
         session = Session(kind, interaction.user.id, interaction.user.display_name, group, interaction.guild)
         e, view = self.new_round(session)
@@ -482,7 +482,7 @@ class Minigames(commands.Cog):
             name = discord.utils.escape_markdown(winner.display_name)
             verdict = f"✅ **{name}** to trefil(a)!" if session.group else "✅ Správně!"
         elif chosen is None:
-            verdict = "⌛ Čas vypršel." if not session.group else "⌛ Nikdo to netrefil."
+            verdict = "⌛ Čas vypršel." if not session.group else "⌛ Nikdo neodpověděl správně."
         else:
             verdict = "❌ Vedle."
         lines = [rnd.prompt if rnd.kind != "vers" else rnd.reveal, "", verdict, f"Správně: **{rnd.answer}**"]
@@ -492,7 +492,7 @@ class Minigames(commands.Cog):
         if gained:
             lines.append(f"-# +{gained} XP")
         e = embed(KINDS[rnd.kind], "\n".join(lines), Colors.SUCCESS if winner is not None else Colors.WARN)
-        e.set_footer(text="🔁 Další = nová otázka ve stejné zprávě · ✝️ Ježíš Bot")
+        e.set_footer(text="🔁 Tlačítkem Další spustíš novou otázku · ✝️ Ježíš Bot")
         await self.bot.bump(session.guild.id if session.guild else None, "minigames")
         return e, ResultView(self, session, rnd.options, rnd.correct, chosen)
 

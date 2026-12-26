@@ -49,11 +49,11 @@ BURST_WINDOW = 600  # …za 10 minut na server
 def welcome_text(mention: str, *, has_rules: bool = False) -> str:
     """Pozdrav pod nadpisem karty (vedle avataru). Pevný – na všech serverech stejný."""
     lines = [
-        f"Ahoj {mention}, jsme moc rádi, že jsi dorazil(a)! 🙏",
-        "Udělej si tu pohodlí, rozhlédni se po kanálech a klidně se ostatním představ – nikdo tu nekouše.",
+        f"Ahoj {mention}, rádi tě tu vidíme! 🙏",
+        "Rozhlédni se po serveru, projdi si kanály a klidně se zapoj do konverzace.",
     ]
     if has_rules:
-        lines.append("📜 Než se rozjedeš, mrkni prosím na **pravidla** – jsou pod tlačítkem dole.")
+        lines.append("📜 Nezapomeň si přečíst **pravidla**. Najdeš je pod tlačítkem níže.")
     return "\n".join(lines)
 
 
@@ -147,7 +147,7 @@ def welcome_view(
         accessory=discord.ui.Thumbnail(newcomer.avatar_url, description="Profilový obrázek nováčka"),
     ))
     card.add_item(discord.ui.Separator())
-    card.add_item(discord.ui.TextDisplay(f"-# {fmt_date(newcomer.joined)} · je nás už {newcomer.people}"))
+    card.add_item(discord.ui.TextDisplay(f"-# {fmt_date(newcomer.joined)} · členů na serveru: {newcomer.people}"))
     if rules_channel_id:
         card.add_item(discord.ui.ActionRow(discord.ui.Button(
             style=discord.ButtonStyle.link, url=channel_url(guild_id, rules_channel_id), label="Pravidla", emoji="📜",
@@ -164,7 +164,7 @@ def goodbye_view(*, display_name: str, username: str, joined: Optional[dt.date],
     view = discord.ui.LayoutView(timeout=None)
     card = discord.ui.Container(accent_colour=Colors.MUTED)
     card.add_item(discord.ui.TextDisplay(
-        f"🚶 **{name}** opustil(a) server. Ať tě Bůh provází na cestách! 🙏\n-# @{user}{since} · {fmt_date(left)}"
+        f"🚶 **{name}** už není na serveru. Ať se ti daří i jinde. 🙏\n-# @{user}{since} · {fmt_date(left)}"
     ))
     view.add_item(card)
     return view

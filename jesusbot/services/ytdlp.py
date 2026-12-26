@@ -88,20 +88,20 @@ def friendly_error(error: BaseException | str) -> str:
         if "private" in low:
             return "video je soukromé"
         if "age" in low or "inappropriate" in low:
-            return "video je omezené věkem"
+            return "video má věkové omezení"
         if "country" in low:
             return "video není dostupné v naší zemi"
         if "members" in low or "join this channel" in low:
-            return "video je jen pro členy kanálu"
+            return "video je dostupné pouze členům kanálu"
         if "no video results" in low:
-            return "nic jsem nenašel"
+            return "nenašel jsem žádné odpovídající video"
         if "unsupported url" in low or "not a valid url" in low:
-            return "tenhle odkaz neumím přehrát"
+            return "tento odkaz nelze přehrát"
         return "video není dostupné"
     if kind == ErrorKind.YOUTUBE:
         return "YouTube zrovna blokuje přehrávání (pomáhá aktualizace yt-dlp)"
     if kind == ErrorKind.NETWORK:
-        return "výpadek sítě, zkus to za chvíli"
+        return "problém s připojením, zkus to za chvíli"
     if kind == ErrorKind.SETUP:
         return "na serveru chybí FFmpeg nebo yt-dlp"
     return (text.splitlines()[0] if text else "neznámá chyba")[:120]

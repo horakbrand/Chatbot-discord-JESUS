@@ -48,7 +48,7 @@ class QuestionView(discord.ui.View):
         async def cb(interaction: discord.Interaction) -> None:
             user = interaction.user
             if not self.group and user.id != self.host_id:
-                await respond(interaction, embed=error_embed("Tohle je kvíz někoho jiného – spusť si vlastní přes `/biblicquiz`."), ephemeral=True)
+                await respond(interaction, embed=error_embed("Tento kvíz patří jinému hráči. Vlastní spustíš příkazem `/biblicquiz`."), ephemeral=True)
                 return
             if user.id in self.locked:
                 await respond(interaction, embed=error_embed("Na tuhle otázku už jsi odpověděl(a)."), ephemeral=True)
@@ -64,7 +64,7 @@ class QuestionView(discord.ui.View):
                 await interaction.response.defer()
                 self.stop()
             else:
-                await respond(interaction, "❌ Vedle! Na tuhle otázku už odpovídat nemůžeš.", ephemeral=True)
+                await respond(interaction, "❌ To není správně. Na další pokus počkej do nové otázky.", ephemeral=True)
         return cb
 
     def reveal(self) -> None:
@@ -83,10 +83,10 @@ class Games(commands.Cog):
         self._running: Set[int] = set()  # kanály, kde právě běží kvíz
 
     # ── kvíz ──
-    @app_commands.command(name="biblicquiz", description="Biblický kvíz – sám, nebo s ostatními (kdo dřív, ten víc)")
-    @app_commands.describe(obtiznost="Jak těžké otázky", pocet="Počet otázek", skupina="Hrát s ostatními v kanálu (kdo dřív odpoví správně)")
+    @app_commands.command(name="biblicquiz", description="Biblický kvíz – hraj samostatně nebo soutěž s ostatními")
+    @app_commands.describe(obtiznost="Obtížnost otázek", pocet="Počet otázek", skupina="Hrát s ostatními v kanálu (bod získá nejrychlejší správná odpověď)")
     @app_commands.choices(obtiznost=[
-        app_commands.Choice(name="🟢 Lehká", value=1),
+        app_commands.Choice(name="🟢 Snadná", value=1),
         app_commands.Choice(name="🟡 Střední", value=2),
         app_commands.Choice(name="🔴 Těžká", value=3),
         app_commands.Choice(name="🎲 Mix", value=0),
@@ -100,7 +100,7 @@ class Games(commands.Cog):
     ) -> None:
         channel_id = interaction.channel_id or 0
         if channel_id in self._running:
-            await respond(interaction, embed=error_embed("V tomhle kanálu už kvíz běží – počkej na konec."), ephemeral=True)
+            await respond(interaction, embed=error_embed("V tomto kanálu už kvíz běží. Počkej, až skončí."), ephemeral=True)
             return
         level = obtiznost.value if obtiznost and obtiznost.value else None
         questions = self.bot.content.quiz_round(pocet, level)
@@ -118,8 +118,8 @@ class Games(commands.Cog):
         xp_points = 0
         scores: Dict[int, int] = {}
         names: Dict[int, str] = {}
-        mode = "👥 Skupina – kdo dřív" if group else f"👤 {host.display_name}"
-        intro = embed("🧠 Biblický kvíz", f"{mode} · {plural(total, 'otázka', 'otázky', 'otázek')}\nPřipravit…", Colors.GAME)
+        mode = "👥 Skupina – rozhoduje rychlost" if group else f"👤 {host.display_name}"
+        intro = embed("🧠 Biblický kvíz", f"{mode} · {plural(total, 'otázka', 'otázky', 'otázek')}\nPřiprav se…", Colors.GAME)
         await interaction.response.send_message(embed=intro)
         await asyncio.sleep(2)
 
@@ -139,9 +139,9 @@ class Games(commands.Cog):
                     uid = view.winner.id
                     scores[uid] = scores.get(uid, 0) + XP_PER_LEVEL.get(q.level, 2)
                     names[uid] = view.winner.display_name
-                    verdict = f"✅ **{discord.utils.escape_markdown(view.winner.display_name)}** byl(a) nejrychlejší!"
+                    verdict = f"✅ Nejrychlejší správná odpověď: **{discord.utils.escape_markdown(view.winner.display_name)}**!"
                 else:
-                    verdict = "⌛ Nikdo to netrefil."
+                    verdict = "⌛ Nikdo neodpověděl správně."
             else:
                 ok = view.answer == correct
                 if ok:
@@ -159,17 +159,17 @@ class Games(commands.Cog):
         if group:
             ranking = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
             lines = [f"{medal(n)} **{discord.utils.escape_markdown(names[uid])}** – {pts} b." for n, (uid, pts) in enumerate(ranking, 1)]
-            res = embed("🏁 Konec kvízu", "\n".join(lines) or "Tentokrát nikdo nebodoval. Příště to vyjde! 🙏", season_color())
+            res = embed("🏁 Konec kvízu", "\n".join(lines) or "Tentokrát bez bodu. Zkusíte to příště? 🙏", season_color())
             for uid, pts in ranking:
                 await self._quiz_xp(uid, pts, interaction.guild)
             if ranking:
-                res.set_footer(text="Body = XP (první 3 kvízy denně) · ✝️ Ježíš Bot")
+                res.set_footer(text="XP se udělují za první 3 kvízy denně · ✝️ Ježíš Bot")
         else:
             ratio = score / total if total else 0
-            comment = "🏆 Výborně, znáš Písmo!" if ratio >= 0.9 else "👏 Pěkný výsledek!" if ratio >= 0.6 else "📖 Příště to bude lepší!"
+            comment = "🏆 Výborně! V Bibli se opravdu vyznáš." if ratio >= 0.9 else "👏 Pěkný výsledek!" if ratio >= 0.6 else "📖 Ještě je co dohánět. Příště to zkus znovu!"
             gained = await self._quiz_xp(host.id, xp_points, interaction.guild)
             res = embed("🏁 Konec kvízu", f"**{score}/{total}** správně\n{comment}", Colors.SUCCESS if ratio >= 0.6 else Colors.WARN)
-            res.add_field(name="XP", value=f"+{gained}" if gained else "0 (denní limit kvízů s XP vyčerpán)" if xp_points else "0")
+            res.add_field(name="XP", value=f"+{gained}" if gained else "0 (denní limit XP za kvízy už je vyčerpaný)" if xp_points else "0")
         await interaction.edit_original_response(embed=res, view=None)
         await self.bot.bump(interaction.guild_id, "quizzes")
 

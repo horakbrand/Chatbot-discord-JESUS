@@ -30,9 +30,9 @@ SQUAD_HOURS = 2
 KEEP_CLOSED = 24 * 3600  # uzavřené party se z DB smažou po dni
 NO_MENTIONS = discord.AllowedMentions.none()
 CLOSE_REASONS = {
-    "full": "✅ Parta je kompletní – hurá do hry!",
+    "full": "✅ Parta je kompletní. Můžete vyrazit do hry!",
     "expired": "⌛ Uzavřeno – uplynuly 2 hodiny.",
-    "closed": "🔒 Svolavatel partu uzavřel.",
+    "closed": "🔒 Nábor spoluhráčů byl uzavřen.",
 }
 ACTIONS = {
     "join": ("Jdu", "✋", discord.ButtonStyle.success),
@@ -59,21 +59,21 @@ def squad_action(state: Dict[str, Any], action: str, user_id: int, *, is_admin: 
     going: List[int] = state["going"]
     if action == "join":
         if user_id in going:
-            return "Už jdeš 👍"
+            return "Už jsi na seznamu. 👍"
         going.append(user_id)
         if state.get("slots") and len(going) >= state["slots"]:
             state["closed"], state["closed_at"] = "full", now
         return None
     if action == "leave":
         if user_id == state["host"]:
-            return "Partu svoláváš ty – když se nehraje, uzavři ji tlačítkem 🔒."
+            return "Tahle parta je tvoje. Pokud se hrát nebude, uzavři ji tlačítkem 🔒."
         if user_id not in going:
-            return "V partě nejsi."
+            return "Nejsi na seznamu hráčů."
         going.remove(user_id)
         return None
     if action == "close":
         if user_id != state["host"] and not is_admin:
-            return "Partu může uzavřít jen ten, kdo ji svolal."
+            return "Partu může uzavřít její zakladatel nebo člen s oprávněním spravovat zprávy."
         state["closed"], state["closed_at"] = "closed", now
         return None
     return "Neznámá akce."
@@ -100,7 +100,7 @@ class SquadButton(discord.ui.DynamicItem[discord.ui.Button], template=r"jesus:sq
     async def callback(self, interaction: discord.Interaction) -> None:
         cog = interaction.client.get_cog("Squad")  # type: ignore[union-attr]
         if cog is None:
-            await respond(interaction, embed=error_embed("Party jsou teď vypnuté."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Hledání spoluhráčů momentálně není dostupné."), ephemeral=True)
             return
         await cog.handle(interaction, self.action)
 
@@ -124,7 +124,7 @@ def squad_view(state: Dict[str, Any]) -> discord.ui.LayoutView:
         card.add_item(discord.ui.TextDisplay(f"-# {CLOSE_REASONS.get(closed, '🔒 Uzavřeno.')}"))
     else:
         card.add_item(discord.ui.TextDisplay(
-            f"-# Svolal(a) <@{state['host']}> · zavře se <t:{int(state['until'])}:R> · nikoho neoznačuju"
+            f"-# Zakladatel: <@{state['host']}> · automatické uzavření <t:{int(state['until'])}:R> · bez upozornění"
         ))
         card.add_item(discord.ui.ActionRow(SquadButton("join"), SquadButton("leave"), SquadButton("close")))
     view.add_item(card)
@@ -179,8 +179,8 @@ class Squad(commands.Cog):
                 break
         return [app_commands.Choice(name=truncate(n, 100), value=n[:100]) for n in names]
 
-    @app_commands.command(name="squadup", description="Sežeň partu na hru – karta s tlačítky Jdu / Nejdu, nikoho neoznačí")
-    @app_commands.describe(hra="Na co jdete", pocet="Kolik vás má být včetně tebe (prázdné = bez limitu)",
+    @app_commands.command(name="squadup", description="Svolej spoluhráče pomocí karty s tlačítky Jdu a Nejdu")
+    @app_commands.describe(hra="Jakou hru chcete hrát", pocet="Počet hráčů včetně tebe (bez výběru není počet omezený)",
                            kdy="Kdy – třeba „ve 20:00“ nebo „hned“")
     @app_commands.autocomplete(hra=_game_autocomplete)
     @app_commands.guild_only()
@@ -197,7 +197,7 @@ class Squad(commands.Cog):
             if state.get("guild") == guild.id and state.get("host") == interaction.user.id and not state.get("closed"):
                 await respond(interaction, embed=error_embed(
                     f"Už svoláváš partu na **{discord.utils.escape_markdown(truncate(state['game'], 60))}**. "
-                    "Uzavři ji tlačítkem 🔒, nebo počkej, až se zavře sama."
+                    "Nejdřív ji uzavři tlačítkem 🔒 nebo počkej na automatické uzavření."
                 ), ephemeral=True)
                 return
         state = new_squad(guild_id=guild.id, channel_id=interaction.channel_id or 0, host_id=interaction.user.id,

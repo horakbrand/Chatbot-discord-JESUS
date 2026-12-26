@@ -138,17 +138,17 @@ class JesusBot(commands.Bot):
             await respond_error(interaction, f"Zpomal trochu – zkus to znovu za {error.retry_after:.0f} s.")
             return
         if isinstance(error, app_commands.NoPrivateMessage):
-            await respond_error(interaction, "Tenhle příkaz funguje jen na serveru.")
+            await respond_error(interaction, "Tento příkaz funguje pouze na serveru.")
             return
         if isinstance(error, app_commands.MissingPermissions):
-            await respond_error(interaction, "Na tohle nemáš oprávnění.")
+            await respond_error(interaction, "K této akci nemáš potřebné oprávnění.")
             return
         if isinstance(error, app_commands.CheckFailure):
-            await respond_error(interaction, str(error) or "Tohle teď nejde.")
+            await respond_error(interaction, str(error) or "Tato akce momentálně není dostupná.")
             return
         cmd = interaction.command.qualified_name if interaction.command else "?"
         log.error("Chyba v příkazu /%s", cmd, exc_info=original)
-        await respond_error(interaction, "Něco se pokazilo. Zkus to prosím znovu – chyba je zapsaná v logu.")
+        await respond_error(interaction, "Něco se pokazilo. Zkus to prosím znovu. Podrobnosti o chybě jsem uložil do logu.")
 
     # ── pomocníci pro cogy ───────────────────────────────────────────────────
     async def is_owner(self, user: discord.abc.User) -> bool:  # type: ignore[override]

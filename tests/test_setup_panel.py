@@ -60,7 +60,7 @@ def test_safe_role_passes():
 def test_dangerous_role_is_never_given(perms):
     role = FakeRole(perms=perms)
     assert dangerous_permissions(role)
-    assert "nedám" in unsafe_join_role(fake_guild(), role)
+    assert "nelze ji tedy automaticky přidělovat" in unsafe_join_role(fake_guild(), role)
 
 
 def test_everyone_and_managed_roles_rejected():

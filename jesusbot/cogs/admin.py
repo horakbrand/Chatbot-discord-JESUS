@@ -28,7 +28,7 @@ TERMS_URL = f"{REPO_URL}/blob/main/terms-of-service.md"
 
 HELP_SECTIONS = [
     ("🎵 Hudba", [
-        ("/play <odkaz nebo název>", "YouTube video, playlist i vyhledávání (také /yt)"),
+        ("/play <odkaz nebo název>", "skladba či playlist z YouTube podle odkazu nebo názvu (také /yt)"),
         ("/skip · /pause · /resume · /stop", "ovládání (nebo tlačítka pod přehrávačem)"),
         ("/queue · /np · /shuffle · /remove · /loop", "fronta a opakování"),
         ("/leave · /voicetest", "odpojení a test zvuku"),
@@ -38,15 +38,15 @@ HELP_SECTIONS = [
         ("/minihra vers · kniha · citat · sibenice", "krátké biblické minihry"),
     ]),
     ("🎮 Hraní a statistiky", [
-        ("/squadup <hra>", "sežeň partu na hraní – nikoho neoznačí"),
-        ("/profile · /leaderboard", "tvůj level, XP, hry a žebříček serveru"),
+        ("/squadup <hra>", "svolej spoluhráče bez upozornění"),
+        ("/profile · /leaderboard", "profily hráčů, XP, levely a žebříčky"),
         ("/serverstats · /weeklysummary", "statistiky serveru a týdne"),
         ("/freegames", "hry zdarma (Epic, Steam, GOG, itch.io, PS Plus)"),
     ]),
     ("⚙️ Nastavení", [
         ("/soukromi", "tvoje nastavení: oznámení nového levelu"),
-        ("/nastaveni", "pro adminy: kanály, zprávy, požehnání ke hrám, hry zdarma, nováčci"),
-        ("/diag", "pro adminy: kontrola, jestli vše funguje"),
+        ("/nastaveni", "pro správce: kanály, zprávy, požehnání ke hrám, hry zdarma a uvítání"),
+        ("/diag", "pro správce: kontrola funkčnosti bota"),
     ]),
 ]
 
@@ -67,7 +67,7 @@ class Admin(commands.Cog):
         e = embed("✝️ Ježíš Bot – co umím", "Všechny příkazy začínají lomítkem `/`. Odpovědi s chybami vidíš jen ty.", season_color())
         for title, items in HELP_SECTIONS:
             e.add_field(name=title, value="\n".join(f"`{c}` – {d}" for c, d in items), inline=False)
-        e.add_field(name="🖱️ Tip", value="Pravým klikem na uživatele → **Aplikace** → 👤 Profil.", inline=False)
+        e.add_field(name="🖱️ Tip", value="Klikni pravým tlačítkem na uživatele → **Aplikace** → 👤 Profil.", inline=False)
         e.add_field(
             name="🔒 Soukromí",
             value=f"[Zásady ochrany soukromí]({PRIVACY_URL}) · [Podmínky]({TERMS_URL})",
@@ -100,8 +100,8 @@ class Admin(commands.Cog):
         await respond(interaction, embed=e)
 
     # ── /diag ──
-    @app_commands.command(name="diag", description="Diagnostika bota (pro adminy)")
-    @app_commands.describe(test_youtube="Zkusit naostro načíst video z YouTube (trvá pár sekund)")
+    @app_commands.command(name="diag", description="Diagnostika bota (pro správce)")
+    @app_commands.describe(test_youtube="Otestovat načtení videa z YouTube (trvá pár sekund)")
     @app_commands.default_permissions(manage_guild=True)
     async def diag(self, interaction: discord.Interaction, test_youtube: bool = True) -> None:
         await interaction.response.defer(ephemeral=True, thinking=True)
@@ -112,7 +112,7 @@ class Admin(commands.Cog):
             value=f"{platform.system()} {platform.machine()}\nPython {platform.python_version()}"
                   + ("\n⚠️ yt-dlp chce Python ≥ 3.11" if sys.version_info < (3, 11) else ""),
         )
-        e.add_field(name="🌐 Discord", value=f"odezva {bot.latency * 1000:.0f} ms\n{len(bot.guilds)} serverů · {len(bot.voice_clients)} ve voice")
+        e.add_field(name="🌐 Discord", value=f"odezva {bot.latency * 1000:.0f} ms\n{len(bot.guilds)} serverů · {len(bot.voice_clients)} v hlasových kanálech")
         db_size = bot.config.db_path.stat().st_size / 1024 if bot.config.db_path.exists() else 0
         users = await bot.db.fetchval("SELECT COUNT(*) FROM users", default=0)
         e.add_field(name="💾 Data", value=f"SQLite {db_size:.0f} kB\n{users} uživatelů")

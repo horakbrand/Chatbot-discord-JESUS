@@ -54,12 +54,12 @@ CHANNEL_FIELDS = [
         "ranní, večerní a nedělní zprávy ani požehnání ke hrám se neposílají",
     ),
     ChannelField(
-        "news", "📣 Novinky", "nepovinné · co je v botovi nového, po každé aktualizaci · nikoho neoznačí",
+        "news", "📣 Novinky", "volitelné · přehled změn po aktualizaci bota · bez označování",
         "novinky o botovi se neposílají", optional=True,
     ),
     ChannelField(
-        "log", "🛠️ Log pro správce", "nepovinné · hlášení o problémech a aktualizacích",
-        "hlášení chodí vlastníkovi bota do soukromé zprávy", optional=True,
+        "log", "🛠️ Log pro správce", "volitelné · hlášení o problémech a aktualizacích",
+        "hlášení dostává vlastník bota soukromou zprávou", optional=True,
     ),
 ]
 
@@ -75,11 +75,11 @@ FREEGAMES_FIELDS = [
 # kanály na stránce Nováčci
 NEWCOMER_FIELDS = [
     ChannelField(
-        "welcome", "🚪 Uvítání", "sem přijde uvítací karta a rozloučení",
+        "welcome", "🚪 Uvítání", "kanál pro uvítání nových členů a rozloučení",
         "uvítání ani rozloučení se neposílají",
     ),
     ChannelField(
-        "rules", "📜 Pravidla", "nepovinné · kam vede tlačítko Pravidla na uvítací kartě",
+        "rules", "📜 Pravidla", "volitelné · kanál, na který odkazuje tlačítko Pravidla",
         "karta bude bez tlačítka Pravidla", optional=True, needs_send=False,
     ),
 ]
@@ -94,30 +94,30 @@ class Toggle:
 
 
 MESSAGE_TOGGLES = [
-    Toggle("morning.enabled", "🌅", "Ranní zpráva", "9:00 · pozdrav a verš dne, o svátcích sváteční přání"),
+    Toggle("morning.enabled", "🌅", "Ranní zpráva", "9:00 · ranní pozdrav a verš dne, o svátcích tematické přání"),
     Toggle("evening.enabled", "🌙", "Večerní zpráva", "22:00 · verš na dobrou noc"),
-    Toggle("weekly.enabled", "📊", "Nedělní souhrn", "19:00 · kdo nejvíc hrál a kolik XP padlo"),
+    Toggle("weekly.enabled", "📊", "Nedělní souhrn", "19:00 · nejaktivnější hráči a počet získaných XP"),
     Toggle("seasonal.enabled", "🎄", "Svátky", "Vánoce, Velikonoce, Letnice… místo běžného ranního pozdravu"),
 ]
 
 FREEGAMES_TOGGLE = Toggle("freegames.enabled", "🎁", "Denní přehled", "20:10 · jen nové hry, žádné opakování")
-QUIET_TOGGLE = Toggle("blessings.quiet_hours", "🌙", "Noční klid", "22:00–8:00 žádná požehnání ke hrám")
-WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivítá každého nováčka kartou s jeho avatarem · označí jen jeho")
+QUIET_TOGGLE = Toggle("blessings.quiet_hours", "🌙", "Noční klid", "22:00–8:00 · bez požehnání ke hrám")
+WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivítá každého nováčka kartou s jeho avatarem · označí pouze nového člena")
 GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpráva bez označení, když někdo odejde")
 
 USER_TOGGLES = [
-    Toggle("levelup", "🎉", "Oznámení levelu", "oznámí v kanálu, když dosáhneš nového levelu"),
+    Toggle("levelup", "🎉", "Oznámení levelu", "pošle oznámení do kanálu při dosažení nového levelu"),
 ]
 
 BLESSING_MODES = {
-    "daily": ("1× denně na hráče", "doporučeno · nikoho nezahltí"),
+    "daily": ("1× denně na hráče", "doporučeno · méně zpráv v kanálu"),
     "every": ("Při každé hře", "nejvýš 1× za hodinu na stejnou hru"),
     "digest": ("Jen večerní souhrn", "ve 22:00 jedna zpráva, kdo co hrál"),
     "off": ("Vypnuto", "žádná požehnání ke hrám"),
 }
 TONES = {
     "cisty": ("Čistý", "bez sprostých slov"),
-    "drsny": ("Drsný", "jako ve v2 · občas od plic"),
+    "drsny": ("Drsný", "sarkasmus a občas i sprosté slovo"),
 }
 DAILY_CAPS = [5, 10, 15, 25, 50, 0]  # 0 = bez limitu
 
@@ -158,10 +158,10 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
         if cid is None:
             fallback = bot.guild_channel(guild, f.kind)  # kanál podle jména z v2
             if fallback is not None:
-                issues.append(f"-# {f.label}: používám {fallback.mention} podle názvu z v2. Vyber ho tady, ať to vydrží i přejmenování.")
+                issues.append(f"-# {f.label}: používám {fallback.mention} podle názvu z verze 2. Vyber ho zde, aby nastavení fungovalo i po přejmenování.")
                 missing = missing_channel_permissions(fallback)
                 if missing:
-                    issues.append(f"⚠️ {f.label}: v {fallback.mention} bot potřebuje {', '.join(missing)}.")
+                    issues.append(f"⚠️ {f.label}: v {fallback.mention} bot potřebuje tato oprávnění: {', '.join(missing)}.")
             elif used:
                 issues.append(f"-# {f.label}: není vybraný – {f.missing}." if f.optional else f"⚠️ {f.label}: kanál není vybraný – {f.missing}.")
             continue
@@ -172,7 +172,7 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
             continue
         missing = missing_channel_permissions(channel) if f.needs_send else []
         if missing and used:
-            issues.append(f"⚠️ {f.label}: v {channel.mention} bot potřebuje {', '.join(missing)}.")
+            issues.append(f"⚠️ {f.label}: v {channel.mention} bot potřebuje tato oprávnění: {', '.join(missing)}.")
         elif f.kind == "welcome" and used and find_banner(calendar.today()) is not None and guild.me is not None \
                 and not channel.permissions_for(guild.me).attach_files:
             issues.append(f"-# {f.label}: bot v {channel.mention} nesmí přikládat soubory – karta bude bez obrázku.")
@@ -237,7 +237,7 @@ class SettingsPanel(discord.ui.LayoutView):
         container = discord.ui.Container(accent_colour=Colors.GOLD)
         container.add_item(_header(
             f"⚙️ Nastavení Ježíš Bota · {label.lower()}",
-            "Změny se ukládají hned po výběru. Tuto zprávu vidíš jen ty.",
+            "Změny se ukládají automaticky. Tento panel vidíš jen ty.",
             notice,
         ))
         container.add_item(discord.ui.Separator())
@@ -265,7 +265,7 @@ class SettingsPanel(discord.ui.LayoutView):
     def _page_kanaly(self) -> Iterator[discord.ui.Item]:
         for f in CHANNEL_FIELDS:
             yield from self._channel_picker(f)
-        send = discord.ui.Button(label="Poslat nejnovější novinky", emoji="📣", style=discord.ButtonStyle.secondary)
+        send = discord.ui.Button(label="Poslat poslední novinky", emoji="📣", style=discord.ButtonStyle.secondary)
         send.callback = self._on_send_news
         yield discord.ui.ActionRow(send)
         yield discord.ui.TextDisplay("-# Kanál pro hry zdarma je na stránce 🎁 Hry zdarma, pro uvítání a pravidla na 👋 Nováčci.")
@@ -281,14 +281,14 @@ class SettingsPanel(discord.ui.LayoutView):
         s = self.bot.settings
         gid = self.guild.id
         mode = s.guild(gid, "blessings.mode")
-        yield discord.ui.TextDisplay("**🎮 Kdy požehnat, když někdo začne hrát**")
+        yield discord.ui.TextDisplay("**🎮 Četnost požehnání ke hrám**")
         yield _select(
             [discord.SelectOption(label=lbl, value=k, description=desc, default=k == mode) for k, (lbl, desc) in BLESSING_MODES.items()],
             self._on_choice("blessings.mode", lambda v: v, lambda v: BLESSING_MODES[v][0]),
             "Vyber režim…",
         )
         tone = s.guild(gid, "tone")
-        yield discord.ui.TextDisplay("**🗣️ Tón hlášek**\n-# Čistý tón používá jen slušné hlášky, drsný přidá i ty od plic.")
+        yield discord.ui.TextDisplay("**🗣️ Tón hlášek**\n-# Čistý režim je bez vulgarit. Drsný přidává ostřejší humor a sprostá slova.")
         yield _select(
             [discord.SelectOption(label=lbl, value=k, description=desc, default=k == tone) for k, (lbl, desc) in TONES.items()],
             self._on_choice("tone", lambda v: v, lambda v: TONES[v][0]),
@@ -296,7 +296,7 @@ class SettingsPanel(discord.ui.LayoutView):
         )
         cap = int(s.guild(gid, "blessings.daily_cap") or 0)
         caps = DAILY_CAPS if cap in DAILY_CAPS else sorted([c for c in DAILY_CAPS if c] + [cap]) + [0]
-        yield discord.ui.TextDisplay("**🔢 Denní limit na server**\n-# Kolik požehnání ke hrám bot za den nejvýš pošle.")
+        yield discord.ui.TextDisplay("**🔢 Denní limit na server**\n-# Maximální počet požehnání ke hrám za den.")
         yield _select(
             [discord.SelectOption(label=self._cap_label(c), value=str(c), default=c == cap) for c in caps],
             self._on_choice("blessings.daily_cap", int, lambda v: self._cap_label(int(v))),
@@ -311,7 +311,7 @@ class SettingsPanel(discord.ui.LayoutView):
         for f in FREEGAMES_FIELDS:
             yield from self._channel_picker(f)
         chosen = server_platforms(s.guild(gid, "freegames.platforms"))
-        yield discord.ui.TextDisplay("**🛒 Obchody** · ze kterých posílat hry (platí i pro /freegames na tomhle serveru)")
+        yield discord.ui.TextDisplay("**🛒 Obchody** · z nichž bot posílá nabídky (platí i pro /freegames na tomto serveru)")
         sel: discord.ui.Select = discord.ui.Select(
             options=[discord.SelectOption(label=platform_label(p), value=p, default=p in chosen) for p in PLATFORMS],
             placeholder="Vyber obchody…", min_values=1, max_values=len(PLATFORMS),
@@ -322,8 +322,8 @@ class SettingsPanel(discord.ui.LayoutView):
         rid = s.role_id(gid, "freegames.role")
         current = self.guild.get_role(rid) if rid else None
         yield discord.ui.TextDisplay(
-            "**🔔 Role k označení** · nepovinné · bot ji označí jen u nových her\n"
-            "-# Bez výběru nikoho neoznačí. Roli bot nikomu nedává – lidi si ji berou sami (třeba přes Kanály a role)."
+            "**🔔 Role k označení** · volitelné · bot ji označí jen u nových her\n"
+            "-# Bez výběru nikoho neoznačí. Bot tuto roli nepřiděluje. Členové si ji mohou vybrat sami, například přes Kanály a role."
         )
         role_sel = discord.ui.RoleSelect(
             placeholder="Nikoho neoznačovat", min_values=0, max_values=1,
@@ -331,19 +331,19 @@ class SettingsPanel(discord.ui.LayoutView):
         )
         role_sel.callback = self._on_ping_role(role_sel)
         yield discord.ui.ActionRow(role_sel)
-        yield discord.ui.TextDisplay("-# 🔜 Hry, které budou zdarma brzy (Epic), jsou jen řádek v přehledu – samostatně nechodí.")
+        yield discord.ui.TextDisplay("-# 🔜 Hry, které budou zdarma brzy (Epic), se zobrazí pouze v přehledu, nikoli v samostatné zprávě.")
 
     def _page_novacci(self) -> Iterator[discord.ui.Item]:
         rid = self.bot.settings.role_id(self.guild.id, "roles.join")
         current = self.guild.get_role(rid) if rid else None
         yield discord.ui.TextDisplay(
-            "**👋 Role pro nováčky** · nepovinné · bot ji dá každému, kdo se nově připojí\n"
-            "-# Jinou roli bot nedává ani nevytváří. Role nesmí mít správcovská oprávnění a musí být "
-            "v seznamu rolí níž než role bota. Když má server zapnuté ověření pravidel, dostane ji nováček "
+            "**👋 Role pro nováčky** · volitelné · bot ji přidělí novým členům\n"
+            "-# Bot jiné role nepřiděluje ani nevytváří. Role nesmí mít správcovská oprávnění a musí být "
+            "v seznamu rolí níže než role bota. Když má server zapnuté ověření pravidel, dostane ji nováček "
             "až po jejich odsouhlasení."
         )
         sel = discord.ui.RoleSelect(
-            placeholder="Žádná role – nováčci nic nedostanou", min_values=0, max_values=1,
+            placeholder="Bez role pro nové členy", min_values=0, max_values=1,
             default_values=[discord.Object(current.id, type=discord.Role)] if current is not None else [],
         )
         sel.callback = self._on_join_role(sel)
@@ -357,7 +357,7 @@ class SettingsPanel(discord.ui.LayoutView):
             yield from self._channel_picker(f)
         yield _toggle_section(GOODBYE_TOGGLE, bool(s.guild(gid, GOODBYE_TOGGLE.key)), self._on_toggle(GOODBYE_TOGGLE))
 
-        yield discord.ui.TextDisplay("-# Text uvítání je pevný a stejný na všech serverech. Jak vypadá, ukáže náhled.")
+        yield discord.ui.TextDisplay("-# Uvítací text je stejný na všech serverech. Jeho podobu si můžeš prohlédnout v náhledu.")
         preview = discord.ui.Button(label="Náhled uvítání", emoji="👀", style=discord.ButtonStyle.secondary)
         preview.callback = self._on_preview
         yield discord.ui.ActionRow(preview)
@@ -446,7 +446,7 @@ class SettingsPanel(discord.ui.LayoutView):
         async def callback(interaction: discord.Interaction) -> None:
             role = sel.values[0] if sel.values else None
             if role is not None and (role.is_default() or role.managed):
-                await self._rerender(interaction, notice="❌ Tuhle roli bot označovat nebude – vyber roli, kterou si lidi berou sami.")
+                await self._rerender(interaction, notice="❌ Tuto roli nelze použít k označování. Vyber roli, kterou si členové mohou zvolit sami.")
                 return
             await self.bot.settings.set_guild(self.guild.id, "freegames.role", role.id if role else None)
             log.info("Nastavení %s: freegames.role = %s (%s)", self.guild.id, role.id if role else None, interaction.user.id)
@@ -465,17 +465,17 @@ class SettingsPanel(discord.ui.LayoutView):
             log.warning("Ruční odeslání novinek na %s selhalo: %s", self.guild.id, e)
             channel = None
         notice = (
-            f"-# ✅ 📣 Nejnovější novinky poslány do {channel.mention}." if channel is not None
-            else "❌ Novinky nejde poslat – vyber kanál 📣 Novinky a zkontroluj, že do něj bot smí psát."
+            f"-# ✅ 📣 Poslední novinky byly odeslány do {channel.mention}." if channel is not None
+            else "❌ Novinky se nepodařilo odeslat. Vyber kanál 📣 Novinky a zkontroluj oprávnění bota."
         )
         await self._rerender(interaction, notice=notice)
 
     async def _on_preview(self, interaction: discord.Interaction) -> None:
         member = interaction.user
         if not isinstance(member, discord.Member):
-            await respond_error(interaction, "Náhled jde jen na serveru.")
+            await respond_error(interaction, "Náhled je dostupný pouze na serveru.")
             return
-        notice = discord.ui.TextDisplay("-# 👀 Náhled – takhle uvidí uvítání nováček (tady bez označení):")
+        notice = discord.ui.TextDisplay("-# 👀 Náhled uvítací karty (bez označení):")
         view, files = build_welcome(self.bot, member, before=[notice])
         await interaction.response.send_message(view=view, files=files, ephemeral=True)
 
@@ -491,7 +491,7 @@ class SettingsPanel(discord.ui.LayoutView):
             log.info("Nastavení %s: roles.join = %s (%s)", self.guild.id, role.id if role else None, interaction.user.id)
             notice = (
                 f"-# ✅ Nováčci dostanou roli {role.mention}." if role
-                else "-# ✅ Role pro nováčky zrušena – bot nebude dávat žádnou roli."
+                else "-# ✅ Role pro nováčky byla odebrána z nastavení. Bot už ji nebude přidělovat."
             )
             await self._rerender(interaction, notice=notice)
 
@@ -509,7 +509,7 @@ class PrivacyPanel(discord.ui.LayoutView):
         container = discord.ui.Container(accent_colour=Colors.INFO)
         container.add_item(_header(
             "🔒 Tvoje soukromí",
-            "Platí na všech serverech s Ježíš Botem. Tuto zprávu vidíš jen ty.",
+            "Nastavení platí na všech serverech, kde Ježíš Bot působí. Tento panel vidíš jen ty.",
             notice,
         ))
         container.add_item(discord.ui.Separator())
@@ -542,7 +542,7 @@ class SetupPanel(commands.Cog):
     def __init__(self, bot: JesusBot) -> None:
         self.bot = bot
 
-    @app_commands.command(name="nastaveni", description="Nastavení bota na serveru – kanály, zprávy, požehnání, nováčci (pro adminy)")
+    @app_commands.command(name="nastaveni", description="Nastavení bota na serveru – kanály, zprávy, požehnání a uvítání (pro správce)")
     @app_commands.default_permissions(manage_guild=True)
     @app_commands.guild_only()
     async def nastaveni(self, interaction: discord.Interaction) -> None:

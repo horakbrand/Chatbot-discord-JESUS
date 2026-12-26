@@ -129,16 +129,16 @@ async def test_minigame_command_group_registered(bot):  # noqa: F811
 # ── parta na hraní ───────────────────────────────────────────────────────────
 def test_squad_join_fill_and_close():
     s = new_squad(guild_id=1, channel_id=2, host_id=10, game="CS2", slots=3, when="ve 20:00", now=0)
-    assert squad_action(s, "join", 10, now=1) == "Už jdeš 👍"
+    assert squad_action(s, "join", 10, now=1) == "Už jsi na seznamu. 👍"
     assert squad_action(s, "join", 11, now=1) is None and not s["closed"]
-    assert squad_action(s, "leave", 10, now=1).startswith("Partu svoláváš ty")
+    assert squad_action(s, "leave", 10, now=1).startswith("Tahle parta je tvoje")
     assert squad_action(s, "join", 12, now=1) is None and s["closed"] == "full"
     assert squad_action(s, "join", 13, now=1) == "Tahle parta už je uzavřená."
 
 
 def test_squad_close_only_host_or_admin_and_expiry():
     s = new_squad(guild_id=1, channel_id=2, host_id=10, game="Valheim", slots=None, when=None, now=0)
-    assert squad_action(s, "close", 11, now=1) == "Partu může uzavřít jen ten, kdo ji svolal."
+    assert squad_action(s, "close", 11, now=1) == "Partu může uzavřít její zakladatel nebo člen s oprávněním spravovat zprávy."
     assert squad_action(s, "close", 11, is_admin=True, now=1) is None and s["closed"] == "closed"
     s2 = new_squad(guild_id=1, channel_id=2, host_id=10, game="Valheim", slots=None, when=None, now=0)
     assert not expire(s2, now=60) and expire(s2, now=3 * 3600) and s2["closed"] == "expired"

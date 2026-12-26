@@ -182,7 +182,7 @@ def test_upcoming_is_a_line_not_an_embed():
     assert len(msg) == 2  # hlavička + 1 hra
     assert msg[0].fields and "Brzy" in msg[0].fields[0].value
     only_soon = build_message([], "🎁", upcoming=[_game("epic", "Brzy", upcoming=True)])
-    assert len(only_soon) == 1 and "brzy bude" in only_soon[0].description
+    assert len(only_soon) == 1 and "Na další nabídky" in only_soon[0].description
 
 
 def test_ping_only_chosen_role():

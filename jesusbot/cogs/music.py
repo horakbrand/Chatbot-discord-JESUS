@@ -469,7 +469,7 @@ class MusicPanel(discord.ui.View):
             if player.shuffle():
                 await self._refresh(interaction, player)
             else:
-                await respond(interaction, embed=error_embed("Ve frontě jsou méně než 2 skladby."), ephemeral=True)
+                await respond(interaction, embed=error_embed("K zamíchání fronty potřebuješ alespoň dvě skladby."), ephemeral=True)
 
     @discord.ui.button(emoji="🔁", style=discord.ButtonStyle.secondary, custom_id="jesus:music:loop")
     async def loop(self, interaction: discord.Interaction, _: discord.ui.Button) -> None:
@@ -572,7 +572,7 @@ class Music(commands.Cog):
             f"{'' if st['js_ok'] else ' (potřeba ' + st['js_requirement'] + ')'} · "
             f"**FFmpeg:** {'✅' if st['ffmpeg'] else '❌ chybí'}\n\n"
             + ("Bot zkusí yt-dlp aktualizovat sám (`AUTO_UPDATE_YTDLP`), výsledek pošle sem. "
-               if self.bot.config.auto_update_ytdlp else "Samooprava je vypnutá (`AUTO_UPDATE_YTDLP=false`). ")
+               if self.bot.config.auto_update_ytdlp else "Automatická aktualizace yt-dlp je vypnutá (`AUTO_UPDATE_YTDLP=false`). ")
             + "Ručně: tlačítko v `/diag`."
         )
         await self.bot.notify_admins("🎵 Přehrávání z YouTube selhává", desc, color=Colors.WARN)
@@ -582,14 +582,14 @@ class Music(commands.Cog):
         member = interaction.user
         guild = interaction.guild
         if not isinstance(member, discord.Member) or guild is None:
-            return "Funguje jen na serveru."
+            return "Tento příkaz funguje pouze na serveru."
         vc = guild.voice_client
         if vc is None or vc.channel is None:
             return None
         if member.guild_permissions.manage_guild:
             return None
         if not member.voice or member.voice.channel != vc.channel:
-            return f"Musíš být se mnou v kanálu {vc.channel.mention}."  # type: ignore[union-attr]
+            return f"Pro ovládání hudby se ke mně připoj do kanálu {vc.channel.mention}."  # type: ignore[union-attr]
         return None
 
     async def connect(self, channel: discord.VoiceChannel | discord.StageChannel) -> discord.VoiceClient:
@@ -618,7 +618,7 @@ class Music(commands.Cog):
                     except Exception:
                         pass
                 await asyncio.sleep(1.5 * (attempt + 1))
-        raise last or RuntimeError("Nepodařilo se připojit k voice")
+        raise last or RuntimeError("Nepodařilo se připojit k hlasovému kanálu")
 
     def get_or_create(self, guild: discord.Guild, text_channel_id: int) -> GuildPlayer:
         player = self.players.get(guild.id)
@@ -653,7 +653,7 @@ class Music(commands.Cog):
             await respond(interaction, embed=error_embed("Hudba funguje jen na serveru."), ephemeral=True)
             return
         if not member.voice or member.voice.channel is None:
-            await respond(interaction, embed=error_embed("Nejdřív se připoj do voice kanálu."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Nejdřív se připoj do hlasového kanálu."), ephemeral=True)
             return
         vc = guild.voice_client
         if vc is not None and vc.channel != member.voice.channel and (vc.is_playing() or vc.is_paused()):  # type: ignore[union-attr]
@@ -669,7 +669,7 @@ class Music(commands.Cog):
             await self.connect(member.voice.channel)  # type: ignore[arg-type]
         except Exception as e:
             log.warning("Voice připojení selhalo: %s", e)
-            await respond(interaction, embed=error_embed("Nepodařilo se připojit do voice kanálu. Zkus to prosím znovu."))
+            await respond(interaction, embed=error_embed("Nepodařilo se připojit do hlasového kanálu. Zkus to prosím znovu."))
             return
         channel_id = interaction.channel_id or 0
         player = self.get_or_create(guild, channel_id)
@@ -679,7 +679,7 @@ class Music(commands.Cog):
             try:
                 title, entries = await self.yt.playlist(query)
             except Exception as e:
-                await respond(interaction, embed=error_embed(f"Playlist nejde načíst – {friendly_error(e)}."))
+                await respond(interaction, embed=error_embed(f"Playlist se nepodařilo načíst – {friendly_error(e)}."))
                 return
             known = player.urls()
             fresh = [en for en in entries if en.url not in known]
@@ -687,7 +687,7 @@ class Music(commands.Cog):
             skipped = len(entries) - len(fresh)
             msg = f"📜 Z playlistu **{truncate(title, 80)}** přidáno {plural(added, 'skladba', 'skladby', 'skladeb')}."
             if skipped:
-                msg += f" Duplicity přeskočeny: {skipped}."
+                msg += f" Přeskočené duplicitní skladby: {skipped}."
             if len(entries) >= self.bot.config.max_playlist_tracks:
                 msg += f"\n*(Limit je {self.bot.config.max_playlist_tracks} skladeb – dá se změnit v .env: MAX_PLAYLIST_TRACKS.)*"
             await respond(interaction, embed=embed(None, msg, Colors.MUSIC, footer=None))
@@ -695,7 +695,7 @@ class Music(commands.Cog):
             try:
                 info = await self.yt.extract(query)
             except Exception as e:
-                await respond(interaction, embed=error_embed(f"Tohle nejde přehrát – {friendly_error(e)}."))
+                await respond(interaction, embed=error_embed(f"Tuto skladbu se nepodařilo přehrát – {friendly_error(e)}."))
                 if classify_error(e) in (ErrorKind.YOUTUBE, ErrorKind.SETUP):
                     await self.on_platform_failure(player, classify_error(e), e)
                 return
@@ -711,7 +711,7 @@ class Music(commands.Cog):
                 await respond(interaction, embed=embed(None, f"▶️ Pouštím **{track.link}**", Colors.MUSIC, footer=None))
             else:
                 await respond(interaction, embed=embed(
-                    None, f"➕ Ve frontě jako {len(player.queue)}.: **{track.link}** `{fmt_duration(track.duration)}`",
+                    None, f"➕ Pozice ve frontě: {len(player.queue)} – **{track.link}** `{fmt_duration(track.duration)}`",
                     Colors.MUSIC, footer=None,
                 ))
         restored = self.restore_held(player)
@@ -719,8 +719,8 @@ class Music(commands.Cog):
             await respond(interaction, f"♻️ Vrátil jsem do fronty i {plural(restored, 'odloženou skladbu', 'odložené skladby', 'odložených skladeb')}.", ephemeral=True)
         await self.bot.award_xp(member.id, "music", guild=guild)
 
-    @app_commands.command(name="play", description="Pusť hudbu z YouTube – odkaz, playlist nebo název skladby")
-    @app_commands.describe(dotaz="Odkaz na YouTube (video/playlist) nebo co hledat")
+    @app_commands.command(name="play", description="Přehraj hudbu z YouTube podle odkazu nebo názvu, včetně playlistů")
+    @app_commands.describe(dotaz="Odkaz na video či playlist, případně název skladby")
     @app_commands.guild_only()
     async def play(self, interaction: discord.Interaction, dotaz: str) -> None:
         await self._enqueue(interaction, dotaz)
@@ -774,12 +774,12 @@ class Music(commands.Cog):
         if player is None:
             return
         if player.resume():
-            await respond(interaction, "▶️ Pokračuju!")
+            await respond(interaction, "▶️ Pokračuji v přehrávání.")
             await player.update_panel()
         else:
-            await respond(interaction, embed=error_embed("Nic není pozastavené."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Přehrávání není pozastavené."), ephemeral=True)
 
-    @app_commands.command(name="stop", description="Zastav hudbu, vyčisti frontu a odpoj se")
+    @app_commands.command(name="stop", description="Zastav přehrávání, vyprázdni frontu a odpoj bota")
     @app_commands.guild_only()
     async def stop(self, interaction: discord.Interaction) -> None:
         player = await self._control(interaction)
@@ -789,12 +789,12 @@ class Music(commands.Cog):
         self.held_queues.pop(player.guild_id, None)
         await respond(interaction, "⏹️ Zastaveno, fronta je prázdná.")
 
-    @app_commands.command(name="leave", description="Odpoj bota z voice kanálu")
+    @app_commands.command(name="leave", description="Odpoj bota z hlasového kanálu")
     @app_commands.guild_only()
     async def leave(self, interaction: discord.Interaction) -> None:
         guild = interaction.guild
         if guild is None or guild.voice_client is None:
-            await respond(interaction, embed=error_embed("Nejsem ve voice kanálu."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Nejsem připojený k hlasovému kanálu."), ephemeral=True)
             return
         problem = self.listener_problem(interaction)
         if problem:
@@ -802,7 +802,7 @@ class Music(commands.Cog):
             return
         await self.destroy(guild.id, reason="leave")
         self.held_queues.pop(guild.id, None)
-        await respond(interaction, "👋 Odcházím. Požehnaný den!")
+        await respond(interaction, "👋 Odpojuji se. Zase někdy!")
 
     @app_commands.command(name="np", description="Co právě hraje")
     @app_commands.guild_only()
@@ -833,7 +833,7 @@ class Music(commands.Cog):
             await respond(interaction, f"🔀 Zamícháno ({plural(len(player.queue), 'skladba', 'skladby', 'skladeb')}).")
             await player.update_panel()
         else:
-            await respond(interaction, embed=error_embed("Ve frontě jsou méně než 2 skladby."), ephemeral=True)
+            await respond(interaction, embed=error_embed("K zamíchání fronty potřebuješ alespoň dvě skladby."), ephemeral=True)
 
     @app_commands.command(name="remove", description="Odeber skladbu z fronty")
     @app_commands.describe(pozice="Číslo skladby ve frontě (viz /queue)")
@@ -843,7 +843,7 @@ class Music(commands.Cog):
         if player is None:
             return
         if pozice > len(player.queue):
-            await respond(interaction, embed=error_embed(f"Ve frontě je jen {len(player.queue)} skladeb."), ephemeral=True)
+            await respond(interaction, embed=error_embed(f"Taková pozice ve frontě není. Počet skladeb: {len(player.queue)}."), ephemeral=True)
             return
         items = list(player.queue)
         removed = items.pop(pozice - 1)
@@ -866,7 +866,7 @@ class Music(commands.Cog):
         await respond(interaction, f"Opakování: **{LOOP_LABELS[rezim.value]}**")
         await player.update_panel()
 
-    @app_commands.command(name="voicetest", description="Otestuj zvuk – bot zahraje 3 s tón")
+    @app_commands.command(name="voicetest", description="Otestuj zvuk – bot přehraje třísekundový tón")
     @app_commands.guild_only()
     async def voicetest(self, interaction: discord.Interaction) -> None:
         guild = interaction.guild
@@ -881,7 +881,7 @@ class Music(commands.Cog):
             await respond(interaction, embed=error_embed("Teď hraje hudba – test by ji přerušil."), ephemeral=True)
             return
         if not member.voice or member.voice.channel is None:
-            await respond(interaction, embed=error_embed("Připoj se do voice kanálu."), ephemeral=True)
+            await respond(interaction, embed=error_embed("Připoj se do hlasového kanálu."), ephemeral=True)
             return
         await interaction.response.defer(ephemeral=True, thinking=True)
         t0 = time.monotonic()
@@ -896,12 +896,12 @@ class Music(commands.Cog):
             vc.play(source)
             await asyncio.sleep(3.5)
         except Exception as e:
-            await respond(interaction, embed=error_embed(f"Přehrání tónu selhalo: {truncate(str(e), 150)}"), ephemeral=True)
+            await respond(interaction, embed=error_embed(f"Testovací tón se nepodařilo přehrát: {truncate(str(e), 150)}"), ephemeral=True)
             return
         latency = getattr(vc, "latency", float("nan")) * 1000
         await respond(
             interaction,
-            embed=ok_embed(f"Zvuk funguje. Připojení {connect_ms:.0f} ms, odezva voice {latency:.0f} ms."),
+            embed=ok_embed(f"Zvuk funguje. Připojení {connect_ms:.0f} ms, odezva hlasového připojení {latency:.0f} ms."),
             ephemeral=True,
         )
         if guild.id not in self.players:
@@ -969,7 +969,7 @@ class Music(commands.Cog):
         if ch is not None:
             try:
                 await ch.send(
-                    embed=embed(None, f"🔄 Jsem zpátky – pokračuju ve frontě ({plural(len(tracks), 'skladba', 'skladby', 'skladeb')}).",
+                    embed=embed(None, f"🔄 Jsem zpátky a pokračuji v přehrávání ({plural(len(tracks), 'skladba', 'skladby', 'skladeb')}).",
                                 Colors.MUSIC, footer=None),
                     delete_after=60,
                 )

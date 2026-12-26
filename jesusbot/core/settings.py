@@ -54,7 +54,7 @@ CHANNEL_KINDS = {
     "blessing": "🙏 Požehnání a zprávy",
     "freegames": "🎁 Hry zdarma",
     "welcome": "🚪 Uvítání",
-    "log": "🛠️ Log pro adminy",
+    "log": "🛠️ Log pro správce",
     "rules": "📜 Pravidla",
     "news": "📣 Novinky",
 }

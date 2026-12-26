@@ -1,6 +1,6 @@
 {
  "levels": {
-  "1": "🟢 Lehká",
+  "1": "🟢 Snadná",
   "2": "🟡 Střední",
   "3": "🔴 Těžká"
  },
@@ -26,7 +26,7 @@
     "40"
    ],
    "ref": "Mk 3:14",
-   "explain": "Ježíš ustanovil Dvanáct, aby byli s ním a aby je posílal kázat.",
+   "explain": "Ježíš si vybral dvanáct apoštolů, aby ho doprovázeli a hlásali jeho učení.",
    "level": 1
   },
   {
@@ -174,7 +174,7 @@
    "level": 1
   },
   {
-   "q": "Kterého dne Bůh odpočinul od stvoření?",
+   "q": "Kterého dne Bůh odpočíval po stvoření světa?",
    "a": "Sedmého",
    "wrong": [
     "Šestého",
@@ -182,7 +182,7 @@
     "Osmého"
    ],
    "ref": "Gn 2:2",
-   "explain": "Sedmého dne Bůh dokončil své dílo a odpočinul.",
+   "explain": "Sedmého dne Bůh dokončil své dílo a odpočinul si.",
    "level": 1
   },
   {
@@ -266,11 +266,11 @@
     "3"
    ],
    "ref": "Ex 7–12",
-   "explain": "Deset ran končí smrtí prvorozených a Hodem beránka.",
+   "explain": "Poslední z deseti ran byla smrt prvorozených. S touto událostí je spojen hod beránka.",
    "level": 1
   },
   {
-   "q": "Ze kterého stromu nesměli Adam a Eva jíst?",
+   "q": "Ze kterého stromu nesměli Adam a Eva jíst plody?",
    "a": "Ze stromu poznání dobrého a zlého",
    "wrong": [
     "Ze stromu života",
@@ -306,7 +306,7 @@
    "level": 1
   },
   {
-   "q": "Kdo měl obrovskou sílu ve vlasech?",
+   "q": "Která biblická postava přišla o svou sílu po ostříhání vlasů?",
    "a": "Samson",
    "wrong": [
     "David",
@@ -326,7 +326,7 @@
     "Debora"
    ],
    "ref": "Sd 16:19",
-   "explain": "Delila ho uspala na svých kolenou a zavolala muže, aby mu oholil vlasy.",
+   "explain": "Delila ho uspala na klíně a zavolala muže, aby mu ostříhal vlasy.",
    "level": 1
   },
   {
@@ -402,7 +402,7 @@
    "level": 1
   },
   {
-   "q": "Které je podle Ježíše největší přikázání?",
+   "q": "Které přikázání je podle Ježíše největší?",
    "a": "Milovat Boha celým srdcem",
    "wrong": [
     "Nezabiješ",
@@ -410,7 +410,7 @@
     "Nepokradeš"
    ],
    "ref": "Mt 22:37-38",
-   "explain": "Druhé je mu podobné: milovat bližního jako sebe.",
+   "explain": "Druhé přikázání je podobné: milovat svého bližního jako sebe sama.",
    "level": 1
   },
   {
@@ -426,7 +426,7 @@
    "level": 1
   },
   {
-   "q": "Kterého ptáka vyslal Noe, že se vrátil s olivovou ratolestí?",
+   "q": "Který pták se po vypuštění z Noemovy archy vrátil s olivovou ratolestí?",
    "a": "Holubici",
    "wrong": [
     "Havrana",
@@ -438,7 +438,7 @@
    "level": 1
   },
   {
-   "q": "Co zaslíbil Bůh znamením duhy?",
+   "q": "Co Bůh slíbil a stvrdil znamením duhy?",
    "a": "Že už nezničí zemi potopou",
    "wrong": [
     "Že Noe bude žít navěky",
@@ -498,7 +498,7 @@
    "level": 1
   },
   {
-   "q": "Kdo pomohl zbitému muži v Ježíšově podobenství?",
+   "q": "Kdo pomohl zraněnému muži v Ježíšově podobenství?",
    "a": "Samařan",
    "wrong": [
     "Kněz",
@@ -858,7 +858,7 @@
    "level": 2
   },
   {
-   "q": "Kdo udělal zlaté tele?",
+   "q": "Kdo zhotovil zlaté tele?",
    "a": "Áron",
    "wrong": [
     "Mojžíš",
@@ -902,7 +902,7 @@
     "70"
    ],
    "ref": "Nu 14:33",
-   "explain": "Za trest za nedůvěru po návratu zvědů.",
+   "explain": "Byl to trest za nedůvěru Izraelitů po návratu zvědů.",
    "level": 2
   },
   {
@@ -1050,7 +1050,7 @@
    "level": 2
   },
   {
-   "q": "Kdo navštívil Šalomouna, aby vyzkoušela jeho moudrost?",
+   "q": "Která královna navštívila Šalomouna, aby vyzkoušela jeho moudrost?",
    "a": "Královna ze Sáby",
    "wrong": [
     "Ester",
@@ -1206,7 +1206,7 @@
    "level": 2
   },
   {
-   "q": "Na jaký svátek byl při odchodu z Egypta obětován beránek?",
+   "q": "Při kterém svátku byl podle Bible při odchodu z Egypta obětován beránek?",
    "a": "Hod beránka (Pesach)",
    "wrong": [
     "Svátek stánků",
@@ -1290,7 +1290,7 @@
    "level": 2
   },
   {
-   "q": "Kdo se zjevil s Ježíšem na hoře proměnění?",
+   "q": "Kdo se zjevil po Ježíšově boku na hoře proměnění?",
    "a": "Mojžíš a Eliáš",
    "wrong": [
     "Abraham a David",
@@ -1386,7 +1386,7 @@
    "level": 2
   },
   {
-   "q": "Kolik dní po vzkříšení Ježíš vystoupil na nebe?",
+   "q": "Kolik dní po vzkříšení Ježíš vystoupil do nebe?",
    "a": "40",
    "wrong": [
     "3",
@@ -1602,7 +1602,7 @@
    "level": 2
   },
   {
-   "q": "Kterou knihu napsal Lukáš kromě evangelia?",
+   "q": "Kterou další biblickou knihu napsal Lukáš?",
    "a": "Skutky apoštolů",
    "wrong": [
     "List Židům",
@@ -1614,7 +1614,7 @@
    "level": 2
   },
   {
-   "q": "Jakým povoláním byl evangelista Lukáš?",
+   "q": "Jaké povolání měl evangelista Lukáš?",
    "a": "Lékař",
    "wrong": [
     "Rybář",
@@ -1710,7 +1710,7 @@
    "level": 2
   },
   {
-   "q": "Kdo byl soudkyní a prorokyní v Izraeli?",
+   "q": "Která žena byla soudkyní a prorokyní v Izraeli?",
    "a": "Debora",
    "wrong": [
     "Rút",
@@ -1722,7 +1722,7 @@
    "level": 2
   },
   {
-   "q": "Jaké jméno dostal Petr od Ježíše, které znamená „skála“?",
+   "q": "Jaké jméno ve významu „skála“ dal Ježíš Petrovi?",
    "a": "Kéfas",
    "wrong": [
     "Bartimaios",
@@ -1914,7 +1914,7 @@
    "level": 3
   },
   {
-   "q": "Který prorok viděl vidění údolí suchých kostí?",
+   "q": "Který prorok měl vidění údolí plného suchých kostí?",
    "a": "Ezechiel",
    "wrong": [
     "Daniel",
@@ -1974,7 +1974,7 @@
    "level": 3
   },
   {
-   "q": "Kdo byla obchodnice s purpurem, kterou Pavel pokřtil ve Filipech?",
+   "q": "Jak se jmenovala obchodnice s purpurem, kterou Pavel pokřtil ve Filipech?",
    "a": "Lydie",
    "wrong": [
     "Priscilla",
@@ -2010,7 +2010,7 @@
    "level": 3
   },
   {
-   "q": "Kterému římskému setníkovi kázal Petr a pokřtil jeho dům?",
+   "q": "Kterému římskému setníkovi Petr kázal a pokřtil členy jeho domácnosti?",
    "a": "Kornéliovi",
    "wrong": [
     "Juliovi",

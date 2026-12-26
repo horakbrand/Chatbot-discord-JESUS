@@ -156,14 +156,14 @@ class Maintenance(commands.Cog):
         ok, detail = await self.test_youtube()
         change = f"yt-dlp {pending.get('from')} → {pending.get('to')} ({pending.get('channel')})"
         if ok:
-            await self.bot.notify_admins("✅ yt-dlp aktualizovaný", f"{change}\nZkušební video: {detail}", color=Colors.SUCCESS)
+            await self.bot.notify_admins("✅ yt-dlp byl aktualizován", f"{change}\nZkušební video: {detail}", color=Colors.SUCCESS)
             return
         if pending.get("channel") == "stable":
             log.warning("yt-dlp: ani po aktualizaci YouTube nejde (%s) – zkouším nightly", detail)
             self._spawn(self.repair(f"po aktualizaci {change} YouTube pořád nejde", nightly_only=True))
             return
         await self.bot.notify_admins(
-            "🎵 YouTube nejde ani po aktualizaci",
+            "🎵 Přehrávání z YouTube nefunguje ani po aktualizaci",
             f"{change}\nZkušební video: {detail}\n\n{HELP_TEXT}",
             color=Colors.ERROR,
         )
@@ -192,11 +192,11 @@ class Maintenance(commands.Cog):
         if not report:
             return
         n = report["failures"]
-        lines = [f"Bot před tímhle startem {n}× skončil bez čistého vypnutí (pád nebo výpadek)."]
+        lines = [f"Počet předchozích ukončení bota bez řádného vypnutí: {n} (pád nebo výpadek)."]
         if report.get("last_error"):
             lines.append(f"**Poslední chyba:** `{truncate(report['last_error'], 400)}`")
         lines.append("Podrobnosti v logu: `journalctl -u discordbot -n 200`.")
-        await self.bot.notify_admins("⚠️ Bot minule spadl", "\n".join(lines), color=Colors.WARN)
+        await self.bot.notify_admins("⚠️ Bot nebyl naposledy řádně ukončen", "\n".join(lines), color=Colors.WARN)
 
     async def _announce_version(self) -> None:
         last = await self.bot.db.meta_get("last_version")
@@ -221,7 +221,7 @@ class UpdateButton(discord.ui.View):
     @discord.ui.button(label="Aktualizovat yt-dlp", emoji="🔧", style=discord.ButtonStyle.secondary)
     async def update(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
         if not await self.cog.bot.is_owner(interaction.user):
-            await interaction.response.send_message("❌ Tohle smí jen vlastník bota.", ephemeral=True)
+            await interaction.response.send_message("❌ Tuto akci může provést pouze vlastník bota.", ephemeral=True)
             return
         if self.cog.lock.locked():
             await interaction.response.send_message("⏳ Aktualizace už běží.", ephemeral=True)

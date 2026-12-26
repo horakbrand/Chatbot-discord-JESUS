@@ -56,7 +56,7 @@ def test_welcome_card_fits_and_mentions_newcomer():
     _assert_fits(view)
     data = _dump(view)
     assert "<@123>" in data and "Vítej na serveru Farnost" in data
-    assert "21. prosince 2026 · je nás už 42" in data
+    assert "21. prosince 2026 · členů na serveru: 42" in data
     assert "Pravidla" not in data and "pravidla" not in data  # bez kanálu pravidel ani tlačítko, ani zmínka
 
 

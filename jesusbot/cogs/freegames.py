@@ -91,15 +91,15 @@ def build_message(games: Sequence[FreeGame], title: str, upcoming: Sequence[Free
     big = len(shown) <= 3
     head = embed(title, None, Colors.FREE)
     if shown:
-        head.description = f"**{len(shown)}** zdarma teď\nRychle si je vyzvedni – po skončení akce už zdarma nebudou. 🙏"
+        head.description = f"Aktuální nabídky zdarma: **{len(shown)}**\nNezapomeň si hry vyzvednout, než akce skončí."
     else:
-        head.description = "Teď nic zdarma není, ale brzy bude:"
+        head.description = "Momentálně nic zdarma není. Na další nabídky si chvíli počkáme:"
     if soon:
         head.add_field(name="🔜 Brzy zdarma", value="\n".join(upcoming_lines(soon)), inline=False)
     sources = {g.source for g in shown}
     footer = "✝️ Ježíš Bot"
     if sources & {"steam", "gog", "itchio"}:
-        footer += " · Steam/GOG/itch.io: data z GamerPower.com"
+        footer += " · Steam, GOG a itch.io: GamerPower.com"
     head.set_footer(text=footer)
     return [head] + [game_embed(g, big) for g in shown]
 
@@ -127,7 +127,7 @@ class FreeGames(commands.Cog):
             result.games = [g for g in result.games if g.source in allowed]
         if not result.games:
             failed = [k for k, v in result.status.items() if v != "ok"]
-            msg = "Teď nejsou žádné hry zdarma."
+            msg = "Momentálně tu nejsou žádné nabídky her zdarma."
             if failed:
                 msg = f"Nepodařilo se načíst: {', '.join(failed)}. Zkus to prosím později."
             await respond(interaction, embed=error_embed(msg))

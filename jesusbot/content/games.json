@@ -13,9 +13,9 @@
     "halo"
    ],
    "cisty": [
-    "Ať ti sedí každá rána a crosshair je pevný jako tvoje víra. 🎯",
+    "Ať ti dnes sedí aim. Zázraky sice umím, ale mířit musíš sám. 🎯",
     "Ať máš rychlé reflexy, klidnou ruku a tým, co hraje spolu. 🔫",
-    "Ať tě nikdo nepředběhne na rohu a každý peek vyjde. 👀"
+    "Ať ti každý peek vyjde a soupeř tě nepřekvapí za rohem. 👀"
    ],
    "drsny": [
     "Ať nenarazíš na wallhackera a tvůj tým aspoň trochu míří. 🎯",
@@ -31,7 +31,7 @@
    ],
    "cisty": [
     "Ať přistaneš na dobrém místě a zóna je k tobě milosrdná. 🪂",
-    "Ať vydržíš až do posledního kruhu – a ještě dál. 👑"
+    "Ať se dostaneš do posledního kruhu a tentokrát ho i vyhraješ. 👑"
    ],
    "drsny": [
     "Ať tě nesundá týpek, co celou hru ležel v křoví. 🌿",
@@ -65,12 +65,12 @@
     "realm"
    ],
    "cisty": [
-    "Ať je tvoje guilda věrná a raid bez wipe. 🛡️",
+    "Ať tvoje guilda drží při sobě a raid zvládnete bez wipeu. 🛡️",
     "Ať ti padne ten vzácný drop, po kterém jdeš měsíce. 💎"
    ],
    "drsny": [
     "Ať tvůj tank netáhne celou místnost najednou. 😩",
-    "Ať se nikdo v raidu neAFKuje na wc zrovna u bosse. 🚽"
+    "Ať nikdo nezmizí na WC zrovna před bossem. 🚽"
    ]
   },
   "rpg": {
@@ -86,9 +86,9 @@
     "gate"
    ],
    "cisty": [
-    "Ať tvoje cesta vede k velkým příběhům a ještě lepším rozhodnutím. 🧙",
+    "Ať zažiješ pořádný příběh a nemusíš kvůli každému rozhodnutí načítat save. 🧙",
     "Ať máš vždycky dost lektvarů a odvahy na dalšího bosse. 🧪",
-    "Ať tvůj build drží a příběh tě vtáhne. 📜"
+    "Ať ti build funguje i proti prvnímu pořádnému bossovi. 📜"
    ],
    "drsny": [
     "Ať tvůj inventář není plnej harampádí, co stejně nikdy neprodáš. 🎒",
@@ -105,7 +105,7 @@
     "assassin"
    ],
    "cisty": [
-    "Ať objevíš každé skryté místo a mapa ti nikdy nedojde. 🗺️",
+    "Ať při průzkumu vždycky najdeš něco, co za tu cestu stojí. 🗺️",
     "Ať tě svět překvapí něčím krásným za každým kopcem. 🏞️"
    ],
    "drsny": [
@@ -152,7 +152,7 @@
    "cisty": [
     "Ať tě nic nevyleká víc, než sneseš – a světlo ti nedojde. 🔦",
     "Ať máš odvahu jít dál, i když se ti třesou kolena. 👻",
-    "Ať tě strach nezastaví a baterka nevybije. 🔋"
+    "Ať tě nezastaví strach ani vybitá baterka. 🔋"
    ],
    "drsny": [
     "Ať se nepoděláš strachy – nebo aspoň ne moc. 😱",
@@ -171,7 +171,7 @@
    ],
    "cisty": [
     "Ať se ti stavby povedou přesně podle představ – nebo ještě líp. 🧱",
-    "Ať máš nápady jako Noe při stavbě archy. 🛶"
+    "Noe postavil archu. Tak uvidíme, co zvládneš ty. 🛶"
    ],
    "drsny": [
     "Ať ti někdo nezboří stavbu, na které jsi seděl celou noc. 💥"
@@ -215,12 +215,12 @@
     "ufc"
    ],
    "cisty": [
-    "Ať ti padne každý gól a tvůj tým hraje jako jeden muž. ⚽",
-    "Ať máš fair play a výhru navrch. 🏆"
+    "Ať proměníš svoje šance a tým hraje jako celek. ⚽",
+    "Ať vyhraješ a obejde se to bez zbytečných faulů. 🏆"
    ],
    "drsny": [
     "Ať tě nesejme scripting v 90. minutě. 🤬",
-    "Ať ti nepadne gól z nesmyslné střely přes půl hřiště. 🥅"
+    "Ať zase nedostaneš gól z nesmyslné střely přes půl hřiště. 🥅"
    ]
   },
   "strategy": {
@@ -295,7 +295,7 @@
     "vampire"
    ],
    "cisty": [
-    "Ať ti RNG přeje a každý run je o kousek dál. 🎲",
+    "Ať ti RNG přeje a s každým runem se dostaneš o kousek dál. 🎲",
     "Ať najdeš ten jeden předmět, co změní celý run. 🗝️"
    ],
    "drsny": [
@@ -336,7 +336,7 @@
     "Ať je to hlavně zábava – a výhra jako bonus. 🎉"
    ],
    "drsny": [
-    "Ať kamarádství přežije tuhle hru. Nebo aspoň většina. 💔"
+    "Ať po téhle hře ještě zůstanete kamarádi. Aspoň někteří. 💔"
    ]
   },
   "coop": {
@@ -369,7 +369,7 @@
    ],
    "cisty": [
     "Ať se vrátíš s plným batohem a bez škrábnutí. 🎒",
-    "Ať najdeš exit včas a loot stojí za to. 🚪"
+    "Ať stihneš extrakci a neseš si loot, který za to stojí. 🚪"
    ],
    "drsny": [
     "Ať tě nesundá rat v křoví pět metrů před extraktem. 🐀"
@@ -392,7 +392,7 @@
     "Ať je tvůj balíček silný a tah promyšlený. ♠️"
    ],
    "drsny": [
-    "Ať tvůj soupeř dostane tu nejhorší ruku v historii. 😈"
+    "Ať soupeř dostane tak mizerné karty, že mu nepomůže ani modlitba. 😈"
    ]
   },
   "puzzle": {
@@ -464,7 +464,7 @@
     "gray zone"
    ],
    "cisty": [
-    "Ať drží rozkazy, rádio i morálka. 🪖",
+    "Ať platí rozkazy, funguje rádio a drží se morálka. 🪖",
     "Ať je četa sehraná a velitel ví, co dělá. 📻"
    ],
    "drsny": [
@@ -483,7 +483,7 @@
     "Ať máš čistou lajnu, dobrý draft a tým, co se domluví. 🏰"
    ],
    "drsny": [
-    "Ať tě **toxicita** mine obloukem ↩️ a spoluhráči konečně pochopí, že **věž se nepushuje sama**! 🏰"
+    "Ať se dnes obejdeš bez hádek v chatu a spoluhráči pochopí, že věž se sama nezboří. 🏰"
    ]
   },
   {
@@ -494,10 +494,10 @@
    ],
    "genre": "fps",
    "cisty": [
-    "Ať ti sedne **AIM** 🎯, ekonomika drží a smoky padají přesně. 💨"
+    "Ať ti sedí aim, vychází ekonomika a smoky neletí na vlastní tým. 💨"
    ],
    "drsny": [
-    "Ať ti sedne **AIM** 🎯 a nenarazíš na žádnýho **bota** 🤖."
+    "Ať ti sedí aim a protivník nemá lepší přehled o mapě než já z nebe. 🎯"
    ]
   },
   {
@@ -508,10 +508,10 @@
    ],
    "genre": "fps",
    "cisty": [
-    "Ať tě **AIM** podrží 🎯 a tým hraje jako jeden. 🤝"
+    "Ať ti sedí aim a tým konečně hraje spolu. 🤝"
    ],
    "drsny": [
-    "Ať tě **AIM** podrží 🎯 a tvůj **tým** nestojí za **hovno**! 💩"
+    "Ať ti sedí aim a tvůj tým dnes nestojí za hovno. 🎯"
    ]
   },
   {
@@ -522,7 +522,7 @@
     "Ať ti **továrna** jede plynule ⚙️ a pásy se nikdy nezaseknou. 🏭"
    ],
    "drsny": [
-    "Ať ti **továrna** jede plynule ⚙️ a ne jako by ji stavěl nějakej **ožrala**! 🍺"
+    "Ať továrna běží a nevypadá, že ji projektoval někdo po deseti pivech. ⚙️"
    ]
   },
   {
@@ -549,10 +549,10 @@
    ],
    "genre": "openworld",
    "cisty": [
-    "Buď jako Tommy – **čest** je to jediné, co tě drží nad vodou. 👔"
+    "V Lost Heaven se hodí mít čest i pořádnou výmluvu, Tommy. 👔"
    ],
    "drsny": [
-    "Pamatuj, **Přátelství je sračka** 🤫. Buď jako Tommy. **Čest** je to jediný, co tě drží nad vodou. 👔"
+    "V Lost Heaven si radši dávej pozor, komu věříš. Ani nejlepší kamarád tě nemusí vytáhnout z průšvihu. 👔"
    ]
   },
   {
@@ -584,7 +584,7 @@
    ],
    "genre": "openworld",
    "cisty": [
-    "Ať tě Sicílie přijme do rodiny a čest zůstane neposkvrněná. 🍋"
+    "Ať tě Sicílie přijme do rodiny. Hlavně si dávej pozor, komu co slíbíš. 🍋"
    ]
   },
   {
@@ -621,7 +621,7 @@
    ],
    "genre": "horror",
    "cisty": [
-    "Ať noc u **Bakerů** přežiješ s co nejmenším **psychickým poškozením** 🧠. Vítej v rodině... zase. 🏚️"
+    "Ať pobyt u Bakerových přežiješ v jednom kuse. U nich se na rodinné návštěvy nezapomíná. 🏚️"
    ]
   },
   {
@@ -631,7 +631,7 @@
    ],
    "genre": "horror",
    "cisty": [
-    "Ať tě **paní Dimitrescu** nechá na pokoji 😩 a vesnice vydá svá tajemství. 🏰"
+    "Ať ti lady Dimitrescu nekazí plány a dostaneš se z vesnice v jednom kuse. 🏰"
    ]
   },
   {
@@ -649,7 +649,7 @@
    "aliases": [],
    "genre": "horror",
    "cisty": [
-    "Ať ti **benzín nikdy nedojde** ⛽. V téhle díře bys zůstat nechtěl, věř mi."
+    "Ať ti nikdy nedojde benzín. V téhle díře nechceš zůstat ani o patro déle. ⛽"
    ]
   },
   {
@@ -660,7 +660,7 @@
    ],
    "genre": "horror",
    "cisty": [
-    "Ať tě **soused** radši ignoruje. Přejeme ti co nejdelší život. 🤞"
+    "Ať si tě soused vůbec nevšímá. Hodně štěstí, budeš ho potřebovat. 🤞"
    ]
   },
   {
@@ -676,7 +676,7 @@
    "aliases": [],
    "genre": "sandbox",
    "cisty": [
-    "Ať tě napadají jen ty **dobrý nápady** ✨ a radost ze hry ti vydrží dlouho. **Tvoř!**"
+    "Ať máš spoustu dobrých nápadů a hraní tě nepřestane bavit. ✨"
    ]
   },
   {
@@ -686,7 +686,7 @@
    ],
    "genre": "moba",
    "cisty": [
-    "Ať tvůj **draft** drží pohromadě 🛡️ a **chat** zůstane tišší než obvykle. **GG WP.**"
+    "Ať ti vyjde draft a v chatu se dnes řeší hlavně hra. 🛡️"
    ]
   },
   {
@@ -694,10 +694,10 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať je Night City k tobě laskavé a chrom vždycky stačí, V. 🌃"
+    "V, ať ti Night City přeje a chrom tě podrží, až půjde do tuhého. 🌃"
    ],
    "drsny": [
-    "Pamatuj, **Johnny není vždycky zmrd** 🤘. Užij si Night City, V."
+    "I Johnny má občas pravdu. Jen mu to radši neříkej, V. 🤘"
    ]
   },
   {
@@ -711,7 +711,7 @@
     "Ať **boss** padne dřív, než ti stihne zlomit vůli 💔. Ať tě vede milost, Poskvrněný. ✨"
    ],
    "drsny": [
-    "Ať **boss** padne dřív, než ti stihne zlomit vůli 💔. **YOU DIED.**"
+    "Zázraky občas dělám. Ale jestli zase nezmáčkneš úskok, pomůže ti leda respawn. 💀"
    ]
   },
   {
@@ -721,7 +721,7 @@
    ],
    "genre": "fps",
    "cisty": [
-    "Ať ti **nostalgie** zabíjí míň než nepřátelská **Pyro** 🔥. *Mmmph Mmmph!*"
+    "Ať tě při vzpomínání na staré časy nespálí nepřátelský Pyro. 🔥"
    ]
   },
   {
@@ -744,7 +744,7 @@
    ],
    "genre": "survival",
    "cisty": [
-    "Ať tě **dinosauři** spíš respektují než konzumují. **Tame all the things!** 🦖"
+    "Ať se ti podaří ochočit dinosaury dřív, než si tě dají k večeři. 🦖"
    ]
   },
   {
@@ -796,7 +796,7 @@
    "aliases": [],
    "genre": "horror",
    "cisty": [
-    "Ať **duchové** jen šeptají do mikrofonu 🎤 a ne do duše. **Evidence!**"
+    "Ať dnes najdeš dost důkazů a poslední slova neříkáš do spirit boxu. 👻"
    ]
   },
   {
@@ -812,7 +812,7 @@
    "aliases": [],
    "genre": "party",
    "cisty": [
-    "Ať tě **impostor** neodpráskne hned po startu 🔪 a posádka používá **mozek**! 🧠"
+    "Ať tě impostor nezabije hned na začátku a posádka konečně hlasuje s rozmyslem. 🧠"
    ]
   },
   {
@@ -820,7 +820,7 @@
    "aliases": [],
    "genre": "sport",
    "cisty": [
-    "Ať ti to lítá do **brány** 🥅 a ne naprosto mimo stadion. **Calculated!**"
+    "Ať dnes trefuješ bránu častěji než vlastní spoluhráče. 🥅"
    ]
   },
   {
@@ -832,7 +832,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať je cesta za **Ciri** klidná, **rozhodnutí rozumná** 🧐 a Gwent ti jde líp než všem hospodským dohromady. 🃏"
+    "Ať je cesta za **Ciri** klidná, **rozhodnutí rozumná** 🧐 a v Gwintu porazíš i toho nejotravnějšího hospodského. 🃏"
    ]
   },
   {
@@ -864,7 +864,7 @@
    "aliases": [],
    "genre": "roguelike",
    "cisty": [
-    "Ať se **Zagreus** konečně dostane **nahoru** ⬆️ bez dalších pater agrese. **Chthonic!**"
+    "Ať se Zagreus tentokrát dostane z podsvětí. Stačí o jeden pokus méně. ⬆️"
    ]
   },
   {
@@ -874,7 +874,7 @@
    ],
    "genre": "roguelike",
    "cisty": [
-    "Ať Melinoë porazí Čas a bohové jsou ti nakloněni. 🌙"
+    "Ať Melinoë porazí Čas a bohové ti přejí. 🌙"
    ]
   },
   {
@@ -887,7 +887,7 @@
    ],
    "genre": "fps",
    "cisty": [
-    "Ať ti **taktika** sedne 🛡️ a **drony** ukážou všechno, co mají. **Pew pew!**"
+    "Ať se domluvíte na taktice dřív, než vám někdo zničí všechny drony. 🛡️"
    ]
   },
   {
@@ -899,7 +899,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať tě **draci** nechají v klidu 🐉 a **Fus Ro Dah** používáš jen, když opravdu **chceš** 📢."
+    "Ať tě **draci** nechají v klidu 🐉 a Fus Ro Dah si necháš na chvíli, kdy ho opravdu potřebuješ. 📢"
    ]
   },
   {
@@ -920,7 +920,7 @@
    ],
    "genre": "roguelike",
    "cisty": [
-    "Ať **RNG** konečně jednou stojí na tvojí straně. **Bůh ti žehnej!** 🙏"
+    "Ať ti dnes RNG přeje. Bůh ti žehnej, Isaacu. 🙏"
    ]
   },
   {
@@ -930,7 +930,7 @@
    ],
    "genre": "horror",
    "cisty": [
-    "Ať tě **Killer** míjí 🔪 a tvoje **loopování** má styl. **Run!** 🏃"
+    "Ať ti vycházejí loopy a killer si po chvíli najde jinou oběť. 🏃"
    ]
   },
   {
@@ -938,7 +938,7 @@
    "aliases": [],
    "genre": "survival",
    "cisty": [
-    "Ať přežiješ další den 🗓️ a **nemrtví** ti nerozbijou barák na cihly. 🧟"
+    "Ať přežiješ další den 🗓️ a nemrtví ti nezboří dům, který tak pracně stavíš. 🧟"
    ]
   },
   {
@@ -954,7 +954,7 @@
    "aliases": [],
    "genre": "fps",
    "cisty": [
-    "Ať jdeš dopředu stejně tiše a **efektivně** jako **Gordon** 💥."
+    "Ať toho zvládneš stejně jako Gordon Freeman. Ideálně beze slova. 💥"
    ]
   },
   {
@@ -972,7 +972,7 @@
    "aliases": [],
    "genre": "fps",
    "cisty": [
-    "Ať ti **AIM drží** 🎯 a **ekonomika** se nezhroutí během dvou kol. **Jistota!**"
+    "Ať ti sedí aim a nemusíš po dvou kolech hrát jen s pistolí. 🎯"
    ]
   },
   {
@@ -982,7 +982,7 @@
    ],
    "genre": "extraction",
    "cisty": [
-    "Ať **extrahuješ s lootem** 💰 a vrátíš se bez jediného škrábance. **PMC master!**"
+    "Ať se z raidu vrátíš s plným batohem a bez zbytečných ztrát. 💰"
    ]
   },
   {
@@ -1000,7 +1000,7 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať tvoje cesta končí spíš **úsměvem** 😊 než velkým **bum**! 💣"
+    "Ať tě pustina překvapí něčím lepším než dalším výbuchem. 💣"
    ]
   },
   {
@@ -1008,7 +1008,7 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať **Project Purity** konečně udělá svět **lepším místem** 💧."
+    "Ať Project Purity konečně přinese do pustiny čistou vodu. 💧"
    ]
   },
   {
@@ -1018,7 +1018,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať ti **plán vyjde** 🤞 a **Vegas** je opravdu tvoje. **The Strip!** 🎰"
+    "Ať ti plány vyjdou a v New Vegas tě nikdo nepřechytračí. 🎰"
    ]
   },
   {
@@ -1026,7 +1026,7 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať najdeš, co hledáš 👀, a **Commonwealth** dáš do kupy. 🛠️"
+    "Ať najdeš, co hledáš, a Commonwealth dáš dohromady. 🛠️"
    ],
    "drsny": [
     "Ať tě Preston nevotravuje s další osadou, co potřebuje pomoct. 🏚️"
@@ -1048,10 +1048,10 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať tvoje jízdy na **Šedivce** 🐴 neskončí v blátě. **Jindřich!** 🛡️"
+    "Buď pochválen Ježíš Kristus, Jindřichu. A nezapomeň si před bojem uložit hru. 🍶"
    ],
    "drsny": [
-    "Ať tvoje jízdy na **Šedivce** 🐴 neskončí držkou v blátě. **Jindřich!** 🛡️"
+    "Jindřichu, drž se v sedle. Tvoje držka už viděla bláta dost. 🐴"
    ]
   },
   {
@@ -1063,8 +1063,8 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať se **Jindra** dočká **klidu** a ty nepadáš v každém souboji. **Bojuj!** ⚔️",
-    "Ať máš vždycky dost Spasitelské pálenky na uložení hry. 🍶"
+    "Jindřichu, zkus vyhrát aspoň jeden souboj, aniž bych tě musel brát k sobě. ⚔️",
+    "Spasitelská pálenka před bojem. Pak už tě možná nezachráním ani já. 🍶"
    ]
   },
   {
@@ -1083,7 +1083,7 @@
    "aliases": [],
    "genre": "horror",
    "cisty": [
-    "Ať přežiješ tuhle **šílenou jízdu** a víra ti zůstane neporušená. 🙏"
+    "Ať se ti podaří najít cestu z téhle vesnice. Na víru bych tam moc nespoléhal. 🙏"
    ],
    "drsny": [
     "BŮH CHCE TO DÍTĚ, BŮH CHCE TO DÍTĚ! 🙏 Ať přežiješ tuhle **šílenou jízdu**."
@@ -1094,7 +1094,7 @@
    "aliases": [],
    "genre": "horror",
    "cisty": [
-    "Ať **přežiješ testy** 🧪 se všemi **končetinami** na místě. **Reagent!**"
+    "Ať přežiješ všechny testy a zůstaneš v jednom kuse. 🧪"
    ]
   },
   {
@@ -1105,7 +1105,7 @@
    ],
    "genre": "extraction",
    "cisty": [
-    "Ať extrahuješ dřív, než ti dojde **krev** 🩸, a batoh je plný. 🎒"
+    "Ať stihneš extrakci s plným batohem dřív, než vykrvácíš. 🎒"
    ],
    "drsny": [
     "Ať tě nezastřelí týpek s **TOZkou přes půl mapy** 🚫 a extrahuješ dřív, než ti dojde **krev** 🩸."
@@ -1130,7 +1130,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať **boss padne** dřív, než ty padneš **psychicky** 😵. **Praise the Sun!** 🌞"
+    "Ať boss padne dřív, než ztratíš nervy. Praise the Sun! 🌞"
    ]
   },
   {
@@ -1138,7 +1138,7 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať je tvůj **vesmír** 🌌 plný objevů a ne prázdných planet. **Discovery!**"
+    "Ať na cestách vesmírem objevíš i něco jiného než prázdné planety. 🌌"
    ]
   },
   {
@@ -1149,7 +1149,7 @@
    ],
    "genre": "racing",
    "cisty": [
-    "Ať ti to **klouže** jen když chceš 🏎️, ne když to nejmíň potřebuješ. **Drift master!**"
+    "Ať jdeš do smyku, jen když chceš. Ne metr před cílem. 🏎️"
    ]
   },
   {
@@ -1159,7 +1159,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať jsou tvé **denní úkoly** 🔮 vždy splněné a ať ti Pán zabrání farmit **artefakty** s těmi nejhoršími staty. 😇"
+    "Ať máš denní úkoly rychle hotové a konečně ti padne použitelný artefakt. 🔮"
    ]
   },
   {
@@ -1180,7 +1180,7 @@
    "aliases": [],
    "genre": "rhythm",
    "cisty": [
-    "Ať tvůj **click** sedne na milisekundu přesně 🔊 a ten poslední **triple spike** nezlomí nervy. 🔺"
+    "Ať ti každý klik vyjde přesně a poslední triple spike tě zase nepošle na začátek. 🔺"
    ]
   },
   {
@@ -1188,7 +1188,7 @@
    "aliases": [],
    "genre": "extraction",
    "cisty": [
-    "Ať se ti **roboti** vyhýbají 🤖 a tvůj **loot** stojí za ten risk. **Scavenge or die!** 🛠️"
+    "Ať tě ARC nechají na pokoji a domů se vrátíš s lootem, který za to riziko stojí. 🛠️"
    ]
   },
   {
@@ -1212,7 +1212,7 @@
    "aliases": [],
    "genre": "battleroyale",
    "cisty": [
-    "Přeji ti nejvíce **Victory Royale!** 👑 A ať stavíš rychleji než ostatní. 🏗️"
+    "Ať dnes vyhraješ pár zápasů a stavíš rychleji než soupeři. 👑"
    ]
   },
   {
@@ -1226,7 +1226,7 @@
     "Ať je tvůj squad sehraný a zóna vždycky po ruce. 🪂"
    ],
    "drsny": [
-    "Ať tvůj Wraith nepadne na první dropu a neodpojí se. 🫠"
+    "Ať tvůj Wraith nepadne hned po dopadu a pak se neodpojí. 🫠"
    ]
   },
   {
@@ -1256,7 +1256,7 @@
    "genre": "fps",
    "cisty": [
     "Maminku z toho prosím vynechte.",
-    "Ať máš UAV vždycky nahoře a killstreak plný. 🚁"
+    "Ať máš UAV ve vzduchu a vychází ti killstreaky. 🚁"
    ],
    "drsny": [
     "Ať tě nesejme nějakej desetiletej sweat s mikrofonem na maximum. 🎤"
@@ -1287,7 +1287,7 @@
    "genre": "fps",
    "cisty": [
     "Ne, opravdu za všechno nemůže support.",
-    "Ať máš healery, co healujou, a tanka, co drží. 🛡️"
+    "Ať máš healery, kteří léčí, a tanka, který drží tým pohromadě. 🛡️"
    ],
    "drsny": [
     "Ať tvůj tým konečně nepickne pět DPS. 🙄"
@@ -1306,7 +1306,7 @@
    "aliases": [],
    "genre": "fps",
    "cisty": [
-    "Ať je tvůj loot exotický a raid bez wipe, Strážce. 🌌"
+    "Ať ti padne exotický loot a raid zvládnete bez wipeu, Strážce. 🌌"
    ]
   },
   {
@@ -1338,7 +1338,7 @@
    "genre": "coop",
    "cisty": [
     "Za ty peníze bych tam taky nešel.",
-    "Ať splníš kvótu a vrátíš se na loď celý. 📦"
+    "Ať splníš kvótu a vrátíš se na loď v jednom kuse. 📦"
    ],
    "drsny": [
     "Ať tě nesežere ten šmejd, co se tváří jako kamarád. 👁️"
@@ -1411,7 +1411,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať tvůj build drží a passive tree se ti nezamotá. 🌳"
+    "Ať ti funguje build a neztratíš se ve stromu pasivních dovedností. 🌳"
    ]
   },
   {
@@ -1423,7 +1423,7 @@
    "genre": "mmo",
    "cisty": [
     "Sedmý den jsem odpočíval. Tobě očividně začíná raid.",
-    "Ať tvoje guilda drží pospolu a loot rolluje v tvůj prospěch. 🛡️ For the Alliance/Horde!"
+    "Ať guilda drží pohromadě a při rozdělování lootu máš štěstí. 🛡️"
    ]
   },
   {
@@ -1449,7 +1449,7 @@
     "Ať ti padne pet a level jde nahoru. 🪓"
    ],
    "drsny": [
-    "Ať tě na wildy nesejme PKer zrovna s plným inventářem. ☠️"
+    "Ať tě ve Wilderness nesejme PKer zrovna ve chvíli, kdy máš plný inventář. ☠️"
    ]
   },
   {
@@ -1475,7 +1475,7 @@
    "aliases": [],
    "genre": "mmo",
    "cisty": [
-    "Ať tě Tyria přijme a dynamické eventy přejí. 🐉"
+    "Ať se ti v Tyrii daří a na eventy máš vždycky dobrou partu. 🐉"
    ]
   },
   {
@@ -1504,7 +1504,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať tvoje hůl nikdy nezlomí a bossové padají jeden za druhým. 🐒"
+    "Ať se ti hůl nikdy nezlomí a bossové padají jeden za druhým. 🐒"
    ]
   },
   {
@@ -1515,7 +1515,7 @@
    "genre": "rpg",
    "cisty": [
     "Dvakrát? To je dost optimistický.",
-    "Ať ti vychází každý parry a vzkříšení nikdy nedojde. ⚔️"
+    "Ať ti vyjde každé parry a poslední vzkříšení si necháš na nejhorší chvíli. ⚔️"
    ]
   },
   {
@@ -1554,8 +1554,8 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Na jednu konkrétní kletbu ses naučil nějak rychle.",
-    "Ať ti kouzla vycházejí a koleje se o tebe perou. 🪄"
+    "Jednu konkrétní kletbu ses naučil nějak rychle.",
+    "Ať se ti kouzla daří a ve zkouškách obstojíš i bez zakázaných kleteb. 🪄"
    ]
   },
   {
@@ -1609,7 +1609,7 @@
    ],
    "genre": "openworld",
    "cisty": [
-    "Ať je každý hack čistý a firewall měkký. 💻"
+    "Ať se každý hack povede a firewall tě nezastaví. 💻"
    ]
   },
   {
@@ -1641,7 +1641,7 @@
    ],
    "genre": "openworld",
    "cisty": [
-    "Ať ti síť nikdy nedojde a New York je v bezpečí. 🕷️"
+    "Ať ti nikdy nedojdou pavučiny a New York je v bezpečí. 🕷️"
    ]
   },
   {
@@ -1652,7 +1652,7 @@
    ],
    "genre": "openworld",
    "cisty": [
-    "Ať tvůj náklad dojde v pořádku a cesty se spojují. 📦"
+    "Ať doručíš náklad v pořádku a propojíš další kousek světa. 📦"
    ]
   },
   {
@@ -1660,7 +1660,7 @@
    "aliases": [],
    "genre": "survival",
    "cisty": [
-    "Ať ti motorka nikdy nedojde benzín a horda tě mine. 🏍️"
+    "Ať ti v motorce nikdy nedojde benzín a horda tě mine. 🏍️"
    ]
   },
   {
@@ -1689,7 +1689,7 @@
    "genre": "survival",
    "cisty": [
     "Odpouštěj svým nepřátelům. Ale tomu týpkovi, co říká friendly, nevěř.",
-    "Ať najdeš jídlo, vodu a přátelského survivora. 🥫"
+    "Ať najdeš jídlo, vodu a někoho, kdo tě nezastřelí hned při pozdravu. 🥫"
    ],
    "drsny": [
     "Ať tě nikdo nenutí pít benzín. ⛽"
@@ -1712,7 +1712,7 @@
    "genre": "survival",
    "cisty": [
     "Na tvým místě bych se držel u hladiny.",
-    "Ať ti nikdy nedojde kyslík a Leviathan plave jinudy. 🐋"
+    "Ať ti nikdy nedojde kyslík a leviatan plave jinudy. 🐋"
    ]
   },
   {
@@ -1758,7 +1758,7 @@
    "aliases": [],
    "genre": "survival",
    "cisty": [
-    "Ať najdeš cestu mlhou a tvoje základna roste. 🏰"
+    "Ať najdeš cestu mlhou a bezpečně se vrátíš na základnu. 🏰"
    ]
   },
   {
@@ -1774,7 +1774,7 @@
    "aliases": [],
    "genre": "survival",
    "cisty": [
-    "Ať tě poušť nezlomí a sloupy tvého hradu stojí. 🏜️"
+    "Ať přežiješ v poušti a nepřijdeš při prvním nájezdu o svůj hrad. 🏜️"
    ]
   },
   {
@@ -1802,8 +1802,8 @@
    "aliases": [],
    "genre": "simulation",
    "cisty": [
-    "Tak ať ti ten útěk od pracovního stresu na farmě moc práce nepřidělá.",
-    "Ať je úroda bohatá a Pierre tě nepřeplácí. 🌾"
+    "Po práci na farmu. Odpočívat se dá přece i při zalévání dvou set pastináků.",
+    "Ať se ti urodí a Pierre ti za úrodu zaplatí pořádnou cenu. 🌾"
    ]
   },
   {
@@ -1818,7 +1818,7 @@
     "Ať tvoji Simíci nespadnou do bazénu bez žebříku. 🏊"
    ],
    "drsny": [
-    "Ať se ti v kuchyni nic nevzní. Zase. 🔥"
+    "Ať ti v kuchyni zase nic nezačne hořet. 🔥"
    ]
   },
   {
@@ -1876,7 +1876,7 @@
    ],
    "genre": "simulation",
    "cisty": [
-    "Ať všechno svítí čistotou. Jako duše po zpovědi. 🫧"
+    "Ať je všechno čisté jako duše po zpovědi. 🫧"
    ]
   },
   {
@@ -1941,7 +1941,7 @@
    "aliases": [],
    "genre": "sandbox",
    "cisty": [
-    "Ať je destrukce epická a plán vyjde. 💥"
+    "Ať všechno zbouráš podle plánu a stihneš včas utéct. 💥"
    ]
   },
   {
@@ -1974,7 +1974,7 @@
    ],
    "genre": "racing",
    "cisty": [
-    "Ať je tvoje brzdění pozdní a přesné. 🏁"
+    "Ať brzdíš co nejpozději, ale pořád včas. 🏁"
    ]
   },
   {
@@ -1985,7 +1985,7 @@
    ],
    "genre": "racing",
    "cisty": [
-    "Ať ujedeš policii a nitro nikdy nedojde. 🚓"
+    "Ať ve hře ujedeš policii a nikdy ti nedojde nitro. 🚓"
    ]
   },
   {
@@ -1994,7 +1994,7 @@
    "genre": "racing",
    "cisty": [
     "Kvůli třem tisícinám? Dobře, tak ještě jednou.",
-    "Ať tvůj run je bez chyby a medaile autorská. 🏆"
+    "Ať je tvůj run bez chyby a konečně získáš autorskou medaili. 🏆"
    ]
   },
   {
@@ -2036,7 +2036,7 @@
     "Ať ti padne každý gól a soupeř nemá šanci. ⚽"
    ],
    "drsny": [
-    "Ať ti nepadne gól z rohu v 93. minutě. Zase. 🤬"
+    "Ať zase nedostaneš gól z rohu v 93. minutě. 🤬"
    ]
   },
   {
@@ -2058,7 +2058,7 @@
    ],
    "genre": "sport",
    "cisty": [
-    "Ať je puk tvůj a brankář soupeře ospalý. 🏒"
+    "Ať máš puk na hokejce a soupeřův brankář nemá svůj den. 🏒"
    ]
   },
   {
@@ -2081,7 +2081,7 @@
    "genre": "strategy",
    "cisty": [
     "Ještě jeden tah. To už jsem dneska slyšel.",
-    "Ještě jedno kolo… a ať je tvoje civilizace věčná. 🏛️"
+    "Ještě jeden tah… ať tvoje civilizace vydrží další tisíciletí. 🏛️"
    ],
    "drsny": [
     "Ať tě Gándhí nesejme atomovkou. ☢️"
@@ -2124,7 +2124,7 @@
     "Ať je tvůj rod slavný a dědic schopný. 👑"
    ],
    "drsny": [
-    "Ať ti nezabije dědice vlastní strejda. 🗡️"
+    "Ať ti vlastního dědice zase neodstraní někdo z rodiny. 🗡️"
    ]
   },
   {
@@ -2147,7 +2147,7 @@
    "genre": "strategy",
    "cisty": [
     "Tentokrát si zkus přečíst, co znamená zásobování.",
-    "Ať tvoje fronta drží a zásobování teče. 🪖"
+    "Ať tvoje fronta drží a zásobování se nezadrhne. 🪖"
    ]
   },
   {
@@ -2176,10 +2176,10 @@
    ],
    "genre": "strategy",
    "cisty": [
-    "Ať ti nikdy neujde 95% střela. 🎯"
+    "Ať ti vyjde každá střela s 95% šancí na zásah. 🎯"
    ],
    "drsny": [
-    "„That's XCOM, baby.“ Ať tě to netrefí moc často. 😩"
+    "Devadesát pět procent? Tak se ještě radši pomodli. 😩"
    ]
   },
   {
@@ -2246,7 +2246,7 @@
    ],
    "genre": "platformer",
    "cisty": [
-    "It's-a me, požehnání! 🍄 Ať najdeš všechny hvězdy."
+    "Ať najdeš všechny zázračné květiny a žádná zelená trubka tě nepřekvapí. 🍄"
    ]
   },
   {
@@ -2274,7 +2274,7 @@
    ],
    "genre": "puzzle",
    "cisty": [
-    "Ať je dort pravda. 🎂 A každý portál vede, kam má."
+    "Ať ten dort tentokrát existuje a každý portál vede, kam má. 🎂"
    ]
   },
   {
@@ -2293,7 +2293,7 @@
    ],
    "genre": "puzzle",
    "cisty": [
-    "Ať ti padá rovná čtyřka pokaždé, když ji potřebuješ. 🟦"
+    "Ať ti dlouhý dílek padne pokaždé, když ho potřebuješ. 🟦"
    ]
   },
   {
@@ -2303,7 +2303,7 @@
    ],
    "genre": "roguelike",
    "cisty": [
-    "Ať tvůj balíček drží a srdce Věže padne. 🗼"
+    "Ať ti vyjde balíček a porazíš Srdce věže. 🗼"
    ]
   },
   {
@@ -2319,7 +2319,7 @@
    "aliases": [],
    "genre": "roguelike",
    "cisty": [
-    "Ať přežiješ celých 30 minut a obrazovka se třpytí. ✨"
+    "Ať přežiješ celých 30 minut, i když přes všechny efekty už nic neuvidíš. ✨"
    ]
   },
   {
@@ -2328,7 +2328,7 @@
    "genre": "cards",
    "cisty": [
     "Hazard neschvaluju. Ale ten žolík vypadá dobře.",
-    "Ať ti padne ten správný joker a skóre exploduje. 🃏"
+    "Ať najdeš toho správného žolíka a překonáš vlastní rekord. 🃏"
    ]
   },
   {
@@ -2338,7 +2338,7 @@
    ],
    "genre": "roguelike",
    "cisty": [
-    "Ať se itemy stackují a teleportér nabije. ☔"
+    "Ať ti předměty dobře fungují dohromady a přežiješ nabíjení teleportéru. ☔"
    ]
   },
   {
@@ -2502,7 +2502,7 @@
    ],
    "genre": "party",
    "cisty": [
-    "Ať se tvůj panáček drží všeho, čeho má. 🤲"
+    "Ať se tvůj panáček chytí všeho, čeho se má, a nespadne. 🤲"
    ]
   },
   {
@@ -2569,7 +2569,7 @@
    ],
    "genre": "extraction",
    "cisty": [
-    "Ať vyhraješ bounty a vrátíš se z bažin živý. 🐊"
+    "Ať získáš odměnu a vrátíš se z bažin živý. 🐊"
    ]
   },
   {
@@ -2653,7 +2653,7 @@
    "aliases": [],
    "genre": "horror",
    "cisty": [
-    "Ať tě Huggy Wuggy obejme jen ve snu. Hodně daleko. 🧸"
+    "Ať se k tobě Huggy Wuggy dnes ani nepřiblíží. 🧸"
    ]
   },
   {
@@ -2679,7 +2679,7 @@
    ],
    "genre": "rhythm",
    "cisty": [
-    "Ať máš FC a 100% accuracy. Click the circles! 🎯"
+    "Ať dáš full combo se 100% přesností. 🎯"
    ]
   },
   {
@@ -2709,7 +2709,7 @@
     "Ať tvůj kód projde napoprvé a bugy se schovají. 💻"
    ],
    "drsny": [
-    "Ať ti to funguje i na produkci, ne jen „u mě“. 🙏"
+    "Ať ti to funguje i v produkci, ne jen na vlastním počítači. 🙏"
    ]
   },
   {
@@ -2717,7 +2717,7 @@
    "aliases": [],
    "genre": "rpg",
    "cisty": [
-    "Ať ti padne 50/50 a echo je dokonalé. 🌊"
+    "Ať vyhraješ 50/50 a konečně ti padne echo s dobrými staty. 🌊"
    ]
   },
   {
@@ -2746,7 +2746,7 @@
    ],
    "genre": "rpg",
    "cisty": [
-    "Ať chytíš je všechny – a shiny jako bonus. ✨"
+    "Pochytej je všechny. A když padne i nějaký shiny, tím líp. ✨"
    ]
   },
   {
@@ -2828,7 +2828,7 @@
    "aliases": [],
    "genre": "moba",
    "cisty": [
-    "Ať tvůj tým drží objektivy. 🌪️"
+    "Ať tým spolupracuje a plní cíle na mapě. 🌪️"
    ]
   },
   {
@@ -2836,7 +2836,7 @@
    "aliases": [],
    "genre": "party",
    "cisty": [
-    "Ať máš star playera v každém zápase. ⭐"
+    "Ať jsi hvězdným hráčem v každém zápase. ⭐"
    ]
   },
   {

@@ -132,7 +132,7 @@ class Stats(commands.Cog):
 
     # ── /profile ──
     @app_commands.command(name="profile", description="Profil: level, XP a nejhranější hry")
-    @app_commands.describe(uzivatel="Čí profil zobrazit (prázdné = tvůj)")
+    @app_commands.describe(uzivatel="Čí profil chceš zobrazit? (Bez výběru se zobrazí tvůj.)")
     async def profile(self, interaction: discord.Interaction, uzivatel: Optional[discord.User] = None) -> None:
         await self._send_profile(interaction, uzivatel or interaction.user)
 
@@ -193,8 +193,8 @@ class Stats(commands.Cog):
         kind = podle.value if podle else "xp"
         queries = {
             "xp": ("⭐ Žebříček XP", "SELECT user_id, xp FROM users ORDER BY xp DESC"),
-            "hours": ("🎮 Nejvíc odehráno", "SELECT user_id, SUM(hours) FROM game_hours GROUP BY user_id ORDER BY 2 DESC"),
-            "weekly": ("📅 Nejvíc odehráno tento týden", "SELECT user_id, hours FROM weekly_hours ORDER BY hours DESC"),
+            "hours": ("🎮 Nejvíce odehraných hodin", "SELECT user_id, SUM(hours) FROM game_hours GROUP BY user_id ORDER BY 2 DESC"),
+            "weekly": ("📅 Nejvíce odehraných hodin tento týden", "SELECT user_id, hours FROM weekly_hours ORDER BY hours DESC"),
         }
         title, sql = queries[kind]
         ranked = await self._ranked(guild, sql)
@@ -214,7 +214,7 @@ class Stats(commands.Cog):
         await respond(interaction, embed=e)
 
     # ── /serverstats ──
-    @app_commands.command(name="serverstats", description="Statistiky serveru – lidé, hraní, hudba, tento týden")
+    @app_commands.command(name="serverstats", description="Statistiky serveru – členové, hry, hudba a tento týden")
     @app_commands.guild_only()
     async def serverstats(self, interaction: discord.Interaction) -> None:
         assert interaction.guild is not None
@@ -265,7 +265,7 @@ class Stats(commands.Cog):
         e = embed(f"📊 {guild.name}", None, Colors.INFO)
         if guild.icon:
             e.set_thumbnail(url=guild.icon.url)
-        e.add_field(name="👥 Lidé", value=fmt_int(people))
+        e.add_field(name="👥 Členové", value=fmt_int(people))
         e.add_field(name="🎮 Hráči", value=fmt_int(players))
         e.add_field(name="🕹️ Her", value=fmt_int(len(per_game)))
         e.add_field(name="⏱️ Odehráno", value=fmt_hours(sum(per_game.values())))
@@ -288,9 +288,9 @@ class Stats(commands.Cog):
             )
         if today:
             e.add_field(name="🕹️ Dnes se hraje", value=self._games_by_players(today), inline=False)
-        footer = "Hodiny a hry: členové serveru · ✝️ Ježíš Bot"
+        footer = "Odehrané hodiny a hry členů serveru · ✝️ Ježíš Bot"
         if self.counts_since_v3(guild.id):
-            footer = "Skladby a XP se tu počítají od přechodu na v3 · " + footer
+            footer = "Skladby a XP evidujeme od přechodu na verzi 3 · " + footer
         e.set_footer(text=footer)
         return e
 
@@ -311,7 +311,7 @@ class Stats(commands.Cog):
                 inline=False,
             )
         else:
-            e.add_field(name="🏆 Hráči týdne", value="Tento týden je klid. Užijte si odpočinek! 🕊️", inline=False)
+            e.add_field(name="🏆 Hráči týdne", value="Tento týden se zatím moc nehrálo. I odpočinek je potřeba. 🕊️", inline=False)
         games = await self._games_since(guild.id, start)
         if games:
             e.add_field(name="🕹️ Hry týdne", value=self._games_by_players(games), inline=False)
@@ -394,8 +394,8 @@ class Stats(commands.Cog):
         member = guild.get_member(user_id)
         if member is None:
             return
-        e = embed(None, f"🎉 **{discord.utils.escape_markdown(member.display_name)}** dosáhl(a) levelu **{info.level}** – {info.title}!", season_color())
-        e.set_footer(text="Oznámení vypneš v /soukromi · ✝️ Ježíš Bot")
+        e = embed(None, f"🎉 **{discord.utils.escape_markdown(member.display_name)}** má nový level **{info.level}** – {info.title}! Gratulujeme.", season_color())
+        e.set_footer(text="Oznámení můžeš vypnout v /soukromi · ✝️ Ježíš Bot")
         try:
             await ch.send(embed=e)
         except discord.HTTPException:

@@ -25,7 +25,7 @@ echo "=========================================="
 echo ""
 
 # 1. Zkontroluj Python
-echo "1️⃣  Zkontroluj Python..."
+echo "1️⃣  Kontroluji Python…"
 if ! command -v python3 &> /dev/null; then
     error "Python3 není nainstalován!"
 fi
@@ -34,7 +34,7 @@ info "Python: $PYTHON_VER"
 
 # 2. Zkontroluj FFmpeg (nepovinné)
 echo ""
-echo "2️⃣  Zkontroluj FFmpeg..."
+echo "2️⃣  Kontroluji FFmpeg…"
 if command -v ffmpeg &> /dev/null; then
     FFMPEG_VER=$(ffmpeg -version 2>/dev/null | head -1 | awk '{print $3}')
     info "FFmpeg: $FFMPEG_VER"
@@ -46,7 +46,7 @@ fi
 
 # 3. Zkontroluj JS runtime pro yt-dlp (v2.8.3, volitelné ale doporučené)
 echo ""
-echo "3️⃣  Zkontroluj JS runtime (node/deno) pro yt-dlp..."
+echo "3️⃣  Kontroluji prostředí Node.js nebo Deno pro yt-dlp…"
 if command -v node &> /dev/null; then
     info "Node.js: $(node --version)"
 elif command -v deno &> /dev/null; then
@@ -58,7 +58,7 @@ fi
 
 # 4. Vytvoř venv
 echo ""
-echo "4️⃣  Vytváření virtuálního prostředí (.venv)..."
+echo "4️⃣  Vytvářím virtuální prostředí (.venv)…"
 if [ -d ".venv" ]; then
     info ".venv již existuje"
 else
@@ -74,12 +74,12 @@ info ".venv aktivován"
 
 # 6. Instaluj balíčky
 echo ""
-echo "6️⃣  Instalace Python balíčků..."
+echo "6️⃣  Instaluji balíčky Pythonu…"
 warn "Toto může trvat 1-3 minuty..."
 pip install --upgrade pip > /dev/null 2>&1
 if [ -f "config/requirements.txt" ]; then
     pip install -r config/requirements.txt > /dev/null 2>&1 || error "Instalace balíčků selhala"
-    info "Balíčky nainstalováy"
+    info "Balíčky byly nainstalovány"
 else
     error "config/requirements.txt nenalezen!"
 fi
@@ -162,5 +162,5 @@ echo ""
 echo "🥧 Raspberry Pi?"
 echo "  Spusť: bash install.sh"
 echo ""
-echo "Přáti vítězství! ✝️"
+echo "Instalace je hotová. Ať se daří! ✝️"
 echo ""

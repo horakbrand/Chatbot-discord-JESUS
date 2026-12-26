@@ -83,7 +83,7 @@ EOF
 }
 
 # 1. Zkontroluj, jestli jsi na RPi
-echo "1️⃣  Zkontroluj systém..."
+echo "1️⃣  Kontroluji systém…"
 MACHINE=$(uname -m)
 case "$MACHINE" in
     aarch64|armv8*|armv7l|armv6l) : ;;  # ARM varianty – OK
@@ -110,7 +110,7 @@ info "Sudo OK"
 # 3. Aktualizuj systém
 echo ""
 echo "3️⃣  Aktualizace systému..."
-warn "Toto může trvat 2-5 minut..."
+warn "Může to trvat 2–5 minut…"
 sudo apt-get update > /dev/null 2>&1 || error "apt update selhalo"
 sudo apt-get upgrade -y > /dev/null 2>&1 || error "apt upgrade selhalo"
 info "Systém aktualizován"
@@ -165,22 +165,22 @@ echo "7️⃣  Stažení bota ($REPO_URL)..."
 cd "$BOTDIR"
 
 if [ -d ".git" ]; then
-    warn "Git repo již existuje, update..."
-    git pull origin main > /dev/null 2>&1 || warn "Git pull selhalo, pokračuji"
+    warn "Repozitář už existuje, stahuji aktualizace…"
+    git pull origin main > /dev/null 2>&1 || warn "Aktualizace repozitáře se nezdařila, pokračuji"
 else
-    warn "Klonuji repo z GitHubu..."
+    warn "Klonuji repozitář z GitHubu…"
     if git clone "$REPO_URL" . 2>/dev/null; then
-        info "Repo naklonován"
+        info "Repozitář byl naklonován"
     else
-        warn "Git clone selhalo (offline?)"
+        warn "Repozitář se nepodařilo naklonovat. Zkontroluj připojení k internetu."
         warn "Ručně vytvářím strukturu..."
         mkdir -p docs config
         touch bot.py README.md .env .gitignore
-        warn "Prosím zkopíruj bot.py a ostatní soubory ručně!"
+        warn "Zkopíruj prosím bot.py a ostatní soubory ručně."
     fi
 fi
 
-info "Soubory hotovy"
+info "Soubory jsou připravené"
 
 # 7b. Node.js 22 (yt-dlp ho potřebuje na YouTube)
 echo ""
@@ -202,22 +202,22 @@ if [ -d ".venv" ]; then
     info "venv již existuje"
 else
     warn "Vytvářím venv..."
-    python3 -m venv .venv > /dev/null 2>&1 || error "venv vytvoření selhalo"
-    info "venv vytvořen"
+    python3 -m venv .venv > /dev/null 2>&1 || error "Nepodařilo se vytvořit virtuální prostředí"
+    info "Virtuální prostředí bylo vytvořeno"
 fi
 
 # Aktivuj venv
 source .venv/bin/activate || error "Aktivace venv selhala"
-info "venv aktivován"
+info "Virtuální prostředí je aktivní"
 
 # 9. Instaluj Python balíčky
 echo ""
 echo "9️⃣  Instalace Python balíčků..."
-warn "Toto může trvat 3-10 minut (kompilace na RPi)..."
+warn "Může to trvat 3–10 minut (kompilace na Raspberry Pi)…"
 pip install --upgrade pip > /dev/null 2>&1
 if [ -f "config/requirements.txt" ]; then
     pip install -r config/requirements.txt > /dev/null 2>&1 || error "Instalace balíčků selhala"
-    info "Balíčky nainstalováy"
+    info "Balíčky byly nainstalovány"
 else
     error "config/requirements.txt nenalezen!"
 fi
@@ -266,7 +266,7 @@ if grep -q "Bot je přihlášen jako" /tmp/bot_test.log; then
 elif grep -q "ModuleNotFoundError\|ImportError" /tmp/bot_test.log; then
     error "Chybí Python modul! Zkontroluj logy: cat /tmp/bot_test.log"
 else
-    warn "Test timeout (je OK, bot se připravuje)"
+    warn "Vypršel čas testu. Bot se možná ještě spouští."
 fi
 
 # 12. Systemd service
@@ -330,5 +330,5 @@ echo "📚 Dokumentace:"
 echo "  docs/INSTALL.md         – Instalace a nastavení"
 echo "  docs/TROUBLESHOOTING.md – Řešení problémů"
 echo ""
-echo "Přáti vítězství! ✝️"
+echo "Instalace je hotová. Ať se daří! ✝️"
 echo ""

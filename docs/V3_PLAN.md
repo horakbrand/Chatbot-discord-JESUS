@@ -27,6 +27,7 @@ kontextu. Když se něco rozhodne nebo dodělá, zapiš to sem.
 - **Bot běží jen na Raspberry Pi**, na počítači se jen pouštějí testy (uživatel: „je to hlavně
   nutný, aby to bylo na raspberry pi, nejede to na kompu“).
 - Nasazování je přes **`git push` na Pi** (`scripts/deploy.sh`), ne po každém commitu (sekce 4.1).
+- **26. 12. (necommitnuté):** jazyková revize textů bota a dokumentace (deník v sekci 3), bez záznamu v novinkách.
 - Testy: **250 prošlo** (`pytest`), lint čistý (`ruff`).
 
 ---
@@ -156,6 +157,7 @@ ruff check jesusbot tests tools/export_v2.py bot.py
 | 22. 12. | CI na Pythonu **3.11 a 3.13** (ne 3.9): nové yt-dlp na 3.9/3.10 nejde nainstalovat | `requires-python` zůstává 3.9 (kód je kompatibilní), závislosti chtějí 3.11 |
 | 22. 12. | `__version__ = "3.0.0"`, `RELEASE_DATE = "2026-12-22"` ještě před testem na Pi | uživatel: „dodělej vše“. Opravy po testu půjdou jako 3.0.1 |
 | 22. 12. | **Medal (3.0.2):** „X with Medal“ = hra X. Vlastní detekce Discordu má přednost, samotný „Medal“ není hra, „Medal of Honor“ zůstává. Staré „… with Medal“ v `game_hours` a `daily_games` se při startu jednou sloučí (záloha `pre-medal`), bez nové migrace, schéma v1 → jde vrátit 3.0.1 | Medal přepisuje stav hry, bot pak dával druhé požehnání a hodiny zvlášť |
+| 26. 12. | Jazyková revize textů (`JESUS-jazykova-revize.md`, 484 z 499 návrhů): příkazy, panely, hlášky, kvíz, dokumentace, instalátory. Bez nového záznamu v `NEWS` a bez přepisu starých novinek | uživatel: „do novinek dnes nic nepiš“, dnes jen opravy a malé změny; staré novinky už odešly |
 
 ---
 

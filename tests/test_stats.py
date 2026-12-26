@@ -119,7 +119,7 @@ async def test_serverstats_embed(bot):  # noqa: F811
         await db.counter_add(f"guild:{guild.id}", key, value)
 
     f = _fields(await bot.get_cog("Stats").serverstats_embed(guild))
-    assert f["👥 Lidé"] == "3"  # bez botů
+    assert f["👥 Členové"] == "3"  # bez botů
     assert f["🎮 Hráči"] == "2" and f["🕹️ Her"] == "2"  # člověk mimo server se nepočítá
     assert f["⏱️ Odehráno"] == "17,5 h"
     assert f["🎵 Skladeb"] == "1 234" and f["🧠 Kvízů"] == "7"
@@ -134,6 +134,6 @@ async def test_serverstats_embed(bot):  # noqa: F811
 async def test_serverstats_footer_for_v2_server_without_its_stats(bot):  # noqa: F811
     guild = _guild(OTHER_V2_GUILD)  # LEGACY_SAMPLE má dva servery → čísla z v2 zůstala jen společná
     e = await bot.get_cog("Stats").serverstats_embed(guild)
-    assert "od přechodu na v3" in e.footer.text
+    assert "od přechodu na verzi 3" in e.footer.text
     e = await bot.get_cog("Stats").serverstats_embed(_guild())
-    assert "od přechodu na v3" not in e.footer.text
+    assert "od přechodu na verzi 3" not in e.footer.text

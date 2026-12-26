@@ -19,7 +19,7 @@ echo ==========================================
 echo.
 
 REM 1. Zkontroluj Python
-echo 1️⃣  Zkontroluj Python...
+echo 1️⃣  Kontroluji Python…
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
@@ -37,7 +37,7 @@ echo ✅ Python: %PYTHON_VER%
 echo.
 
 REM 2. Zkontroluj FFmpeg
-echo 2️⃣  Zkontroluj FFmpeg...
+echo 2️⃣  Kontroluji FFmpeg…
 ffmpeg -version >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
@@ -58,7 +58,7 @@ REM 3. Zkontroluj JS runtime (node/deno) pro yt-dlp – v2.8.3
 echo 3️⃣  Zkontroluj Node.js ^(pro yt-dlp JS challenge^)...
 node --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ⚠️  Node.js nenalezen – YouTube extrakce může selhat na "Sign in to confirm you're not a bot".
+    echo ⚠️  Node.js nenalezen – Načítání videí z YouTube může skončit chybou "Sign in to confirm you're not a bot".
     echo    Nainstaluj: https://nodejs.org  nebo  winget install OpenJS.NodeJS.LTS
 ) else (
     for /f %%i in ('node --version 2^>^&1') do echo ✅ Node.js: %%i
@@ -74,11 +74,11 @@ if exist .venv (
     python -m venv .venv >nul 2>&1
     if %errorlevel% neq 0 (
         echo.
-        echo ❌ venv vytvoření selhalo!
+        echo ❌ Nepodařilo se vytvořit virtuální prostředí!
         pause
         exit /b 1
     )
-    echo ✅ .venv vytvořen
+    echo ✅ Virtuální prostředí bylo vytvořeno
 )
 echo.
 
@@ -87,11 +87,11 @@ echo 5️⃣  Aktivace .venv...
 call .venv\Scripts\activate.bat >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
-    echo ❌ venv aktivace selhala!
+    echo ❌ Nepodařilo se aktivovat virtuální prostředí!
     pause
     exit /b 1
 )
-echo ✅ .venv aktivován
+echo ✅ Virtuální prostředí je aktivní
 echo.
 
 REM 6. Instaluj balíčky
@@ -107,7 +107,7 @@ if exist config\requirements.txt (
         pause
         exit /b 1
     )
-    echo ✅ Balíčky nainstalováy
+    echo ✅ Balíčky byly nainstalovány
 ) else (
     echo ❌ config\requirements.txt nenalezen!
     pause
@@ -181,7 +181,7 @@ echo.
 echo 📝 Testuj v Discordu:
 echo   /help          # Seznam příkazů
 echo   /diag          # Diagnostika
-echo   /modlitba      # Modlitba
+echo   /minihra vers  # Biblická minihra
 echo.
 echo 📚 Dokumentace:
 echo   docs\INSTALL.md         – Instalace a nastavení
@@ -190,6 +190,6 @@ echo.
 echo 🥧 Raspberry Pi?
 echo   Spusť na RPi: bash install.sh
 echo.
-echo Přáti vítězství! ✝️
+echo Instalace je hotová. Ať se daří! ✝️
 echo.
 pause

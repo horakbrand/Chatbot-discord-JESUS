@@ -51,10 +51,10 @@ def unsafe_join_role(guild: discord.Guild, role: discord.Role) -> Optional[str]:
     if role.is_default():
         return "@everyone má každý automaticky – vyber jinou roli."
     if role.managed:
-        return f"Role {role.name} patří integraci nebo botovi, tu nejde přidělit."
+        return f"Role {role.name} je spravována integrací nebo botem, proto ji nelze přidělit."
     danger = dangerous_permissions(role)
     if danger:
-        return f"Role {role.name} má oprávnění {', '.join(danger)} – tu nováčkům automaticky nedám."
+        return f"Role {role.name} má oprávnění {', '.join(danger)} – nelze ji tedy automaticky přidělovat nováčkům."
     return None
 
 
@@ -69,7 +69,7 @@ def join_role_problem(guild: discord.Guild, role: Optional[discord.Role]) -> Opt
     if me is None or not me.guild_permissions.manage_roles:
         return "Bot potřebuje oprávnění Spravovat role."
     if role >= me.top_role:
-        return f"Role {role.name} musí být v seznamu rolí níž než role bota."
+        return f"Role {role.name} musí být v seznamu rolí níže než role bota."
     return None
 
 

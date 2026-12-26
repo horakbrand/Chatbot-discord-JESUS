@@ -75,9 +75,9 @@ class Faith(commands.Cog):
             else:
                 greeting = random.choice([
                     "Ať tě Bůh provází celým dnem!",
-                    "Nový den, nová milost. Požehnané ráno!",
-                    "Ať je dnešek plný pokoje a dobrých lidí.",
-                    "Vstávej, svět na tebe čeká – a Bůh s tebou.",
+                    "Nový den, další šance. Požehnané ráno!",
+                    "Ať máš dnes klid a kolem sebe dobré lidi.",
+                    "Dobré ráno! Trochu štěstí a Boží pomoc se dnes budou hodit.",
                 ])
                 e = embed("🌅 Dobré ráno!", greeting, Colors.MORNING)
             e.add_field(name="📖 Dnešní verš", value=f"*„{truncate(v.text, 900)}“*\n— **{v.ref}**", inline=False)
@@ -94,7 +94,7 @@ class Faith(commands.Cog):
 
         async def build(guild: discord.Guild) -> discord.Embed:
             v = content.random_verse("vecer")
-            e = embed("🌙 Dobrou noc!", "Spi v pokoji Kristově. Zítra tě čeká nový den plný příležitostí.", Colors.NIGHT)
+            e = embed("🌙 Dobrou noc!", "Pro dnešek už stačí. Dobře si odpočiň a zítra zase s čistou hlavou.", Colors.NIGHT)
             e.add_field(name="📖 Na dobrou noc", value=f"*„{truncate(v.text, 600)}“*\n— **{v.ref}**", inline=False)
             if self.bot.settings.guild(guild.id, "blessings.mode") == "digest":
                 rows = await self.bot.db.fetchall(
@@ -104,7 +104,7 @@ class Faith(commands.Cog):
                 )
                 if rows:
                     lines = [f"🎮 **{truncate(r['game'], 40)}** – {r['n']}×" for r in rows]
-                    e.add_field(name="Dnes se hrálo", value="\n".join(lines) + "\n*Ať vám to zítra jde ještě líp!* 🙏", inline=False)
+                    e.add_field(name="Dnes se hrálo", value="\n".join(lines) + "\n*Díky za dnešní hraní. Zítra zase!* 🙏", inline=False)
             return e
 
         await self._broadcast("evening", build)

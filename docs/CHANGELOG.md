@@ -1,16 +1,16 @@
 # 📜 CHANGELOG – Ježíš Discord Bot
 
-Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
+Přehled vydaných verzí a změn v projektu.
 
 ---
 
 ## [v3.0.2] – 2026-12-22 – „Genesis“
 
-- **Medal:** „Left 4 Dead 2 with Medal“ je pro bota pořád Left 4 Dead 2. Žádné druhé požehnání,
+- **Medal:** „Left 4 Dead 2 with Medal“ bot správně rozpozná jako Left 4 Dead 2. Požehnání se neposílá podruhé a
   hodiny se přičtou ke stejné hře. Vlastní detekce hry od Discordu má přednost, „ROBLOX“ a „Roblox“
   jsou stejná hra a samotný „Medal“ se jako hra nepočítá.
-- Už zapsané „… with Medal“ se při startu jednou sloučí do správné hry (předtím záloha
-  `jesusbot-…-pre-medal.db`). Verze schématu databáze se nemění, takže jde vrátit 3.0.1.
+- Dříve uložené záznamy „… with Medal“ se při startu jednorázově sloučí s odpovídající hrou (nejdříve se vytvoří záloha
+  `jesusbot-…-pre-medal.db`). Verze schématu databáze se nemění, takže se lze vrátit k verzi 3.0.1.
 
 ---
 
@@ -18,15 +18,15 @@ Všechny změny v tomto projektu jsou zaznamenány v tomto souboru.
 
 - **Odehrané hodiny a požehnání ke hrám platí pro všechny.** V `/soukromi` už nejde vypnout
   sledování her ani požehnání, zůstalo jen oznámení levelu. Požehnání řídí správce v `/nastaveni`
-  (režim, denní limit, noční klid). Dřív uložená vypnutí se nečtou.
-- Uvítací karta má pevný krátký text, v `/nastaveni` je jen náhled.
-- `/modlitba` zrušená (i s modlitbami a XP za ni).
+  (režim, denní limit, noční klid). Dříve uložené volby vypnutí se už nepoužívají.
+- Uvítací karta používá jednotný, krátký text. V `/nastaveni` si ji lze prohlédnout v náhledu.
+- Příkaz `/modlitba` byl odstraněn včetně modliteb a XP za jejich používání.
 
 ---
 
 ## [v3.0.0] – 2026-12-22 – „Genesis“
 
-Celý bot je přepsaný: místo jednoho `bot.py` je balíček `jesusbot/`, data jsou v SQLite a
+Bot byl kompletně přepracován: místo jednoho `bot.py` je balíček `jesusbot/`, data jsou v SQLite a
 nastavení v panelu. Data z v2 se při prvním startu převedou samy, `bot_data.json` zůstává
 beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
 
@@ -38,7 +38,7 @@ beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
   Každá hra je jedna zpráva s tlačítkem 🔁 Další. XP jen z prvních 3 výher denně.
 - **`/squadup`** – karta „kdo jde hrát“ s tlačítky Jdu / Nejdu / Uzavřít, nikoho neoznačí,
   zavře se po zaplnění nebo po 2 h.
-- **`/profile`** jako karta (avatar, level, progress bar, pořadí, nejhranější hry).
+- **`/profile`** jako karta (avatar, level, ukazatel postupu, pořadí, nejhranější hry).
 - **Hudba** `/play` (odkaz, playlist i hledání), ovládací panel s tlačítky, fronta přežije restart.
 - **`/biblicquiz`** sám i ve skupině (jedna upravovaná zpráva).
 - **`/serverstats`**: lidé, hráči, hry, tento týden, „dnes se hraje“; nedělní souhrn s hrami týdne.
@@ -67,7 +67,7 @@ beze změny. Bot běží na Raspberry Pi (Bookworm, Python 3.11).
 ### Technické
 
 - SQLite (WAL) místo JSONu, migrace se zálohou, denní záloha ve 4:30 (drží se 14).
-- Převod z v2 jednou a s kontrolou, zpět do v2 jde `tools/export_v2.py`.
+- Jednorázový převod dat z v2 s následnou kontrolou, zpět do v2 jde `tools/export_v2.py`.
 - Statistiky z v2 (skladby, XP, hodiny) se jednou připíšou jedinému serveru z v2.
 - **Samooprava yt-dlp** (`AUTO_UPDATE_YTDLP=true`): při chybě YouTube nejvýš 1× za 6 h
   `pip install -U yt-dlp[default]`, případně nightly, restart až nikdo neposlouchá, pak zkušební

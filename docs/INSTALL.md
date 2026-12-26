@@ -1,6 +1,6 @@
 # 🥧 Instalace na Raspberry Pi
 
-Ježíš Bot běží 24/7 na **Raspberry Pi** jako systemd služba. Na počítači se jen vyvíjí a pouštějí
+Ježíš Bot běží 24/7 na **Raspberry Pi** jako služba systemd. Na počítači probíhá vývoj a spouštějí se
 testy (viz [README → Vývoj](../README.md#-vývoj)), bot tam neběží.
 
 - [Požadavky](#-požadavky)
@@ -18,9 +18,9 @@ testy (viz [README → Vývoj](../README.md#-vývoj)), bot tam neběží.
 
 | Co | Verze | Poznámka |
 |---|---|---|
-| Raspberry Pi OS | **Bookworm** (12) | 32bit (armhf) i 64bit. Pi 2/3/4/5, Pi Zero/1 jen s neoficiálním Node |
+| Raspberry Pi OS | **Bookworm** (12) | 32bitová (armhf) i 64bitová verze. Pi 2/3/4/5, Pi Zero/1 jen s neoficiálním Node |
 | Python | **3.11** (je v Bookwormu) | starší Python nové yt-dlp nepodporuje, `/diag` na to upozorní |
-| FFmpeg, `libopus0` | z apt | přehrávání do voice |
+| FFmpeg, `libopus0` | z apt | přehrávání v hlasových kanálech |
 | Node.js | **22+** | yt-dlp ho potřebuje na YouTube. Node 18 z apt **nestačí** → `scripts/install-node.sh` |
 | Místo | ~1 GB | kód, venv, databáze a zálohy |
 
@@ -38,7 +38,7 @@ testy (viz [README → Vývoj](../README.md#-vývoj)), bot tam neběží.
    - *Manage Roles* jen když chceš roli pro nováčky (role musí být pod rolí bota),
    - *Mention Everyone* jen když má bot u her zdarma označovat roli, kterou jinak zmínit nejde.
 
-   Vygenerovanou URL otevři a pozvi bota na server.
+   Otevři vygenerovaný odkaz a přidej bota na svůj server.
 5. Do **Privacy Policy URL** a **Terms of Service URL** v Developer Portalu (General Information) dej
    `https://github.com/horakbrand/Chatbot-discord-JESUS/blob/main/privacy-policy.md` a
    `https://github.com/horakbrand/Chatbot-discord-JESUS/blob/main/terms-of-service.md`.
@@ -60,11 +60,11 @@ bash scripts/install.sh
 Skript:
 
 1. nainstaluje `python3-venv`, `ffmpeg`, `libopus0`, `git`, `curl`;
-2. naklonuje bota do `/opt/discordbot` (jde změnit: `BOTDIR=/srv/bot bash scripts/install.sh`);
+2. naklonuje repozitář do `/opt/discordbot` (jde změnit: `BOTDIR=/srv/bot bash scripts/install.sh`);
 3. nainstaluje **Node.js 22** přes `scripts/install-node.sh` do `/opt/nodejs`;
-4. vytvoří venv `.venv` a nainstaluje `config/requirements.txt`;
+4. vytvoří virtuální prostředí `.venv` a nainstaluje `config/requirements.txt`;
 5. vytvoří `.env` z `.env.example` a počká, až do něj vložíš `DISCORD_TOKEN`;
-6. založí službu `discordbot` (autostart, restart po pádu, `RestartPreventExitStatus=2 3 4`) a spustí ji.
+6. vytvoří službu `discordbot` (autostart, restart po pádu, `RestartPreventExitStatus=2 3 4`) a spustí ji.
 
 Pak v Discordu: `/help`, `/diag` (musí ukázat *JS runtime: node 22…*) a `/nastaveni`.
 
@@ -131,14 +131,14 @@ Jediná povinná hodnota je `DISCORD_TOKEN`. Šablona s komentáři: [`.env.exam
 | Proměnná | Výchozí | K čemu |
 |---|---|---|
 | `DISCORD_TOKEN` | – | token bota |
-| `OWNER_IDS` | vlastník aplikace | Discord ID správců bota (čárkou). Dostávají hlášení do DM (když není log kanál) a tlačítko *Aktualizovat yt-dlp* v `/diag` |
+| `OWNER_IDS` | vlastník aplikace | Discord ID správců bota (oddělená čárkou). Pokud není nastaven kanál pro provozní hlášení, dostávají je soukromou zprávou a tlačítko *Aktualizovat yt-dlp* v `/diag` |
 | `DATA_DIR` | `storage/` | databáze, zálohy, stav |
 | `LEGACY_DATA_FILE` | `bot_data.json` | data z v2, převedou se jednou při prvním startu (originál se nemění) |
 | `TIMEZONE` | `Europe/Prague` | časy zpráv a noční klid |
 | `LOG_LEVEL` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` |
 | `LOG_FILE` | `false` | `true` = logy i do `storage/logs/` (na Pi stačí `journalctl`) |
 | `MAX_PLAYLIST_TRACKS` | `100` | kolik skladeb se načte z playlistu (1–500) |
-| `YTDLP_PLAYER_CLIENTS` | prázdné | nouzové vynucení klientů yt-dlp, normálně nech prázdné |
+| `YTDLP_PLAYER_CLIENTS` | prázdné | nouzové vynucení klientů yt-dlp, běžně nech prázdné |
 | `YTDLP_COOKIES_FILE` | prázdné | `cookies.txt` pro věkově omezená videa |
 | `YTDLP_JS_RUNTIME` | prázdné | cesta k node/deno, když ho bot nenajde sám (hledá i `/opt/nodejs/bin/node`) |
 | `AUTO_UPDATE_YTDLP` | `true` | samooprava: při chybách YouTube si bot aktualizuje yt-dlp a restartuje se, až nikdo neposlouchá |
@@ -150,7 +150,7 @@ Discordu v `/nastaveni`.
 
 ## 🚀 Nasazování nových verzí
 
-Kód se na Pi posílá **z počítače přes `git push`**. Bot si ho sám nestahuje a commit sám nic
+Kód se na Raspberry Pi nasazuje **z počítače přes `git push`**. Bot si změny sám nestahuje a samotný commit nic
 nenasazuje.
 
 Jednorázově na počítači (potřebuje SSH klíč k Pi, výchozí `~/.ssh/id_ed25519_raspberrypi`):
@@ -159,7 +159,7 @@ Jednorázově na počítači (potřebuje SSH klíč k Pi, výchozí `~/.ssh/id_e
 scripts/deploy-setup.sh      # bare repo na Pi + hooky, remote `pi`, alias `git deploy`
 ```
 
-Pak po každém commitu, který chceš pustit do provozu:
+Poté spusť následující příkaz pro každý commit, který chceš nasadit:
 
 ```bash
 scripts/deploy.sh            # nasadí aktuální commit (= git deploy)
@@ -168,9 +168,9 @@ scripts/deploy.sh v2.8.3     # nasadí cokoli jiného, i starší verzi (návrat
 
 Na Pi se nová verze nejdřív **vyzkouší nad kopií živých dat** (`scripts/pi-hooks/selftest.py`).
 Když neprojde, push se odmítne a nic se nezmění. Když projde, Pi ji nasadí, doinstaluje změněné
-závislosti a restartuje bota. Necommitnuté změny na Pi nedojdou.
+závislosti a restartuje bota. Změny, které nejsou součástí commitu, se na Raspberry Pi nenasadí.
 
-Po startu nové verze bot pošle do log kanálu (nebo vlastníkovi do DM) **„✅ Nasazena verze X“**
+Po startu nové verze bot pošle do kanálu pro provozní hlášení (nebo vlastníkovi soukromou zprávou) **„✅ Nasazena verze X“**
 a do kanálu 📣 Novinky to, co je nového pro členy.
 
 ---
@@ -179,9 +179,9 @@ a do kanálu 📣 Novinky to, co je nového pro členy.
 
 - Při prvním startu v3 se `bot_data.json` jednou převede do `storage/jesusbot.db` (předtím záloha).
   **Originál se nikdy nepřepisuje.**
-- Kanály z v2 (`požehnání🙏`, `hry_zdarma💵`) bot najde podle jména. V `/nastaveni` je vyber
-  natrvalo, ať vydrží i přejmenování.
-- Role, které v2 vytvářela za hraní (Gamer, No Lifer…), na serveru zůstanou. Bot na ně nesahá,
+- Kanály z v2 (`požehnání🙏`, `hry_zdarma💵`) bot najde podle názvu. V `/nastaveni` je vyber
+  natrvalo, aby je bot našel i po přejmenování.
+- Role, které v2 vytvářela za hraní (Gamer, No Lifer…), na serveru zůstanou. Bot je nijak neupravuje,
   smazat je můžeš ručně.
 - Návrat na v2: `python tools/export_v2.py --replace` (data z v3 → `bot_data.json`) a
   `scripts/deploy.sh v2.8.3`.
