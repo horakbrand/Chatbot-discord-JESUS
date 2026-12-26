@@ -36,7 +36,10 @@ testy (viz [README → Vývoj](../README.md#-vývoj)), bot tam neběží.
    - *View Channels, Send Messages, Embed Links, Attach Files* (karty a uvítací obrázek),
    - *Connect, Speak* (hudba),
    - *Manage Roles* jen když chceš roli pro nováčky (role musí být pod rolí bota),
-   - *Mention Everyone* jen když má bot u her zdarma označovat roli, kterou jinak zmínit nejde.
+   - *Mention Everyone* jen když má bot u her zdarma označovat roli, kterou jinak zmínit nejde,
+   - *Moderate Members, Manage Messages, Ban Members, Kick Members* pro ochranu proti spamu
+     (umlčí, smaže spam, zabanuje spamboty). Role bota musí být nad rolemi členů, jinak bot jen
+     hlásí do logu. Stav ukáže `/nastaveni` → Kontrola.
 
    Otevři vygenerovaný odkaz a přidej bota na svůj server.
 5. Do **Privacy Policy URL** a **Terms of Service URL** v Developer Portalu (General Information) dej

@@ -35,6 +35,7 @@ EXTENSIONS = [
     "jesusbot.cogs.squad",  # /squadup
     "jesusbot.cogs.stats",
     "jesusbot.cogs.welcome",  # role pro nováčky, uvítací karta, rozloučení
+    "jesusbot.cogs.guard",  # ochrana proti spamu, hlášení do logu
     "jesusbot.cogs.setup_panel",
     "jesusbot.cogs.freegames",
     "jesusbot.cogs.news",

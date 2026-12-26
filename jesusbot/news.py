@@ -23,6 +23,19 @@ class Release:
 
 NEWS: List[Release] = [
     Release(
+        id="2026-12-26-ochrana",
+        title="Ochrana proti spamu 🛡️",
+        changes=(
+            "Bot teď hlídá spam. Když někdo rozešle zprávy do více kanálů naráz nebo zahltí kanál, "
+            "bot ho umlčí a spam smaže. Zjevné spamboty rovnou zabanuje.",
+            "Pomůže to hlavně, když někomu ukradnou účet a začne z něj chodit podvodný odkaz "
+            "na „Nitro zdarma“.",
+            "Co píšeš, bot pořád nečte. Sleduje jen, kolik zpráv kdo posílá a kam.",
+            "Každý zásah vidí moderátoři a jedním tlačítkem ho můžou vrátit. Kdyby tě bot umlčel "
+            "omylem, ozvi se jim.",
+        ),
+    ),
+    Release(
         id="2026-12-22-medal",
         title="Oprava pro hráče s Medalem 🎬",
         changes=(

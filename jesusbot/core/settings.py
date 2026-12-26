@@ -42,6 +42,10 @@ GUILD_DEFAULTS: Dict[str, Any] = {
     # role: bot žádné role za hraní nerozdává (v2 ano). Jediná role, kterou smí přidělit,
     # je volitelná role pro nováčky z panelu /nastaveni (ID role nebo None).
     "roles.join": None,
+    # ochrana proti spamu (cogs/guard.py): hlášení jdou do channel.log, role moderátorů se v nich
+    # označí jen u věcí, které potřebují pozornost. Roli bot nikomu nedává.
+    "guard.enabled": True,
+    "roles.moderator": None,
     # starý server z v2 (nastaví import)
     "legacy": False,
 }

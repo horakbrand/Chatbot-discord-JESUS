@@ -4,6 +4,26 @@ Přehled vydaných verzí a změn v projektu.
 
 ---
 
+## [Nevydáno]
+
+- **Ochrana proti spamu** (`/nastaveni` → Kanály, ve výchozím stavu zapnutá). Bot pozná spam do
+  více kanálů naráz (4 kanály za 20 s, u nováčků 3) a záplavu zpráv (10 zpráv za 15 s). Obsah zpráv
+  nečte. Jasné případy vyřeší sám: spambota mezi nováčky zabanuje, jiného člena umlčí (den nebo
+  10 minut) a spam rozeslaný do více kanálů smaže. Každý zásah nahlásí do 🛠️ Logu pro správce s tlačítky Zabanovat,
+  Vyhodit, Zrušit umlčení a Zrušit ban. Hlásí i nápor nových členů (5 za 2 minuty) a účty mladší než týden.
+- **Role moderátorů** v `/nastaveni` → Kanály: bot ji označí v logu, jen když ochrana zasáhne
+  nebo přijde nápor. Členy s touto rolí ochrana nehlídá. Bot ji nikomu nepřiděluje.
+- Kontrola v `/nastaveni` ukáže, jaká oprávnění ochraně chybí.
+- **Požehnání ke hrám:** bot pozná hru, i když má člen spuštěnou ještě jinou aktivitu. Když se
+  požehnání nepodaří poslat, nepočítá se do limitu.
+- Opravy češtiny v textech bota.
+- **Podmínky používání** rozšířené: kdo může bota používat, ochrana proti spamu a jak se ohradit
+  proti zásahu, obsah od jiných, XP a statistiky, odpovědnost, vlastní kopie bota, rozhodné právo.
+  **Zásady ochrany soukromí** doplněné o ochranu proti spamu. Obojí platí od 26. 12. 2026.
+- Kontaktní e-mail je všude stejný: **matej@horakbrand.cz**.
+
+---
+
 ## [v3.0.2] – 2026-12-22 – „Genesis“
 
 - **Medal:** „Left 4 Dead 2 with Medal“ bot správně rozpozná jako Left 4 Dead 2. Požehnání se neposílá podruhé a

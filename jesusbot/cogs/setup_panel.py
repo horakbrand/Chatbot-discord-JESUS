@@ -18,7 +18,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from ..core import calendar
-from ..core.permissions import join_role_problem, missing_channel_permissions, unsafe_join_role
+from ..core.permissions import DANGEROUS_PERMISSIONS, join_role_problem, missing_channel_permissions, unsafe_join_role
 from ..core.ui import Colors, respond_error
 from ..services.freegames import PLATFORMS
 from .freegames import platform_label, server_platforms
@@ -104,6 +104,12 @@ FREEGAMES_TOGGLE = Toggle("freegames.enabled", "🎁", "Denní přehled", "20:10
 QUIET_TOGGLE = Toggle("blessings.quiet_hours", "🌙", "Noční klid", "22:00–8:00 · bez požehnání ke hrám")
 WELCOME_TOGGLE = Toggle("welcome.enabled", "👋", "Uvítací karta", "přivítá každého nováčka kartou s jeho avatarem · označí pouze nového člena")
 GOODBYE_TOGGLE = Toggle("welcome.goodbye", "🚶", "Rozloučení", "krátká zpráva bez označení, když někdo odejde")
+GUARD_TOGGLE = Toggle(
+    "guard.enabled", "🛡️", "Ochrana proti spamu",
+    "spam do víc kanálů naráz a záplavy zpráv · jasné případy vyřeší sám, hlásí do logu",
+)
+# co ochrana potřebuje, aby mohla zasáhnout (bez toho jen hlásí); vyhazovat jen kvůli tlačítku v hlášení
+GUARD_NEEDS = ("moderate_members", "manage_messages", "ban_members")
 
 USER_TOGGLES = [
     Toggle("levelup", "🎉", "Oznámení levelu", "pošle oznámení do kanálu při dosažení nového levelu"),
@@ -183,6 +189,8 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
         if problem:
             issues.append(f"⚠️ 👋 Role pro nováčky: {problem}")
 
+    issues += guard_checks(bot, guild)
+
     ping = s.role_id(guild.id, "freegames.role")
     if ping is not None and s.guild(guild.id, "freegames.enabled"):
         role = guild.get_role(ping)
@@ -194,6 +202,36 @@ def setup_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
             issues.append(
                 f"⚠️ 🎁 Role k označení: {role.mention} nejde označit – zapni u ní „Povolit všem @zmínit tuto roli“, "
                 "nebo dej botovi v kanálu oprávnění Zmínit @everyone."
+            )
+    return issues
+
+
+def guard_checks(bot: JesusBot, guild: discord.Guild) -> List[str]:
+    """Ochrana proti spamu: oprávnění bota, kam jdou hlášení a jestli jde označit moderátory."""
+    s = bot.settings
+    if not s.guild(guild.id, "guard.enabled"):
+        return []
+    issues: List[str] = []
+    me = guild.me
+    perms = me.guild_permissions if me is not None else discord.Permissions.none()
+    missing = [DANGEROUS_PERMISSIONS[p] for p in GUARD_NEEDS if not getattr(perms, p, False)]
+    if missing:
+        issues.append(f"⚠️ 🛡️ Ochrana proti spamu: bot nemá oprávnění {', '.join(missing)} – bez nich spam jen nahlásí.")
+    elif not perms.kick_members:
+        issues.append("-# 🛡️ Ochrana proti spamu: tlačítko Vyhodit v hlášení bude fungovat, až bot dostane oprávnění vyhazovat členy.")
+    log_channel = guild.get_channel(s.channel_id(guild.id, "log") or 0)
+    if log_channel is None:
+        issues.append("-# 🛡️ Ochrana proti spamu: bez kanálu 🛠️ Log pro správce zasáhne potichu, bez hlášení.")
+    rid = s.role_id(guild.id, "roles.moderator")
+    if rid is not None:
+        role = guild.get_role(rid)
+        if role is None:
+            issues.append("⚠️ 👮 Role moderátorů: role už neexistuje – vyber jinou, nebo ji zruš.")
+        elif log_channel is not None and me is not None and not getattr(role, "mentionable", True) \
+                and not log_channel.permissions_for(me).mention_everyone:
+            issues.append(
+                f"⚠️ 👮 Role moderátorů: {role.mention} nejde označit – zapni u ní „Povolit všem @zmínit tuto roli“, "
+                "nebo dej botovi v logu oprávnění Zmínit @everyone."
             )
     return issues
 
@@ -265,6 +303,20 @@ class SettingsPanel(discord.ui.LayoutView):
     def _page_kanaly(self) -> Iterator[discord.ui.Item]:
         for f in CHANNEL_FIELDS:
             yield from self._channel_picker(f)
+        s = self.bot.settings
+        yield _toggle_section(GUARD_TOGGLE, bool(s.guild(self.guild.id, GUARD_TOGGLE.key)), self._on_toggle(GUARD_TOGGLE))
+        rid = s.role_id(self.guild.id, "roles.moderator")
+        current = self.guild.get_role(rid) if rid else None
+        yield discord.ui.TextDisplay(
+            "**👮 Role moderátorů** · volitelné · bot ji označí v logu, jen když ochrana zasáhne\n"
+            "-# Členy s touto rolí ochrana nehlídá. Bot tuto roli nikomu nepřiděluje."
+        )
+        mod_sel = discord.ui.RoleSelect(
+            placeholder="Nikoho neoznačovat", min_values=0, max_values=1,
+            default_values=[discord.Object(current.id, type=discord.Role)] if current is not None else [],
+        )
+        mod_sel.callback = self._on_mod_role(mod_sel)
+        yield discord.ui.ActionRow(mod_sel)
         send = discord.ui.Button(label="Poslat poslední novinky", emoji="📣", style=discord.ButtonStyle.secondary)
         send.callback = self._on_send_news
         yield discord.ui.ActionRow(send)
@@ -452,6 +504,22 @@ class SettingsPanel(discord.ui.LayoutView):
             log.info("Nastavení %s: freegames.role = %s (%s)", self.guild.id, role.id if role else None, interaction.user.id)
             notice = (
                 f"-# ✅ U nových her bot označí {role.mention}." if role else "-# ✅ U her zdarma bot nikoho neoznačí."
+            )
+            await self._rerender(interaction, notice=notice)
+
+        return callback
+
+    def _on_mod_role(self, sel: discord.ui.RoleSelect) -> Callback:
+        async def callback(interaction: discord.Interaction) -> None:
+            role = sel.values[0] if sel.values else None
+            if role is not None and (role.is_default() or role.managed):
+                await self._rerender(interaction, notice="❌ Tuto roli nelze použít. Vyber roli, kterou mají moderátoři.")
+                return
+            await self.bot.settings.set_guild(self.guild.id, "roles.moderator", role.id if role else None)
+            log.info("Nastavení %s: roles.moderator = %s (%s)", self.guild.id, role.id if role else None, interaction.user.id)
+            notice = (
+                f"-# ✅ V hlášeních ochrany bot označí {role.mention}." if role
+                else "-# ✅ V hlášeních ochrany bot nikoho neoznačí."
             )
             await self._rerender(interaction, notice=notice)
 

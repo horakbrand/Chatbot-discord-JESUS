@@ -1,6 +1,6 @@
 # 🔒 Zásady ochrany soukromí – Ježíš Discord Bot
 
-**Platné od 22. 12. 2026** (verze bota 3.0.1)
+**Platné od 26. 12. 2026**
 
 Tady zjistíš, jaké údaje Ježíš Bot zpracovává, proč je potřebuje, jak dlouho je uchovává a jak požádat o jejich smazání. Jde o osobní projekt jednotlivce. Údaje slouží výhradně k zajištění funkcí bota.
 Neprodávají se, nesdílí se a nepoužívají se k reklamě.
@@ -11,7 +11,7 @@ Neprodávají se, nesdílí se a nepoužívají se k reklamě.
 
 Provozovatelem Ježíš Bota a správcem údajů je **Matěj Horák** ([horakbrand](https://github.com/horakbrand)).
 
-- 📧 E-mail: **matej@horakband.cz**
+- 📧 E-mail: **matej@horakbrand.cz**
 - 🐙 GitHub: [horakbrand/Chatbot-discord-JESUS](https://github.com/horakbrand/Chatbot-discord-JESUS)
   (přes *Issues*, když ti nevadí veřejný dotaz)
 
@@ -69,6 +69,11 @@ serveru (počet skladeb, XP, hodin, kvízů, miniher – bez jmen) a co už bot 
   YouTube se nedozví, kdo o skladbu požádal.
 - **Hry zdarma:** bot stahuje seznamy z Epic Games, GamerPower a PlayStation Blogu. Neposílá
   jim žádná data o lidech.
+- **Ochrana proti spamu:** u nových zpráv bot vidí jen to, kdo je poslal, kam a kdy (obsah ne).
+  V paměti to drží jen pár minut, aby poznal spam do více kanálů naráz nebo záplavu zpráv. Když
+  zasáhne (umlčí, smaže spam, zabanuje spambota), pošle hlášení do logovacího kanálu serveru
+  a ID člena se objeví v logu na Pi. U nově příchozích bot hlásí i stáří účtu. Hlášení v kanálu
+  serveru vidí ti, komu ho správci zpřístupní, a mazat je můžou zase jen oni, bot je nemaže.
 
 ### Logy a zálohy
 
@@ -86,17 +91,21 @@ serveru (počet skladeb, XP, hodin, kvízů, miniher – bez jmen) a co už bot 
 Data se zpracovávají z **oprávněného zájmu** (čl. 6 odst. 1 písm. f GDPR): bez nich by funkce,
 které si na serveru zapneš nebo použiješ (levely, statistiky, žebříčky, minihry), nefungovaly.
 Zpracovává se jen to nejnutnější. Odehrané hry se evidují u členů serverů, kde bot působí a kde je jejich herní aktivita dostupná z Discordu.
+Ochrana proti spamu běží z oprávněného zájmu na bezpečí serverů a jejich členů (proti podvodným
+odkazům a ukradeným účtům).
 
 ---
 
 ## Tvoje možnosti
 
 - **Vypnout oznámení nového levelu:** v `/soukromi`.
-- **Získat přehled uložených údajů nebo požádat o jejich smazání:** napiš na **horakmat@email.cz** (nebo přes
+- **Získat přehled uložených údajů nebo požádat o jejich smazání:** napiš na **matej@horakbrand.cz** (nebo přes
   GitHub) a připoj svoje Discord ID (Nastavení → Pokročilé → Režim vývojáře, pak pravým
   kliknutím na sebe → Kopírovat ID). Odpovím nejpozději do měsíce a data smažu z databáze
   i ze záloh.
 - **Požádat o opravu údajů, omezení zpracování nebo vznést námitku:** kontaktuj mě stejným způsobem.
+- **Nesouhlasíš se zásahem ochrany proti spamu?** Ozvi se moderátorům serveru, každý zásah můžou
+  vrátit. Rozhodují o něm oni, ne autor bota (viz [podmínky](terms-of-service.md#ochrana-proti-spamu)).
 - **Stížnost** můžeš podat u Úřadu pro ochranu osobních údajů ([uoou.cz](https://uoou.cz)).
 
 Po odebrání bota ze serveru zůstává nastavení serveru uložené pro případ jeho opětovného přidání.

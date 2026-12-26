@@ -27,11 +27,15 @@ Běží 24/7 na **Raspberry Pi** (Raspberry Pi OS Bookworm, Python 3.11). Verze 
 - 🎁 **Hry zdarma**: Epic Games, Steam, GOG, itch.io a PlayStation Plus. Bot posílá nové nabídky her
   bez opakování; obchody si vybereš v nastavení serveru.
 - 👋 **Nováčci**: uvítací karta, rozloučení, volitelná role pro nováčky.
+- 🛡️ **Ochrana proti spamu**: pozná spam do více kanálů naráz a záplavu zpráv. Jasné případy vyřeší
+  sám (umlčí, smaže spam, spamboty zabanuje), vše nahlásí do logu a označí roli moderátorů.
+  Hlásí i nápor nových členů a čerstvě založené účty.
 - 📣 **Novinky**: po aktualizaci bot sám pošle přehled změn, aniž by někoho označil.
 - 🎨 **Liturgické barvy**: barvy zpráv se mění podle liturgického období.
 
 Bot přiděluje pouze **volitelnou roli pro nováčky**, kterou vybere
-správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal.
+správce. Chyby a nastavení vidí jen ten, kdo příkaz zadal. Obsah zpráv bot nečte, ochrana proti
+spamu sleduje jen to, kolik zpráv kdo posílá a do kolika kanálů.
 
 ---
 
@@ -102,8 +106,8 @@ pytest -q
 ruff check jesusbot tests tools/export_v2.py bot.py
 ```
 
-Na Windows nastav `PYTHONIOENCODING=utf-8`. Struktura kódu, rozhodnutí a stav jsou v
-[docs/V3_PLAN.md](docs/V3_PLAN.md).
+Na Windows nastav `PYTHONIOENCODING=utf-8`. Kód je v `jesusbot/` (jádro v `core/`, funkce v `cogs/`),
+historie změn v [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 
@@ -115,7 +119,6 @@ Na Windows nastav `PYTHONIOENCODING=utf-8`. Struktura kódu, rozhodnutí a stav 
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | řešení problémů s hudbou, hlasovým připojením nebo spuštěním |
 | [docs/FREE_GAMES.md](docs/FREE_GAMES.md) | jak fungují hry zdarma |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | historie verzí |
-| [docs/V3_PLAN.md](docs/V3_PLAN.md) | plán a architektura v3 (pro vývoj) |
 | [privacy-policy.md](privacy-policy.md) | ochrana soukromí – jaká data bot ukládá a jak požádat o jejich smazání |
 | [terms-of-service.md](terms-of-service.md) | podmínky používání |
 
@@ -123,7 +126,7 @@ Na Windows nastav `PYTHONIOENCODING=utf-8`. Struktura kódu, rozhodnutí a stav 
 
 ## 📄 Licence a autor
 
-Autor: **Matěj Horák** ([horakbrand](https://github.com/horakbrand)) · kontakt **horakmat@email.cz**
+Autor: **Matěj Horák** ([horakbrand](https://github.com/horakbrand)) · kontakt **matej@horakbrand.cz**
 
 **Custom Non-Commercial License**: kód můžeš kopírovat, upravovat a nekomerčně sdílet, autora
 je třeba uvést a licenci zachovat. Komerční využití je možné pouze se souhlasem autora. Plný text: [LICENSE](LICENSE).
